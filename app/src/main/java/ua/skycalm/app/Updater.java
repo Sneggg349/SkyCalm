@@ -24,7 +24,8 @@ public final class Updater {
  public interface CheckCallback { void done(Release release,String err); }
  public interface DownloadCallback { void done(File apk,String err); }
 
- public static String repo(Context c){return Repo.prefs(c).getString("updateRepo","").trim();}
+ public static final String DEFAULT_REPO = "Sneggg349/SkyCalm";
+ public static String repo(Context c){String r=Repo.prefs(c).getString("updateRepo","").trim();return r.isEmpty()?DEFAULT_REPO:r;}
  public static void saveRepo(Context c,String raw){Repo.prefs(c).edit().putString("updateRepo",normalizeRepo(raw)).apply();}
 
  /** Accepts "owner/repo" or "https://github.com/owner/repo(.git)/" and returns "owner/repo", or "". */

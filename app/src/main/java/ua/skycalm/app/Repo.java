@@ -89,8 +89,9 @@ public final class Repo {
    try{
     List<Future<Source>> jobs=new ArrayList<>();
     for(String name:channels(c)){Source old=null;for(Source src:prev.sources)if(src.name.equals(name))old=src;final Source prior=old;jobs.add(FETCH.submit(()->fetchSource(name,prior)));}
-    // Default monitoring channels are about Kyiv; elsewhere early warnings also read the official Air Force channel, which names oblasts.
-    Future<Source> af=!place.kyiv()&&(Alarms.early(c)||Alarms.near(c))&&!Arrays.asList(channels(c)).contains(City.AIRFORCE)?FETCH.submit(()->fetchSource(City.AIRFORCE,airforce)):null;
+    // Fetch the official Air Force channel outside Kyiv during an active alert too (or when early/near warnings are on), so all oblasts get live threat vectors.
+    boolean wantAf=!place.kyiv()&&((prev.valid()&&prev.state==1)||Alarms.early(c)||Alarms.near(c))&&!Arrays.asList(channels(c)).contains(City.AIRFORCE);
+    Future<Source> af=wantAf?FETCH.submit(()->fetchSource(City.AIRFORCE,airforce)):null;
     Future<ImpactReports.Batch> reports=FETCH.submit(()->ImpactReports.fetch(place));
     // Kyiv: city API first. If it fails or is in back-off, the official public map is used for the same territory (id 31).
     // Other places: the map only. Errors never turn into all-clear.

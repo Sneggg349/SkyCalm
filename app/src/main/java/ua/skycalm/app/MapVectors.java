@@ -92,6 +92,25 @@ public final class MapVectors {
   for(Object[] p:PLACES){
    if(low.contains((String)p[0]))return new double[]{(Double)p[1],(Double)p[2]};
   }
+  // Fallback: match any official oblast/raion/hromada bundled in regions.bin (all of Ukraine).
+  Map<String,AlertMap.Shape> shapes=AlertMap.shapes();
+  if(shapes!=null){
+   AlertMap.Shape best=null;
+   for(AlertMap.Shape s:shapes.values()){
+    if(s.name==null||s.name.length()<4)continue;
+    String n=s.name.toLowerCase(Locale.ROOT)
+     .replace(" область","").replace(" район","").replace(" територіальна громада","")
+     .replace(" громада","").replace("м. ","").trim();
+    if(n.length()<4)continue;
+    // Strip common Ukrainian administrative adjective endings ("ський"/"цький"/"зький") so "Дрогобицький район" matches "Дрогобич".
+    String stem=n;
+    for(String suf:new String[]{"ський","цький","зький","ська","цька","зька","ий"})if(stem.endsWith(suf)&&stem.length()-suf.length()>=4){stem=stem.substring(0,stem.length()-suf.length());break;}
+    if(stem.equals(n)&&stem.length()>=5)stem=stem.substring(0,stem.length()-1);
+    if(stem.length()<4)continue;
+    if(low.contains(stem)&&(best==null||s.rank>best.rank))best=s;
+   }
+   if(best!=null)return AlertMap.center(best.id);
+  }
   return null;
  }
 
