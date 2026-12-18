@@ -71,6 +71,15 @@ public final class GeminiVectors {
   final android.os.Handler main=new android.os.Handler(android.os.Looper.getMainLooper());
   WORK.execute(()->{
    int[] code={0};String[] err={""};
+   // Step 1: fast metadata check (proves network + valid key without waiting for model inference).
+   String live=discoverModel(k,code,err);
+   if(live==null){
+    recordErr(c,code[0],err[0]);
+    main.post(()->cb.done(false,code[0],err[0]));
+    return;
+   }
+   Repo.prefs(c).edit().putString("aiModel",live).apply();
+   // Step 2: light generateContent ping on the discovered live model.
    String text=callGemini(c,k,"Reply with exactly []",code,err);
    if(text!=null){recordOk(c);main.post(()->cb.done(true,200,""));}
    else{recordErr(c,code[0],err[0]);main.post(()->cb.done(false,code[0],err[0]));}
@@ -218,7 +227,8 @@ public final class GeminiVectors {
    if(outCode[0]!=404)return null;
   }
   // All known aliases returned 404: ask Google's /v1beta/models list for a live generateContent flash model.
-  String live=discoverModel(apiKey);
+  int[] dc={0};String[] de={""};
+  String live=discoverModel(apiKey,dc,de);
   if(live!=null&&!order.contains(live)){
    String res=callModel(apiKey,live,body,outCode,outErr);
    if(res!=null){Repo.prefs(c).edit().putString("aiModel",live).apply();return res;}
@@ -237,26 +247,28 @@ public final class GeminiVectors {
    try(OutputStream out=conn.getOutputStream()){out.write(body.getBytes(StandardCharsets.UTF_8));}
    int code=conn.getResponseCode();
    outCode[0]=code;
-   if(code!=200){outErr[0]="HTTP "+code;return null;}
+   if(code!=200){outErr[0]="HTTP "+code+" ("+model+")";return null;}
    ByteArrayOutputStream bytes=new ByteArrayOutputStream();
    try(InputStream in=conn.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){bytes.write(buf,0,n);if(bytes.size()>200_000){outErr[0]="too large";return null;}}}
    JSONObject resp=new JSONObject(bytes.toString("UTF-8"));
    return resp.getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text");
-  }catch(Exception ex){outCode[0]=0;outErr[0]=ex.getClass().getSimpleName();return null;
+  }catch(Exception ex){outCode[0]=0;outErr[0]=ex.getClass().getSimpleName()+" ("+model+")";return null;
   }finally{if(conn!=null)conn.disconnect();}
  }
 
- private static String discoverModel(String apiKey){
+ private static String discoverModel(String apiKey,int[] outCode,String[] outErr){
   HttpURLConnection conn=null;
   try{
    conn=(HttpURLConnection)new URL(BASE).openConnection();
-   conn.setRequestMethod("GET");conn.setConnectTimeout(10000);conn.setReadTimeout(12000);
+   conn.setRequestMethod("GET");conn.setConnectTimeout(8000);conn.setReadTimeout(10000);
    conn.setUseCaches(false);conn.setRequestProperty("x-goog-api-key",apiKey);
-   if(conn.getResponseCode()!=200)return null;
+   int code=conn.getResponseCode();
+   outCode[0]=code;
+   if(code!=200){outErr[0]="HTTP "+code+" (models)";return null;}
    ByteArrayOutputStream bytes=new ByteArrayOutputStream();
-   try(InputStream in=conn.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){bytes.write(buf,0,n);if(bytes.size()>500_000)return null;}}
+   try(InputStream in=conn.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){bytes.write(buf,0,n);if(bytes.size()>500_000){outErr[0]="too large (models)";return null;}}}
    JSONArray models=new JSONObject(bytes.toString("UTF-8")).optJSONArray("models");
-   if(models==null)return null;
+   if(models==null){outErr[0]="no models list";return null;}
    String fallback=null;
    for(int i=0;i<models.length();i++){
     JSONObject m=models.optJSONObject(i);if(m==null)continue;
@@ -265,11 +277,13 @@ public final class GeminiVectors {
     JSONArray methods=m.optJSONArray("supportedGenerationMethods");
     boolean ok=false;if(methods!=null)for(int j=0;j<methods.length();j++)if("generateContent".equals(methods.optString(j)))ok=true;
     if(!ok||name.isEmpty())continue;
-    if(name.contains("flash")&&!name.contains("image")&&!name.contains("tts")&&!name.contains("audio"))return name;
+    if(name.contains("flash-lite")&&!name.contains("image")&&!name.contains("tts")&&!name.contains("audio"))return name;
+    if(fallback==null&&name.contains("flash")&&!name.contains("image")&&!name.contains("tts")&&!name.contains("audio"))fallback=name;
     if(fallback==null&&name.startsWith("gemini-"))fallback=name;
    }
+   if(fallback==null)outErr[0]="no flash model";
    return fallback;
-  }catch(Exception ignored){return null;
+  }catch(Exception ex){outCode[0]=0;outErr[0]=ex.getClass().getSimpleName()+" (models)";return null;
   }finally{if(conn!=null)conn.disconnect();}
  }
 
