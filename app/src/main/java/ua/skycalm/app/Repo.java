@@ -33,7 +33,8 @@ public final class Repo {
  }
  public static android.content.SharedPreferences prefs(Context c){return c.getSharedPreferences("sky",Context.MODE_PRIVATE);}
  public static String[] channels(Context c){String own=prefs(c).getString("channels","");Place p=Place.current(c);return own.isEmpty()||own.equals(String.join(",",Engine.DEFAULT_CHANNELS))?Local.channels(p.ids,p.stateId):own.split(",");}
- public static int interval(Context c){Snapshot s=get(c);boolean kyiv=Place.current(c).kyiv();int want=prefs(c).getBoolean("turbo",true)&&s.valid()&&s.state==1&&s.causes.contains("ballistic")?5:prefs(c).getInt("interval",30);
+ public static int interval(Context c){Snapshot s=get(c);boolean kyiv=Place.current(c).kyiv();int want=prefs(c).getInt("interval",30);
+  if(prefs(c).getBoolean("turbo",true)&&s.valid()&&s.state==1)want=Math.min(want,s.causes.contains("ballistic")?5:kyiv?10:15);
   // Danger-near-you checks: monitoring channels every 5 s during an alert; with early warning on, at least every 10 s in Kyiv.
   if((Alarms.early(c)||Alarms.near(c))&&s.valid()&&s.state==1)want=5;else if(Alarms.early(c)&&kyiv)want=Math.min(want,10);
   return Math.max(kyiv?5:15,want);}
@@ -51,11 +52,13 @@ public final class Repo {
  }
  static class Response {String body;long date,age;Response(String b,long d,long a){body=b;date=d;age=a;}}
  static class RateException extends IOException {long seconds;RateException(long seconds){super("Источник ограничил частоту запросов");this.seconds=seconds;}}
- static Response http(String address) throws Exception {return http(address,null);}
+ static Response http(String address) throws Exception {return http(address,null,6000,7000);}
+ static Response httpFast(String address) throws Exception {return http(address,null,4000,5000);}
  /** GET, or POST when a JSON body is given. */
- static Response http(String address,String json) throws Exception {
+ static Response http(String address,String json) throws Exception {return http(address,json,6000,7000);}
+ static Response http(String address,String json,int connectMs,int readMs) throws Exception {
   HttpURLConnection conn=(HttpURLConnection)new URL(address).openConnection();
-  conn.setConnectTimeout(6000);conn.setReadTimeout(7000);conn.setUseCaches(false);
+  conn.setConnectTimeout(connectMs);conn.setReadTimeout(readMs);conn.setUseCaches(false);
   conn.setRequestProperty("User-Agent","SkyCalm/1.0 (personal Android reader)");
   conn.setRequestProperty("Accept","application/json,text/html");conn.setRequestProperty("Cache-Control","no-cache");
   try{
@@ -94,12 +97,12 @@ public final class Repo {
     boolean got=false;String fail=null;
     if(place.kyiv()){long retry=prefs(c).getLong("apiRetry",0);
      if(System.currentTimeMillis()<retry)fail="Ожидание после ошибки API до "+Engine.clock(retry);
-     else try{Response r=http(API);long now=System.currentTimeMillis();AlertData data=AlertData.parse(r.body,r.date,r.age,now);
+     else try{Response r=httpFast(API);long now=System.currentTimeMillis();AlertData data=AlertData.parse(r.body,r.date,r.age,now);
       s.state=data.state;s.causes=data.causes;s.since=data.since;s.via="kyiv";s.checked=now;s.serverTime=r.date;got=true;prefs(c).edit().remove("apiRetry").apply();
-     }catch(Exception ex){fail=ex instanceof IOException?ex.getMessage():"Не удалось проверить статус";prefs(c).edit().putLong("apiRetry",System.currentTimeMillis()+(ex instanceof RateException?((RateException)ex).seconds*1000:60_000)).apply();}}
+     }catch(Exception ex){fail=ex instanceof IOException?ex.getMessage():"Не удалось проверить статус";prefs(c).edit().putLong("apiRetry",System.currentTimeMillis()+(ex instanceof RateException?((RateException)ex).seconds*1000:15_000)).apply();}}
     if(!got){long retry=prefs(c).getLong("mapRetry",0);
      if(System.currentTimeMillis()<retry){if(fail==null)fail="Ожидание после ошибки API до "+Engine.clock(retry);}
-     else try{Response r=http(MAP);long now=System.currentTimeMillis();s.state=MapAlerts.state(r.body,place.ids,r.date,r.age,now);s.causes="";
+     else try{Response r=httpFast(MAP);long now=System.currentTimeMillis();s.state=MapAlerts.state(r.body,place.ids,r.date,r.age,now);s.causes="";
       s.since=s.state==1?MapAlerts.since(r.body,place.ids,r.date,r.age,now):0;s.via="map";s.checked=now;s.serverTime=r.date;got=true;overview(r,now);prefs(c).edit().remove("mapRetry").apply();
      }catch(Exception ex){if(fail==null)fail=ex instanceof IOException?ex.getMessage():"Не удалось проверить статус";prefs(c).edit().putLong("mapRetry",System.currentTimeMillis()+(ex instanceof RateException?((RateException)ex).seconds*1000:15_000)).apply();}}
     if(got)s.error="";else s.error=fail==null?"Не удалось проверить статус":fail;
