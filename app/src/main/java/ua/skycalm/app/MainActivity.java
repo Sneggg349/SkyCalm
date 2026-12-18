@@ -974,6 +974,8 @@ public class MainActivity extends Activity {
   String aiState=!aiOn?L.s(this,R.string.feat_set_off):!aiHasKey?L.s(this,R.string.feat_ai_key_need):aiSt.equals("ok")?String.format(Locale.ROOT,L.s(this,R.string.feat_ai_ok_at),hhmm(GeminiVectors.lastOkAt(this))):aiSt.equals("error")?String.format(Locale.ROOT,L.s(this,R.string.feat_ai_err),GeminiVectors.lastErr(this)):L.s(this,R.string.feat_ai_on);
   int aiColor=aiOn&&(!aiHasKey||aiSt.equals("error"))?GOLD:aiOn&&aiSt.equals("ok")?MINT:MUTED;
   setting(list,R.string.feat_ai_title,aiState,aiColor,this::aiSettings);
+  String updRepo=Updater.repo(this);
+  setting(list,R.string.feat_upd_title,"v"+Updater.currentVersion(this)+(updRepo.isEmpty()?"":" \u00b7 "+updRepo),MUTED,this::updateSettings);
   String group=PowerInfo.choice(this);if(PowerInfo.feed(this)!=null)setting(list,R.string.feat_set_power,group.equals("-")?L.s(this,R.string.feat_set_off):group.isEmpty()?L.s(this,R.string.feat_set_none):String.format(Locale.ROOT,L.s(this,R.string.feat_set_group),group),MUTED,this::chooseGroup);
   setting(list,R.string.feat_set_look,themeLabel(),MUTED,this::themeSettings);
   setting(list,R.string.ui_154,new String[]{"Українська","Русский","English"}[L.code(this).equals("ru")?1:L.code(this).equals("en")?2:0],MUTED,this::languageSettings);
@@ -1029,6 +1031,56 @@ public class MainActivity extends Activity {
    col.addView(text("@"+n.source+" \u00b7 "+L.age(this,n.time,now),12,FAINT,false));
    c.addView(col);
   }
+ }
+ void updateSettings(){
+  LinearLayout box=column();box.setPadding(dp(20),dp(8),dp(20),dp(8));ScrollView sc=new ScrollView(this);sc.addView(box);
+  box.addView(text(L.s(this,R.string.feat_upd_help),14,MUTED,false));gap(box,8);
+  EditText field=new EditText(this);field.setSingleLine(true);field.setHint(L.s(this,R.string.feat_upd_repo_hint));field.setHintTextColor(FAINT);
+  field.setText(Updater.repo(this));field.setTextColor(INK);field.setTextSize(15);field.setMinHeight(dp(48));
+  field.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_URI|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+  box.addView(field,new LinearLayout.LayoutParams(-1,-2));
+  TextView status=text("",13,MUTED,false);status.setPadding(0,dp(6),0,dp(6));box.addView(status);
+  Button installBtn=primary(button(L.s(this,R.string.feat_upd_install),()->{}));
+  installBtn.setVisibility(View.GONE);
+  Updater.Release[] found={null};
+  installBtn.setOnClickListener(v->{
+   if(found[0]==null)return;
+   if(Build.VERSION.SDK_INT>=26&&!getPackageManager().canRequestPackageInstalls()){
+    status.setTextColor(GOLD);status.setText(L.s(this,R.string.feat_upd_allow));
+    try{startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,Uri.parse("package:"+getPackageName())));}catch(Exception ignored){}
+    return;
+   }
+   status.setTextColor(MUTED);status.setText(L.s(this,R.string.feat_upd_downloading));installBtn.setEnabled(false);
+   Updater.downloadAndInstall(this,found[0],(apk,err)->{
+    installBtn.setEnabled(true);
+    if(apk==null){status.setTextColor(GOLD);status.setText(String.format(Locale.ROOT,L.s(this,R.string.feat_ai_err),err));}
+    else{try{Updater.install(this,apk);}catch(Exception ex){status.setTextColor(GOLD);status.setText(String.format(Locale.ROOT,L.s(this,R.string.feat_ai_err),ex.getClass().getSimpleName()));}}
+   });
+  });
+  Button checkBtn=button(L.s(this,R.string.feat_upd_check),()->{
+   String raw=field.getText().toString().trim();
+   String norm=Updater.normalizeRepo(raw);
+   if(norm.isEmpty()){status.setTextColor(GOLD);status.setText(L.s(this,R.string.feat_upd_bad_repo));return;}
+   Updater.saveRepo(this,norm);field.setText(norm);found[0]=null;installBtn.setVisibility(View.GONE);
+   status.setTextColor(MUTED);status.setText(L.s(this,R.string.feat_upd_checking));
+   Updater.check(this,norm,(rel,err)->{
+    if(rel==null){status.setTextColor(GOLD);status.setText(String.format(Locale.ROOT,L.s(this,R.string.feat_ai_err),err));return;}
+    String cur=Updater.currentVersion(this);
+    if(Updater.compareVersions(rel.version,cur)>0){
+     found[0]=rel;
+     status.setTextColor(MINT);status.setText(String.format(Locale.ROOT,L.s(this,R.string.feat_upd_found),rel.version,cur));
+     installBtn.setVisibility(View.VISIBLE);
+    }else{
+     status.setTextColor(MINT);status.setText(String.format(Locale.ROOT,L.s(this,R.string.feat_upd_none),cur));
+    }
+   });
+  });
+  LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-1,-2);bp.topMargin=dp(6);box.addView(checkBtn,bp);
+  LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(-1,-2);ip.topMargin=dp(8);box.addView(installBtn,ip);
+  AlertDialog d=new AlertDialog.Builder(this).setTitle(L.s(this,R.string.feat_upd_title)).setView(sc)
+   .setPositiveButton(L.s(this,R.string.ui_092),(x,w)->{String n=Updater.normalizeRepo(field.getText().toString());if(!n.isEmpty()||field.getText().toString().trim().isEmpty())Updater.saveRepo(this,n);})
+   .setNegativeButton(L.s(this,R.string.ui_062),null).create();
+  sheet(d);d.show();
  }
  void aiSettings(){
   LinearLayout box=column();box.setPadding(dp(20),dp(8),dp(20),dp(8));ScrollView sc=new ScrollView(this);sc.addView(box);

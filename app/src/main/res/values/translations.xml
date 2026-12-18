@@ -653,6 +653,17 @@
   <string name="feat_ai_ok">"Працює"</string>
   <string name="feat_ai_ok_at">"Працює · перевірено о %s"</string>
   <string name="feat_ai_err">"Помилка: %s"</string>
+  <string name="feat_upd_title">"Оновлення (GitHub)"</string>
+  <string name="feat_upd_help">"Вкажіть репозиторій у форматі owner/repo (наприклад, myname/skycalm). Перевірка йде лише за вашим натисканням; Android завжди перевіряє підпис APK."</string>
+  <string name="feat_upd_repo_hint">"owner/repo або посилання на GitHub"</string>
+  <string name="feat_upd_check">"Перевірити оновлення"</string>
+  <string name="feat_upd_checking">"Перевіряю GitHub…"</string>
+  <string name="feat_upd_none">"У вас найновіша версія (%s)"</string>
+  <string name="feat_upd_found">"Доступна версія %1$s (зараз %2$s)"</string>
+  <string name="feat_upd_install">"Завантажити та встановити"</string>
+  <string name="feat_upd_downloading">"Завантажую APK…"</string>
+  <string name="feat_upd_allow">"Дозвольте встановлення з цього застосунку і натисніть ще раз"</string>
+  <string name="feat_upd_bad_repo">"Некоректна адреса owner/repo"</string>
   <string name="feat_vec_near">"Поруч із вашим районом"</string>
   <string name="feat_uid_title">"Коротко: світло, тепло, вода (Gemini)"</string>
   <string name="feat_uid_sub">"Неофіційна вижимка з дописів · перевірено за цитатою"</string>

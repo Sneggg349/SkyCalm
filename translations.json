@@ -3924,6 +3924,72 @@
     "en": "Error: %s"
   },
   {
+    "id": "feat_upd_title",
+    "uk": "Оновлення (GitHub)",
+    "ru": "Обновления (GitHub)",
+    "en": "Updates (GitHub)"
+  },
+  {
+    "id": "feat_upd_help",
+    "uk": "Вкажіть репозиторій у форматі owner/repo (наприклад, myname/skycalm). Перевірка йде лише за вашим натисканням; Android завжди перевіряє підпис APK.",
+    "ru": "Укажите репозиторий в формате owner/repo (например, myname/skycalm). Проверка идёт только по нажатию; Android всегда проверяет подпись APK.",
+    "en": "Enter a repository as owner/repo (for example, myname/skycalm). Checks only run when you tap; Android always verifies the APK signature."
+  },
+  {
+    "id": "feat_upd_repo_hint",
+    "uk": "owner/repo або посилання на GitHub",
+    "ru": "owner/repo или ссылка на GitHub",
+    "en": "owner/repo or GitHub link"
+  },
+  {
+    "id": "feat_upd_check",
+    "uk": "Перевірити оновлення",
+    "ru": "Проверить обновления",
+    "en": "Check for updates"
+  },
+  {
+    "id": "feat_upd_checking",
+    "uk": "Перевіряю GitHub…",
+    "ru": "Проверяю GitHub…",
+    "en": "Checking GitHub…"
+  },
+  {
+    "id": "feat_upd_none",
+    "uk": "У вас найновіша версія (%s)",
+    "ru": "У вас последняя версия (%s)",
+    "en": "You are up to date (%s)"
+  },
+  {
+    "id": "feat_upd_found",
+    "uk": "Доступна версія %1$s (зараз %2$s)",
+    "ru": "Доступна версия %1$s (сейчас %2$s)",
+    "en": "Version %1$s available (current %2$s)"
+  },
+  {
+    "id": "feat_upd_install",
+    "uk": "Завантажити та встановити",
+    "ru": "Скачать и установить",
+    "en": "Download and install"
+  },
+  {
+    "id": "feat_upd_downloading",
+    "uk": "Завантажую APK…",
+    "ru": "Скачиваю APK…",
+    "en": "Downloading APK…"
+  },
+  {
+    "id": "feat_upd_allow",
+    "uk": "Дозвольте встановлення з цього застосунку і натисніть ще раз",
+    "ru": "Разрешите установку из этого приложения и нажмите ещё раз",
+    "en": "Allow installs from this app and tap again"
+  },
+  {
+    "id": "feat_upd_bad_repo",
+    "uk": "Некоректна адреса owner/repo",
+    "ru": "Некорректный адрес owner/repo",
+    "en": "Invalid owner/repo address"
+  },
+  {
     "id": "feat_vec_near",
     "uk": "Поруч із вашим районом",
     "ru": "Рядом с вашим районом",
