@@ -3798,6 +3798,48 @@
     "en": "Notifications are off. Only voice will announce an alert."
   },
   {
+    "id": "feat_vec_title",
+    "uk": "Вектори (неофіційно)",
+    "ru": "Векторы (неофициально)",
+    "en": "Vectors (unofficial)"
+  },
+  {
+    "id": "feat_vec_sub",
+    "uk": "З каналів моніторингу · не змінює офіційний статус",
+    "ru": "Из каналов мониторинга · не меняет официальный статус",
+    "en": "From monitoring channels · does not change official status"
+  },
+  {
+    "id": "feat_vec_drone",
+    "uk": "БпЛА",
+    "ru": "БпЛА",
+    "en": "Drone"
+  },
+  {
+    "id": "feat_vec_missile",
+    "uk": "Ракета",
+    "ru": "Ракета",
+    "en": "Missile"
+  },
+  {
+    "id": "feat_vec_ballistic",
+    "uk": "Балістика",
+    "ru": "Баллистика",
+    "en": "Ballistic"
+  },
+  {
+    "id": "feat_vec_kab",
+    "uk": "КАБ",
+    "ru": "КАБ",
+    "en": "Guided bomb"
+  },
+  {
+    "id": "feat_vec_target",
+    "uk": "Ціль",
+    "ru": "Цель",
+    "en": "Target"
+  },
+  {
     "id": "feat_banner_slow",
     "uk": "Часті перевірки вимкнено. Сповіщення можуть запізнюватися.",
     "ru": "Частые проверки выключены. Уведомления могут опаздывать.",

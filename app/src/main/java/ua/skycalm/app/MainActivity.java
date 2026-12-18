@@ -179,8 +179,8 @@ public class MainActivity extends Activity {
   gap(c,4);banner();
   // During an official alert the screen is about the alert: where it is flying (monitoring posts), what the region says,
   // the national map and the history. Power and statistics move down. When calm or unknown, the everyday order stays.
-  if(urgent){airforce(true);brief(s,5);official();ukraine();history();glance();}
-  else{over(s);airforce(false);glance();ukraine();history();official();brief(s,3);}
+  if(urgent){vectorsCard(s);airforce(true);brief(s,5);official();ukraine();history();glance();}
+  else{over(s);vectorsCard(s);airforce(false);glance();ukraine();history();official();brief(s,3);}
  }
  LinearLayout tile(){LinearLayout t=column();t.setPadding(dp(16),dp(12),dp(16),dp(16));t.setBackground(Glass.ripple(this,Glass.surface(this),20,Glass.light?0x14111827:0x14ffffff));Motion.press(t);return t;}
  void toHome(View v){v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);tab=2;render();}
@@ -218,6 +218,32 @@ public class MainActivity extends Activity {
   if(cf!=null&&cf.rule!=null){int in=City.curfewIn(cf.rule,minute);LinearLayout t=tile();tileHead(t,R.drawable.ic_l_moon,R.string.feat_glance_curfew);t.addView(figure(Power.hm(cf.rule[0])+"–"+Power.hm(cf.rule[1]),in<=60?GOLD:INK));
    t.addView(text(String.format(Locale.ROOT,L.s(this,in<0?R.string.feat_glance_left:R.string.feat_glance_in),duration(Math.abs(in)*60_000L)),14,MUTED,false));t.setOnClickListener(this::toHome);LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(0,-1,1);if(pair.getChildCount()>0)tp.leftMargin=dp(12);pair.addView(t,tp);}
   if(pair.getChildCount()>0){LinearLayout.LayoutParams q=new LinearLayout.LayoutParams(-1,-2);q.bottomMargin=dp(12);body.addView(pair,q);}
+ }
+ /** Unofficial reported flight directions extracted strictly from fresh monitoring posts; never alters official status. */
+ void vectorsCard(Repo.Snapshot s){
+  long now=System.currentTimeMillis();
+  List<Engine.Post> pool=new ArrayList<>(recent(s,false));
+  if(Repo.airforce!=null&&Repo.airforce.posts!=null)pool.addAll(Repo.airforce.posts);
+  List<Vectors.Item> items=Vectors.parse(pool,now,Vectors.MAX_AGE_MS);
+  if(items.isEmpty())return;
+  LinearLayout c=card(CARD);
+  tileHead(c,R.drawable.ic_l_navigation,R.string.feat_vec_title);
+  TextView sub=text(L.s(this,R.string.feat_vec_sub),12,FAINT,false);sub.setPadding(0,0,0,dp(8));c.addView(sub);
+  for(int i=0;i<items.size();i++){
+   Vectors.Item it=items.get(i);
+   LinearLayout r=row();r.setGravity(Gravity.TOP);r.setPadding(0,dp(i==0?0:8),0,dp(i==items.size()-1?0:8));
+   ImageView arrow=icon(R.drawable.ic_l_navigation,it.target.equals("ballistic")?Glass.RED:GOLD);
+   arrow.setRotation(it.bearing>=0?it.bearing:45f);
+   LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(dp(18),dp(18));ap.topMargin=dp(2);ap.rightMargin=dp(12);r.addView(arrow,ap);
+   LinearLayout col=column();
+   String kind=L.s(this,it.target.equals("ballistic")?R.string.feat_vec_ballistic:it.target.equals("kab")?R.string.feat_vec_kab:it.target.equals("drone")?R.string.feat_vec_drone:it.target.equals("missile")?R.string.feat_vec_missile:R.string.feat_vec_target);
+   String head=it.to.isEmpty()?kind:kind+" \u2192 "+it.to;
+   col.addView(text(head,15,INK,true));
+   col.addView(text(it.quote,13,MUTED,false));
+   col.addView(text("@"+it.source+" \u00b7 "+L.age(this,it.time,now),12,FAINT,false));
+   r.addView(col,new LinearLayout.LayoutParams(0,-2,1));
+   c.addView(r);
+  }
  }
  /** 0, 6, 12, 18, 24 under a day line. */
  void hours(LinearLayout c){
@@ -719,6 +745,7 @@ public class MainActivity extends Activity {
  void feed(Repo.Snapshot s){
   LinearLayout top=column();top.setPadding(dp(4),0,dp(4),0);body.addView(top);LinearLayout head=row();head.addView(text(feedScope(),14,MUTED,false),new LinearLayout.LayoutParams(0,-2,1));TextView how=link(L.s(this,R.string.feat_how),()->info(R.string.feat_how,R.string.ui_074));how.setPadding(dp(12),dp(10),0,dp(10));head.addView(how);top.addView(head);
   LinearLayout chips=row();if(districtChosen())chips.addView(chip(L.s(this,R.string.feat_chip_mine),localOnly,()->{localOnly=!localOnly;render();}));chips.addView(chip(L.s(this,R.string.feat_chip_archive),archive,()->{archive=!archive;render();}));top.addView(chips);gap(top,12);
+  if(!archive)vectorsCard(s);
   List<List<Engine.Post>> groups=Engine.group(recent(s,archive));
   if(groups.isEmpty()){LinearLayout empty=card(CARD);empty.addView(text(L.s(this,localOnly||archive?R.string.feat_feed_filtered:R.string.ui_044),17,INK,true));empty.addView(text(L.s(this,R.string.ui_063),14,MUTED,false));empty.addView(link(L.s(this,R.string.feat_sources_state),()->{tab=5;render();}));}
   feedCards(s,groups,60);

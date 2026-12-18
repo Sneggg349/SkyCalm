@@ -632,6 +632,13 @@
   <string name="feat_search_maps">"Искать в картах"</string>
   <string name="feat_banner_blocked">"Уведомления выключены. О тревоге телефон не сообщит."</string>
   <string name="feat_banner_blocked_voice">"Уведомления выключены. О тревоге скажет только голос."</string>
+  <string name="feat_vec_title">"Векторы (неофициально)"</string>
+  <string name="feat_vec_sub">"Из каналов мониторинга · не меняет официальный статус"</string>
+  <string name="feat_vec_drone">"БпЛА"</string>
+  <string name="feat_vec_missile">"Ракета"</string>
+  <string name="feat_vec_ballistic">"Баллистика"</string>
+  <string name="feat_vec_kab">"КАБ"</string>
+  <string name="feat_vec_target">"Цель"</string>
   <string name="feat_banner_slow">"Частые проверки выключены. Уведомления могут опаздывать."</string>
   <string name="feat_turn_on">"Включить"</string>
   <string name="feat_hide">"Скрыть"</string>

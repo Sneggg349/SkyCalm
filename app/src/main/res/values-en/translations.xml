@@ -632,6 +632,13 @@
   <string name="feat_search_maps">"Search in maps"</string>
   <string name="feat_banner_blocked">"Notifications are off. The phone will not tell you about an alert."</string>
   <string name="feat_banner_blocked_voice">"Notifications are off. Only voice will announce an alert."</string>
+  <string name="feat_vec_title">"Vectors (unofficial)"</string>
+  <string name="feat_vec_sub">"From monitoring channels · does not change official status"</string>
+  <string name="feat_vec_drone">"Drone"</string>
+  <string name="feat_vec_missile">"Missile"</string>
+  <string name="feat_vec_ballistic">"Ballistic"</string>
+  <string name="feat_vec_kab">"Guided bomb"</string>
+  <string name="feat_vec_target">"Target"</string>
   <string name="feat_banner_slow">"Frequent checks are off. Notifications may be late."</string>
   <string name="feat_turn_on">"Turn on"</string>
   <string name="feat_hide">"Hide"</string>
