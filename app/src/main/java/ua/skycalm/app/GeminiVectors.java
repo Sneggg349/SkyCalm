@@ -16,7 +16,8 @@ import org.json.*;
  * Every Gemini-returned item is verified against a real substring quote from the source post so nothing is invented.
  */
 public final class GeminiVectors {
- private static final String ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+ private static final String BASE = "https://generativelanguage.googleapis.com/v1beta/models";
+ private static final String[] MODELS = {"gemini-flash-latest","gemini-2.5-flash","gemini-3.8-flash","gemini-3.6-flash","gemini-2.5-flash-lite"};
  private static final long MIN_INTERVAL_MS = 60_000L;
  private static final long UTIL_INTERVAL_MS = 5 * 60_000L;
  private static final long UTIL_MAX_AGE_MS = 6 * 3600_000L;
@@ -70,7 +71,7 @@ public final class GeminiVectors {
   final android.os.Handler main=new android.os.Handler(android.os.Looper.getMainLooper());
   WORK.execute(()->{
    int[] code={0};String[] err={""};
-   String text=callGemini(k,"Reply with exactly []",code,err);
+   String text=callGemini(c,k,"Reply with exactly []",code,err);
    if(text!=null){recordOk(c);main.post(()->cb.done(true,200,""));}
    else{recordErr(c,code[0],err[0]);main.post(()->cb.done(false,code[0],err[0]));}
   });
@@ -143,7 +144,7 @@ public final class GeminiVectors {
   WORK.execute(()->{
    try{
     int[] code={0};String[] err={""};
-    String text=callGemini(apiKey,buildPrompt(fresh,area),code,err);
+    String text=callGemini(c,apiKey,buildPrompt(fresh,area),code,err);
     if(text==null){recordErr(c,code[0],err[0]);return;}
     recordOk(c);
     List<Vectors.Item> items=parseAndVerify(text,fresh,now);
@@ -182,7 +183,7 @@ public final class GeminiVectors {
   WORK.execute(()->{
    try{
     int[] code={0};String[] err={""};
-    String text=callGemini(apiKey,buildUtilityPrompt(fresh,area),code,err);
+    String text=callGemini(c,apiKey,buildUtilityPrompt(fresh,area),code,err);
     if(text==null){recordErr(c,code[0],err[0]);return;}
     recordOk(c);
     List<UtilityNote> notes=parseUtilityAndVerify(text,fresh,now);
@@ -200,18 +201,40 @@ public final class GeminiVectors {
    ||x.contains("електро")||x.contains("электро")||x.contains("водо")||x.contains("воду")||x.contains("тепл")||x.contains("опален")||x.contains("отоплен");
  }
 
- private static String callGemini(String apiKey,String prompt,int[] outCode,String[] outErr){
+ private static String callGemini(Context c,String apiKey,String prompt,int[] outCode,String[] outErr){
+  List<String> order=new ArrayList<>();
+  String saved=Repo.prefs(c).getString("aiModel","");
+  if(!saved.isEmpty())order.add(saved);
+  for(String m:MODELS)if(!order.contains(m))order.add(m);
+  String body;
+  try{
+   body=new JSONObject()
+    .put("contents",new JSONArray().put(new JSONObject().put("parts",new JSONArray().put(new JSONObject().put("text",prompt)))))
+    .put("generationConfig",new JSONObject().put("temperature",0).put("responseMimeType","application/json")).toString();
+  }catch(Exception ex){outErr[0]=ex.getClass().getSimpleName();return null;}
+  for(String model:order){
+   String res=callModel(apiKey,model,body,outCode,outErr);
+   if(res!=null){Repo.prefs(c).edit().putString("aiModel",model).apply();return res;}
+   if(outCode[0]!=404)return null;
+  }
+  // All known aliases returned 404: ask Google's /v1beta/models list for a live generateContent flash model.
+  String live=discoverModel(apiKey);
+  if(live!=null&&!order.contains(live)){
+   String res=callModel(apiKey,live,body,outCode,outErr);
+   if(res!=null){Repo.prefs(c).edit().putString("aiModel",live).apply();return res;}
+  }
+  return null;
+ }
+
+ private static String callModel(String apiKey,String model,String body,int[] outCode,String[] outErr){
   HttpURLConnection conn=null;
   try{
-   JSONObject body=new JSONObject()
-    .put("contents",new JSONArray().put(new JSONObject().put("parts",new JSONArray().put(new JSONObject().put("text",prompt)))))
-    .put("generationConfig",new JSONObject().put("temperature",0).put("responseMimeType","application/json"));
-   conn=(HttpURLConnection)new URL(ENDPOINT).openConnection();
+   conn=(HttpURLConnection)new URL(BASE+"/"+model+":generateContent").openConnection();
    conn.setRequestMethod("POST");conn.setConnectTimeout(5000);conn.setReadTimeout(9000);
    conn.setDoOutput(true);conn.setUseCaches(false);
    conn.setRequestProperty("Content-Type","application/json");
    conn.setRequestProperty("x-goog-api-key",apiKey);
-   try(OutputStream out=conn.getOutputStream()){out.write(body.toString().getBytes(StandardCharsets.UTF_8));}
+   try(OutputStream out=conn.getOutputStream()){out.write(body.getBytes(StandardCharsets.UTF_8));}
    int code=conn.getResponseCode();
    outCode[0]=code;
    if(code!=200){outErr[0]="HTTP "+code;return null;}
@@ -219,7 +242,34 @@ public final class GeminiVectors {
    try(InputStream in=conn.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){bytes.write(buf,0,n);if(bytes.size()>200_000){outErr[0]="too large";return null;}}}
    JSONObject resp=new JSONObject(bytes.toString("UTF-8"));
    return resp.getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text");
-  }catch(Exception ex){outErr[0]=ex.getClass().getSimpleName();return null;
+  }catch(Exception ex){outCode[0]=0;outErr[0]=ex.getClass().getSimpleName();return null;
+  }finally{if(conn!=null)conn.disconnect();}
+ }
+
+ private static String discoverModel(String apiKey){
+  HttpURLConnection conn=null;
+  try{
+   conn=(HttpURLConnection)new URL(BASE).openConnection();
+   conn.setRequestMethod("GET");conn.setConnectTimeout(5000);conn.setReadTimeout(7000);
+   conn.setUseCaches(false);conn.setRequestProperty("x-goog-api-key",apiKey);
+   if(conn.getResponseCode()!=200)return null;
+   ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+   try(InputStream in=conn.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){bytes.write(buf,0,n);if(bytes.size()>500_000)return null;}}
+   JSONArray models=new JSONObject(bytes.toString("UTF-8")).optJSONArray("models");
+   if(models==null)return null;
+   String fallback=null;
+   for(int i=0;i<models.length();i++){
+    JSONObject m=models.optJSONObject(i);if(m==null)continue;
+    String name=m.optString("name","");
+    if(name.startsWith("models/"))name=name.substring(7);
+    JSONArray methods=m.optJSONArray("supportedGenerationMethods");
+    boolean ok=false;if(methods!=null)for(int j=0;j<methods.length();j++)if("generateContent".equals(methods.optString(j)))ok=true;
+    if(!ok||name.isEmpty())continue;
+    if(name.contains("flash")&&!name.contains("image")&&!name.contains("tts")&&!name.contains("audio"))return name;
+    if(fallback==null&&name.startsWith("gemini-"))fallback=name;
+   }
+   return fallback;
+  }catch(Exception ignored){return null;
   }finally{if(conn!=null)conn.disconnect();}
  }
 
