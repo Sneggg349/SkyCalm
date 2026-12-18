@@ -631,6 +631,7 @@
   <string name="feat_fix_age">"Ваше место определено: %s"</string>
   <string name="feat_search_maps">"Искать в картах"</string>
   <string name="feat_banner_blocked">"Уведомления выключены. О тревоге телефон не сообщит."</string>
+  <string name="feat_banner_blocked_voice">"Уведомления выключены. О тревоге скажет только голос."</string>
   <string name="feat_banner_slow">"Частые проверки выключены. Уведомления могут опаздывать."</string>
   <string name="feat_turn_on">"Включить"</string>
   <string name="feat_hide">"Скрыть"</string>

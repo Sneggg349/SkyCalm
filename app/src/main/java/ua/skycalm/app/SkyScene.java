@@ -37,8 +37,10 @@ final class SkyScene extends View {
   Motion.wake(this);
  }
  /** Open sky: from edge to edge behind the place name, no rounded corners; `sheet` is the part covered by the page. */
- boolean open;int sheet;
+ boolean open;int sheet;float cropFrom,cropWidth;
  SkyScene open(int sheet){open=true;this.sheet=sheet;return this;}
+ /** Keeps the sun and moon inside a cropped widget slice so they are never half-cut on an edge. */
+ SkyScene crop(float from,float width){cropFrom=from;cropWidth=width;return this;}
  private float unit(int w,int h){return open?Math.min(h/148f,w/310f):h/148f;}
  /** Colour at the very top, so the status bar continues the sky. */
  int top(){sky();return colors[0];}
@@ -91,6 +93,7 @@ final class SkyScene extends View {
   float clear=(overcast?.18f:1)*(1-fog)*(1-alert*.55f);
   if(nightK>0)for(int i=0;i<54;i++){float tw=i%6==0?.62f+.38f*(float)Math.sin(t*(.7f+rnd(i+900)*.9f)+i):1;float a=(.25f+.65f*rnd(i+300))*tw*nightK*clear;p.setColor(0xffffffff);p.setAlpha(Math.round(255*a));c.drawCircle(rnd(i+100)*w,rnd(i+200)*h*.62f,(.45f+.75f*rnd(i+400)*rnd(i+500))*d,p);}
   float ox=w*(.1f+.8f*(float)Math.max(0,Math.min(1,sunX))),arc=(float)Math.sin(Math.PI*Math.max(0,Math.min(1,sunX))),oy=open?Math.max(h*(.5f-.3f*arc),92*d):h*(.5f-.3f*arc);
+  if(cropWidth>0){float pad=18*u,lo=cropFrom+pad,hi=cropFrom+cropWidth-pad;if(lo<=hi)ox=Math.max(lo,Math.min(hi,ox));else ox=cropFrom+cropWidth*.5f;}
   if(night)moon(c,ox,oy,9*u,mid,clear*Math.max(.35f,nightK));
   else{float a=(overcast?.3f:1)*(1-fog*.8f)*(1-alert);p.setColor(0xfffff3d6);p.setAlpha(Math.round(40*a));c.drawCircle(ox,oy,18*u,p);p.setAlpha(Math.round(235*a));c.drawCircle(ox,oy,9*u,p);}
 

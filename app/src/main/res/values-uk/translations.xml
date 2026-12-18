@@ -631,6 +631,7 @@
   <string name="feat_fix_age">"Ваше місце визначено: %s"</string>
   <string name="feat_search_maps">"Шукати в мапах"</string>
   <string name="feat_banner_blocked">"Сповіщення вимкнено. Про тривогу телефон не повідомить."</string>
+  <string name="feat_banner_blocked_voice">"Сповіщення вимкнено. Про тривогу скаже лише голос."</string>
   <string name="feat_banner_slow">"Часті перевірки вимкнено. Сповіщення можуть запізнюватися."</string>
   <string name="feat_turn_on">"Увімкнути"</string>
   <string name="feat_hide">"Сховати"</string>

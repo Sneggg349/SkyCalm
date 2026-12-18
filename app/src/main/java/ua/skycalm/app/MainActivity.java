@@ -226,7 +226,8 @@ public class MainActivity extends Activity {
  /** One line when alerts may not reach the user. Each kind can be hidden for a week. */
  void banner(){
   boolean blocked=!mayNotify();if(!blocked&&monitored())return;String key=blocked?"bannerBlocked":"bannerSlow";if(System.currentTimeMillis()-Repo.prefs(this).getLong(key,0)<7L*24*3600_000L)return;
-  LinearLayout b=card(Glass.TINT_WARN);b.setPadding(dp(20),dp(12),dp(20),dp(4));b.addView(text(L.s(this,blocked?R.string.feat_banner_blocked:R.string.feat_banner_slow),14,INK,false));ViewGroup l=links();
+  int msg=blocked?(Voice.on(this)?R.string.feat_banner_blocked_voice:R.string.feat_banner_blocked):R.string.feat_banner_slow;
+  LinearLayout b=card(Glass.TINT_WARN);b.setPadding(dp(20),dp(12),dp(20),dp(4));b.addView(text(L.s(this,msg),14,INK,false));ViewGroup l=links();
   l.addView(link(L.s(this,R.string.feat_turn_on),()->{if(blocked)appNotificationSettings();else{MonitorService.enable(this);h.postDelayed(()->{if(visible)render();},300);}}));
   l.addView(link(L.s(this,R.string.feat_hide),()->{Repo.prefs(this).edit().putLong(key,System.currentTimeMillis()).apply();render();}));b.addView(l);
  }

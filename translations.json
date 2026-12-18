@@ -3792,6 +3792,12 @@
     "en": "Notifications are off. The phone will not tell you about an alert."
   },
   {
+    "id": "feat_banner_blocked_voice",
+    "uk": "Сповіщення вимкнено. Про тривогу скаже лише голос.",
+    "ru": "Уведомления выключены. О тревоге скажет только голос.",
+    "en": "Notifications are off. Only voice will announce an alert."
+  },
+  {
     "id": "feat_banner_slow",
     "uk": "Часті перевірки вимкнено. Сповіщення можуть запізнюватися.",
     "ru": "Частые проверки выключены. Уведомления могут опаздывать.",

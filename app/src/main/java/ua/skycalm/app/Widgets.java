@@ -38,7 +38,7 @@ public final class Widgets {
  static Bitmap sky(Context c,int state,int wDp,int hDp,int corners,boolean cut){
   float d=c.getResources().getDisplayMetrics().density,k=Math.min(1,1000/(wDp*d));int w=Math.max(1,Math.round(wDp*d*k)),h=Math.max(1,Math.round(hDp*d*k));SkyScene s=SkyScene.now(c);
   String key=s.region+"/"+s.weather+"/"+s.dark+"/"+state+"/"+w+"/"+h+"/"+corners+"/"+System.currentTimeMillis()/600_000L;Bitmap was=skies.get(key);if(was!=null)return was;
-  int full=cut?Math.max(w,Math.round(h*1.6f)):w,from=Math.round((full-w)*.82f);s.still(state);Bitmap raw=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888),out=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
+  int full=cut?Math.max(w,Math.round(h*1.6f)):w,from=Math.round((full-w)*.82f);if(cut)s.crop(from,w);s.still(state);Bitmap raw=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888),out=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888);
   s.measure(View.MeasureSpec.makeMeasureSpec(full,View.MeasureSpec.EXACTLY),View.MeasureSpec.makeMeasureSpec(h,View.MeasureSpec.EXACTLY));s.layout(0,0,full,h);Canvas g=new Canvas(raw);g.translate(-from,0);s.draw(g);
   Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);p.setShader(new BitmapShader(raw,Shader.TileMode.CLAMP,Shader.TileMode.CLAMP));float r=24*d*k;Path path=new Path();path.addRoundRect(0,0,w,h,corners==1?new float[]{r,r,r,r,0,0,0,0}:new float[]{r,r,0,0,0,0,r,r},Path.Direction.CW);new Canvas(out).drawPath(path,p);raw.recycle();
   skies.put(key,out);return out;
@@ -115,7 +115,7 @@ public final class Widgets {
   if(group==null){v.setTextViewText(R.id.pw_title,L.s(lc,R.string.feat_power_title));v.setTextViewText(R.id.pw_state,L.s(lc,R.string.feat_w_power_none));v.setTextViewText(R.id.pw_sub,"");v.setViewVisibility(R.id.pw_grid,View.GONE);return v;}
   v.setTextViewText(R.id.pw_title,String.format(Locale.ROOT,L.s(lc,R.string.feat_w_power_title),group));
   Power.Schedule sch=PowerInfo.plan(c);java.time.ZonedDateTime k=PowerInfo.now();Power.Day d=Power.forDate(sch,k.toLocalDate().toString());int minute=k.getHour()*60+k.getMinute();
-  if(d==null){v.setTextViewText(R.id.pw_state,L.s(lc,R.string.feat_power_failed));v.setTextColor(R.id.pw_state,gold(light));v.setTextViewText(R.id.pw_sub,"");v.setViewVisibility(R.id.pw_grid,View.GONE);return v;}
+  if(d==null){v.setTextViewText(R.id.pw_state,L.s(lc,R.string.ui_040));v.setTextColor(R.id.pw_state,gold(light));v.setTextViewText(R.id.pw_sub,L.s(lc,R.string.feat_power_failed));v.setViewVisibility(R.id.pw_grid,View.GONE);return v;}
   PowerInfo.Info info=PowerInfo.get(c);
   if(d.emergency()){v.setTextViewText(R.id.pw_state,L.s(lc,R.string.feat_power_emergency_title));v.setTextColor(R.id.pw_state,gold(light));v.setTextViewText(R.id.pw_sub,L.s(lc,R.string.feat_power_emergency_day));}
   else if(info!=null){v.setTextViewText(R.id.pw_state,L.s(lc,info.off?R.string.feat_power_off_now:R.string.feat_power_on_now));v.setTextColor(R.id.pw_state,info.off?gold(light):ink(light));v.setTextViewText(R.id.pw_sub,info.change<0?PowerInfo.line(lc,info):String.format(Locale.ROOT,L.s(lc,info.off?R.string.feat_w_next_on:R.string.feat_w_next_off),(info.nextDay?L.s(lc,R.string.feat_power_tomorrow).toLowerCase(Locale.ROOT)+", ":"")+Power.hm(info.change)));}
