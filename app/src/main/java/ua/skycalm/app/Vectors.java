@@ -15,8 +15,13 @@ public final class Vectors {
   public final long time;
   /** Compass heading degrees (0 = north, 90 = east, 180 = south, 270 = west) or -1 if no compass origin was stated. */
   public final int bearing;
+  /** True when explicitly matched near the user's chosen place/district (never changes official status). */
+  public final boolean near;
   Item(String target, String from, String to, String source, String quote, long time, int bearing){
-   this.target=target;this.from=from;this.to=to;this.source=source;this.quote=quote;this.time=time;this.bearing=bearing;
+   this(target,from,to,source,quote,time,bearing,false);
+  }
+  Item(String target, String from, String to, String source, String quote, long time, int bearing, boolean near){
+   this.target=target;this.from=from;this.to=to;this.source=source;this.quote=quote;this.time=time;this.bearing=bearing;this.near=near;
   }
  }
 

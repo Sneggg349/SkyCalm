@@ -3888,6 +3888,48 @@
     "en": "Clear key"
   },
   {
+    "id": "feat_vec_near",
+    "uk": "Поруч із вашим районом",
+    "ru": "Рядом с вашим районом",
+    "en": "Near your district"
+  },
+  {
+    "id": "feat_uid_title",
+    "uk": "Коротко: світло, тепло, вода (Gemini)",
+    "ru": "Коротко: свет, тепло, вода (Gemini)",
+    "en": "Summary: power, heat, water (Gemini)"
+  },
+  {
+    "id": "feat_uid_sub",
+    "uk": "Неофіційна вижимка з дописів · перевірено за цитатою",
+    "ru": "Неофициальная выжимка из постов · проверено по цитате",
+    "en": "Unofficial summary from posts · verified by quote"
+  },
+  {
+    "id": "feat_uid_power",
+    "uk": "Світло",
+    "ru": "Свет",
+    "en": "Power"
+  },
+  {
+    "id": "feat_uid_water",
+    "uk": "Вода",
+    "ru": "Вода",
+    "en": "Water"
+  },
+  {
+    "id": "feat_uid_heat",
+    "uk": "Тепло",
+    "ru": "Тепло",
+    "en": "Heat"
+  },
+  {
+    "id": "feat_uid_other",
+    "uk": "Комунальні",
+    "ru": "Коммунальные",
+    "en": "Utilities"
+  },
+  {
     "id": "feat_banner_slow",
     "uk": "Часті перевірки вимкнено. Сповіщення можуть запізнюватися.",
     "ru": "Частые проверки выключены. Уведомления могут опаздывать.",

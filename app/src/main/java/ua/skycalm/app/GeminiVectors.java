@@ -8,15 +8,29 @@ import java.util.concurrent.*;
 import org.json.*;
 
 /**
- * Optional Gemini-assisted extraction of unofficial flight vectors from recent monitoring posts.
- * Disabled by default; requires the user's own API key from Settings. Every returned item is checked
- * against the real source post text (exact quote substring) so Gemini cannot invent targets or routes.
+ * Optional Gemini-assisted analysis of monitoring posts (disabled by default; user's own API key):
+ * 1) Flight vectors with optional district/suburb proximity flag (`near`).
+ * 2) Short utility digests (power / heat / water) from long official utility posts.
+ * 3) Smart duplicate grouping across channels (with deterministic token similarity even without Gemini).
+ *
+ * Every Gemini-returned item is verified against a real substring quote from the source post so nothing is invented.
  */
 public final class GeminiVectors {
  private static final String ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
  private static final long MIN_INTERVAL_MS = 60_000L;
+ private static final long UTIL_INTERVAL_MS = 5 * 60_000L;
+ private static final long UTIL_MAX_AGE_MS = 6 * 3600_000L;
+ private static final long DUP_WINDOW_MS = 10 * 60_000L;
  private static final ExecutorService WORK = Executors.newSingleThreadExecutor();
- private static volatile boolean running;
+ private static volatile boolean running, runningUtil;
+
+ public static final class UtilityNote {
+  public final String topic, summary, source, quote;
+  public final long time;
+  UtilityNote(String topic,String summary,String source,String quote,long time){
+   this.topic=topic;this.summary=summary;this.source=source;this.quote=quote;this.time=time;
+  }
+ }
 
  public static boolean on(Context c){return Repo.prefs(c).getBoolean("aiOn",false);}
  public static String key(Context c){return Repo.prefs(c).getString("aiKey","").trim();}
@@ -24,12 +38,14 @@ public final class GeminiVectors {
 
  public static void save(Context c,boolean enabled,String apiKey){
   SharedPreferences.Editor e=Repo.prefs(c).edit().putBoolean("aiOn",enabled).putString("aiKey",apiKey==null?"":apiKey.trim());
-  if(!enabled||apiKey==null||apiKey.trim().isEmpty()){e.remove("aiCache").remove("aiCacheAt").remove("aiHash");}
+  if(!enabled||apiKey==null||apiKey.trim().isEmpty()){
+   e.remove("aiCache").remove("aiCacheAt").remove("aiHash").remove("aiUtilCache").remove("aiUtilAt").remove("aiUtilHash");
+  }
   e.apply();
  }
 
  public static void clearCache(Context c){
-  Repo.prefs(c).edit().remove("aiCache").remove("aiCacheAt").remove("aiHash").apply();
+  Repo.prefs(c).edit().remove("aiCache").remove("aiCacheAt").remove("aiHash").remove("aiUtilCache").remove("aiUtilAt").remove("aiUtilHash").apply();
  }
 
  public static List<Vectors.Item> cached(Context c,long now){
@@ -45,7 +61,26 @@ public final class GeminiVectors {
     JSONObject o=arr.getJSONObject(i);
     long time=o.optLong("time",at);
     if(now-time>Vectors.MAX_AGE_MS)continue;
-    out.add(new Vectors.Item(o.optString("target",""),"",o.optString("to",""),o.optString("source",""),o.optString("quote",""),time,o.optInt("bearing",-1)));
+    out.add(new Vectors.Item(o.optString("target",""),"",o.optString("to",""),o.optString("source",""),o.optString("quote",""),time,o.optInt("bearing",-1),o.optBoolean("near",false)));
+   }
+  }catch(Exception ignored){}
+  return out;
+ }
+
+ public static List<UtilityNote> cachedUtility(Context c,long now){
+  SharedPreferences p=Repo.prefs(c);
+  long at=p.getLong("aiUtilAt",0);
+  if(!enabled(c)||at<=0||now-at>UTIL_MAX_AGE_MS)return Collections.emptyList();
+  String raw=p.getString("aiUtilCache","");
+  if(raw.isEmpty())return Collections.emptyList();
+  List<UtilityNote> out=new ArrayList<>();
+  try{
+   JSONArray arr=new JSONArray(raw);
+   for(int i=0;i<arr.length();i++){
+    JSONObject o=arr.getJSONObject(i);
+    long time=o.optLong("time",at);
+    if(now-time>UTIL_MAX_AGE_MS)continue;
+    out.add(new UtilityNote(o.optString("topic","other"),o.optString("summary",""),o.optString("source",""),o.optString("quote",""),time));
    }
   }catch(Exception ignored){}
   return out;
@@ -71,41 +106,94 @@ public final class GeminiVectors {
   if(hash==prefs.getInt("aiHash",0)&&now-prefs.getLong("aiCacheAt",0)<Vectors.MAX_AGE_MS)return;
   if(now-prefs.getLong("aiLastTry",0)<MIN_INTERVAL_MS)return;
   final String apiKey=key(c);
+  final Place place=Place.current(c);
+  final String district=prefs.getString("district","").trim();
+  final String area=place.label()+(district.isEmpty()?"":", "+district);
   running=true;
   prefs.edit().putLong("aiLastTry",now).apply();
   WORK.execute(()->{
-   HttpURLConnection conn=null;
    try{
-    String prompt=buildPrompt(fresh);
-    JSONObject body=new JSONObject()
-     .put("contents",new JSONArray().put(new JSONObject().put("parts",new JSONArray().put(new JSONObject().put("text",prompt)))))
-     .put("generationConfig",new JSONObject().put("temperature",0).put("responseMimeType","application/json"));
-    conn=(HttpURLConnection)new URL(ENDPOINT).openConnection();
-    conn.setRequestMethod("POST");conn.setConnectTimeout(5000);conn.setReadTimeout(9000);
-    conn.setDoOutput(true);conn.setUseCaches(false);
-    conn.setRequestProperty("Content-Type","application/json");
-    conn.setRequestProperty("x-goog-api-key",apiKey);
-    try(OutputStream out=conn.getOutputStream()){out.write(body.toString().getBytes(StandardCharsets.UTF_8));}
-    if(conn.getResponseCode()!=200)return;
-    ByteArrayOutputStream bytes=new ByteArrayOutputStream();
-    try(InputStream in=conn.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){bytes.write(buf,0,n);if(bytes.size()>200_000)return;}}
-    JSONObject resp=new JSONObject(bytes.toString("UTF-8"));
-    String text=resp.getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text");
+    String text=callGemini(apiKey,buildPrompt(fresh,area));
+    if(text==null)return;
     List<Vectors.Item> items=parseAndVerify(text,fresh,now);
     JSONArray saveArr=new JSONArray();
-    for(Vectors.Item it:items)saveArr.put(new JSONObject().put("target",it.target).put("to",it.to).put("source",it.source).put("quote",it.quote).put("time",it.time).put("bearing",it.bearing));
+    for(Vectors.Item it:items)saveArr.put(new JSONObject().put("target",it.target).put("to",it.to).put("source",it.source).put("quote",it.quote).put("time",it.time).put("bearing",it.bearing).put("near",it.near));
     Repo.prefs(c).edit().putString("aiCache",saveArr.toString()).putLong("aiCacheAt",System.currentTimeMillis()).putInt("aiHash",hash).apply();
    }catch(Exception ignored){
-   }finally{if(conn!=null)conn.disconnect();running=false;}
+   }finally{running=false;}
   });
  }
 
- private static String buildPrompt(List<Engine.Post> posts){
+ /** Optional short summary of recent power / heat / water posts (max 6h old, cooldown 5 min). */
+ public static void analyzeUtilityIfNeeded(Context context,List<Engine.Post> posts){
+  if(!enabled(context)||posts==null||posts.isEmpty()||runningUtil)return;
+  final Context c=context.getApplicationContext();
+  final long now=System.currentTimeMillis();
+  List<Engine.Post> fresh=new ArrayList<>();
+  StringBuilder sig=new StringBuilder();
+  for(Engine.Post p:posts){
+   if(p==null||p.text==null||p.text.trim().length()<25)continue;
+   if(p.time<=0||now-p.time>UTIL_MAX_AGE_MS)continue;
+   if(!isUtility(p.text))continue;
+   fresh.add(p);
+   sig.append(p.source).append(':').append(p.id).append(';');
+   if(fresh.size()>=6)break;
+  }
+  if(fresh.isEmpty())return;
+  final int hash=sig.toString().hashCode();
+  SharedPreferences prefs=Repo.prefs(c);
+  if(hash==prefs.getInt("aiUtilHash",0)&&now-prefs.getLong("aiUtilAt",0)<UTIL_MAX_AGE_MS)return;
+  if(now-prefs.getLong("aiUtilLastTry",0)<UTIL_INTERVAL_MS)return;
+  final String apiKey=key(c);
+  final String area=Place.current(c).label();
+  runningUtil=true;
+  prefs.edit().putLong("aiUtilLastTry",now).apply();
+  WORK.execute(()->{
+   try{
+    String text=callGemini(apiKey,buildUtilityPrompt(fresh,area));
+    if(text==null)return;
+    List<UtilityNote> notes=parseUtilityAndVerify(text,fresh,now);
+    JSONArray arr=new JSONArray();
+    for(UtilityNote n:notes)arr.put(new JSONObject().put("topic",n.topic).put("summary",n.summary).put("source",n.source).put("quote",n.quote).put("time",n.time));
+    Repo.prefs(c).edit().putString("aiUtilCache",arr.toString()).putLong("aiUtilAt",System.currentTimeMillis()).putInt("aiUtilHash",hash).apply();
+   }catch(Exception ignored){
+   }finally{runningUtil=false;}
+  });
+ }
+
+ private static boolean isUtility(String s){
+  String x=s.toLowerCase(Locale.ROOT);
+  return x.contains("світл")||x.contains("свет")||x.contains("відключ")||x.contains("отключ")||x.contains("графік")||x.contains("график")
+   ||x.contains("електро")||x.contains("электро")||x.contains("водо")||x.contains("воду")||x.contains("тепл")||x.contains("опален")||x.contains("отоплен");
+ }
+
+ private static String callGemini(String apiKey,String prompt)throws Exception{
+  HttpURLConnection conn=null;
+  try{
+   JSONObject body=new JSONObject()
+    .put("contents",new JSONArray().put(new JSONObject().put("parts",new JSONArray().put(new JSONObject().put("text",prompt)))))
+    .put("generationConfig",new JSONObject().put("temperature",0).put("responseMimeType","application/json"));
+   conn=(HttpURLConnection)new URL(ENDPOINT).openConnection();
+   conn.setRequestMethod("POST");conn.setConnectTimeout(5000);conn.setReadTimeout(9000);
+   conn.setDoOutput(true);conn.setUseCaches(false);
+   conn.setRequestProperty("Content-Type","application/json");
+   conn.setRequestProperty("x-goog-api-key",apiKey);
+   try(OutputStream out=conn.getOutputStream()){out.write(body.toString().getBytes(StandardCharsets.UTF_8));}
+   if(conn.getResponseCode()!=200)return null;
+   ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+   try(InputStream in=conn.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){bytes.write(buf,0,n);if(bytes.size()>200_000)return null;}}
+   JSONObject resp=new JSONObject(bytes.toString("UTF-8"));
+   return resp.getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text");
+  }finally{if(conn!=null)conn.disconnect();}
+ }
+
+ private static String buildPrompt(List<Engine.Post> posts,String area){
   StringBuilder b=new StringBuilder();
   b.append("Extract ONLY explicitly stated active aerial threat flight vectors from these Ukrainian monitoring posts. ");
   b.append("Ignore all-clear/shot-down/no-threat posts. Do NOT guess or invent anything. ");
+  b.append("User location: ").append(area).append(". Set \"near\":true ONLY if the post mentions this city, district, bank, highway, or adjacent suburb. ");
   b.append("Return a JSON array (max 3 items) where each object has: ");
-  b.append("{\"target\":\"drone|missile|ballistic|kab\",\"to\":\"city/place\",\"bearing\":0-359 or -1,\"source\":\"channel\",\"quote\":\"exact short substring from the post\"}. ");
+  b.append("{\"target\":\"drone|missile|ballistic|kab\",\"to\":\"city/place\",\"bearing\":0-359 or -1,\"near\":true|false,\"source\":\"channel\",\"quote\":\"exact short substring from the post\"}. ");
   b.append("If there are no active vectors, return []. Posts:\n");
   for(Engine.Post p:posts){
    String txt=p.text.replaceAll("\\s+"," ").trim();
@@ -115,19 +203,39 @@ public final class GeminiVectors {
   return b.toString();
  }
 
- /** Parses Gemini JSON output and rejects any entry whose quote does not appear in a real input post. */
- public static List<Vectors.Item> parseAndVerify(String rawText,List<Engine.Post> posts,long now){
-  if(rawText==null||posts==null||posts.isEmpty())return Collections.emptyList();
+ private static String buildUtilityPrompt(List<Engine.Post> posts,String area){
+  StringBuilder b=new StringBuilder();
+  b.append("Summarize ONLY key facts (when, who, how long) about power, heat, or water outages/schedules from these posts. ");
+  b.append("Do NOT invent numbers or times. User location: ").append(area).append(". ");
+  b.append("Return a JSON array (max 3 items): {\"topic\":\"power|water|heat|other\",\"summary\":\"1 short sentence in Ukrainian\",\"quote\":\"exact short substring from the post\"}. ");
+  b.append("If nothing concrete is stated, return []. Posts:\n");
+  for(Engine.Post p:posts){
+   String txt=p.text.replaceAll("\\s+"," ").trim();
+   if(txt.length()>500)txt=txt.substring(0,500);
+   b.append("[@").append(p.source).append("] ").append(txt).append("\n");
+  }
+  return b.toString();
+ }
+
+ private static String unwrapJsonArray(String rawText){
+  if(rawText==null)return null;
   String clean=rawText.trim();
   if(clean.startsWith("```")){
    int nl=clean.indexOf('\n');if(nl>=0)clean=clean.substring(nl+1);
    if(clean.endsWith("```"))clean=clean.substring(0,clean.length()-3).trim();
   }
   int start=clean.indexOf('['),end=clean.lastIndexOf(']');
-  if(start<0||end<=start)return Collections.emptyList();
+  if(start<0||end<=start)return null;
+  return clean.substring(start,end+1);
+ }
+
+ /** Parses Gemini vector JSON and rejects any entry whose quote does not appear in a real input post. */
+ public static List<Vectors.Item> parseAndVerify(String rawText,List<Engine.Post> posts,long now){
+  if(posts==null||posts.isEmpty())return Collections.emptyList();
+  String json=unwrapJsonArray(rawText);if(json==null)return Collections.emptyList();
   List<Vectors.Item> out=new ArrayList<>();
   try{
-   JSONArray arr=new JSONArray(clean.substring(start,end+1));
+   JSONArray arr=new JSONArray(json);
    for(int i=0;i<arr.length()&&out.size()<Vectors.MAX_ITEMS;i++){
     JSONObject o=arr.optJSONObject(i);if(o==null)continue;
     String quote=norm(o.optString("quote",""));
@@ -143,10 +251,85 @@ public final class GeminiVectors {
     String src=match.source==null?"":match.source;
     String shown=o.optString("quote","").trim();
     if(shown.length()>110)shown=shown.substring(0,107).trim()+"…";
-    out.add(new Vectors.Item(target,"",to,src,shown,match.time>0?match.time:now,bearing));
+    out.add(new Vectors.Item(target,"",to,src,shown,match.time>0?match.time:now,bearing,o.optBoolean("near",false)));
    }
   }catch(Exception ignored){}
   return out;
+ }
+
+ /** Parses Gemini utility summaries and rejects any entry whose quote does not appear in a real input post. */
+ public static List<UtilityNote> parseUtilityAndVerify(String rawText,List<Engine.Post> posts,long now){
+  if(posts==null||posts.isEmpty())return Collections.emptyList();
+  String json=unwrapJsonArray(rawText);if(json==null)return Collections.emptyList();
+  List<UtilityNote> out=new ArrayList<>();
+  try{
+   JSONArray arr=new JSONArray(json);
+   for(int i=0;i<arr.length()&&out.size()<3;i++){
+    JSONObject o=arr.optJSONObject(i);if(o==null)continue;
+    String quote=norm(o.optString("quote",""));
+    String summary=o.optString("summary","").trim();
+    if(quote.length()<4||summary.length()<4)continue;
+    Engine.Post match=findMatch(quote,posts);
+    if(match==null)continue; // Reject hallucinated summaries.
+    String topic=o.optString("topic","other").trim().toLowerCase(Locale.ROOT);
+    if(!topic.equals("power")&&!topic.equals("water")&&!topic.equals("heat"))topic="other";
+    if(summary.length()>160)summary=summary.substring(0,157).trim()+"…";
+    String shown=o.optString("quote","").trim();
+    if(shown.length()>100)shown=shown.substring(0,97).trim()+"…";
+    out.add(new UtilityNote(topic,summary,match.source==null?"":match.source,shown,match.time>0?match.time:now));
+   }
+  }catch(Exception ignored){}
+  return out;
+ }
+
+ /** Groups exact duplicates via Engine.group, then merges paraphrased duplicates across different channels within 10 minutes. */
+ public static List<List<Engine.Post>> groupSmart(List<Engine.Post> posts){
+  List<List<Engine.Post>> base=Engine.group(posts);
+  if(base.size()<=1)return base;
+  List<List<Engine.Post>> out=new ArrayList<>();
+  List<Set<String>> toks=new ArrayList<>();
+  for(List<Engine.Post> g:base){
+   if(g.isEmpty())continue;
+   Engine.Post lead=g.get(0);
+   Set<String> t=tokens(lead.text);
+   int mergeIdx=-1;
+   if(t.size()>=3){
+    for(int i=0;i<out.size();i++){
+     Engine.Post other=out.get(i).get(0);
+     if(other.source.equals(lead.source))continue;
+     if(Math.abs(other.time-lead.time)>DUP_WINDOW_MS)continue;
+     if(jaccard(t,toks.get(i))>=0.48){mergeIdx=i;break;}
+    }
+   }
+   if(mergeIdx>=0){
+    out.get(mergeIdx).addAll(g);
+    toks.get(mergeIdx).addAll(t);
+   }else{
+    out.add(new ArrayList<>(g));
+    toks.add(t);
+   }
+  }
+  return out;
+ }
+
+ private static Set<String> tokens(String s){
+  Set<String> out=new HashSet<>();
+  if(s==null)return out;
+  for(String w:norm(s).split("[^\\p{L}\\p{Nd}]+")){
+   if(w.length()<3)continue;
+   if(w.equals("бпла")||w.equals("шахед")||w.equals("шахеди")||w.equals("shahed")||w.equals("дрон")||w.equals("дрони"))w="drone";
+   else if(w.equals("курсом")||w.equals("курс")||w.equals("напрямку")||w.equals("направлении")||w.equals("прямує")||w.equals("летить")||w.equals("летит"))w="dir";
+   else if(w.equals("київ")||w.equals("киев")||w.equals("києва")||w.equals("киева")||w.equals("київу"))w="kyiv";
+   out.add(w);
+  }
+  return out;
+ }
+
+ private static double jaccard(Set<String> a,Set<String> b){
+  if(a.isEmpty()||b.isEmpty())return 0;
+  int inter=0;
+  for(String x:a)if(b.contains(x))inter++;
+  return inter/(double)(a.size()+b.size()-inter);
  }
 
  private static Engine.Post findMatch(String normQuote,List<Engine.Post> posts){

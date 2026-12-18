@@ -647,6 +647,13 @@
   <string name="feat_ai_key_need">"Потрібен ключ API"</string>
   <string name="feat_ai_on">"Увімкнено · ключ задано"</string>
   <string name="feat_ai_clear">"Очистити ключ"</string>
+  <string name="feat_vec_near">"Поруч із вашим районом"</string>
+  <string name="feat_uid_title">"Коротко: світло, тепло, вода (Gemini)"</string>
+  <string name="feat_uid_sub">"Неофіційна вижимка з дописів · перевірено за цитатою"</string>
+  <string name="feat_uid_power">"Світло"</string>
+  <string name="feat_uid_water">"Вода"</string>
+  <string name="feat_uid_heat">"Тепло"</string>
+  <string name="feat_uid_other">"Комунальні"</string>
   <string name="feat_banner_slow">"Часті перевірки вимкнено. Сповіщення можуть запізнюватися."</string>
   <string name="feat_turn_on">"Увімкнути"</string>
   <string name="feat_hide">"Сховати"</string>

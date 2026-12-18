@@ -232,6 +232,7 @@ public class MainActivity extends Activity {
   for(Vectors.Item it:base){String k=it.target+"|"+it.to.toLowerCase(Locale.ROOT);if(!merged.containsKey(k))merged.put(k,it);}
   List<Vectors.Item> items=new ArrayList<>(merged.values());
   if(items.isEmpty())return;
+  items.sort((a,b)->a.near==b.near?Long.compare(b.time,a.time):a.near?-1:1);
   if(items.size()>4)items=items.subList(0,4);
   LinearLayout c=card(CARD);
   tileHead(c,R.drawable.ic_l_navigation,R.string.feat_vec_title);
@@ -239,13 +240,14 @@ public class MainActivity extends Activity {
   for(int i=0;i<items.size();i++){
    Vectors.Item it=items.get(i);
    LinearLayout r=row();r.setGravity(Gravity.TOP);r.setPadding(0,dp(i==0?0:8),0,dp(i==items.size()-1?0:8));
-   ImageView arrow=icon(R.drawable.ic_l_navigation,it.target.equals("ballistic")?Glass.RED:GOLD);
+   ImageView arrow=icon(R.drawable.ic_l_navigation,it.near||it.target.equals("ballistic")?Glass.RED:GOLD);
    arrow.setRotation(it.bearing>=0?it.bearing:45f);
    LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(dp(18),dp(18));ap.topMargin=dp(2);ap.rightMargin=dp(12);r.addView(arrow,ap);
    LinearLayout col=column();
    String kind=L.s(this,it.target.equals("ballistic")?R.string.feat_vec_ballistic:it.target.equals("kab")?R.string.feat_vec_kab:it.target.equals("drone")?R.string.feat_vec_drone:it.target.equals("missile")?R.string.feat_vec_missile:R.string.feat_vec_target);
    String head=it.to.isEmpty()?kind:kind+" \u2192 "+it.to;
    col.addView(text(head,15,INK,true));
+   if(it.near)col.addView(text(L.s(this,R.string.feat_vec_near),12,Glass.RED,true));
    col.addView(text(it.quote,13,MUTED,false));
    col.addView(text("@"+it.source+" \u00b7 "+L.age(this,it.time,now),12,FAINT,false));
    r.addView(col,new LinearLayout.LayoutParams(0,-2,1));
@@ -401,6 +403,7 @@ public class MainActivity extends Activity {
  }
  /** Home card: weather (and frost during outages) everywhere; heating and water news for Kyiv. */
  void home(){
+  utilityDigestCard();
   Place place=Place.current(this);android.content.SharedPreferences p=Repo.prefs(this);long now=System.currentTimeMillis();
   Weather.Data w=null;try{String b=p.getString("weatherBody","");if(!b.isEmpty()&&place.key.equals(p.getString("weatherKey","")))w=Weather.parse(b);}catch(Exception ignored){}
   List<String> channels=new ArrayList<>();if(!place.kyiv()){for(String ch:City.utilities(place.stateId,place.names))channels.add(ch);channels.addAll(Arrays.asList(Regions.channels(place.stateId)));}
@@ -753,11 +756,11 @@ public class MainActivity extends Activity {
   LinearLayout top=column();top.setPadding(dp(4),0,dp(4),0);body.addView(top);LinearLayout head=row();head.addView(text(feedScope(),14,MUTED,false),new LinearLayout.LayoutParams(0,-2,1));TextView how=link(L.s(this,R.string.feat_how),()->info(R.string.feat_how,R.string.ui_074));how.setPadding(dp(12),dp(10),0,dp(10));head.addView(how);top.addView(head);
   LinearLayout chips=row();if(districtChosen())chips.addView(chip(L.s(this,R.string.feat_chip_mine),localOnly,()->{localOnly=!localOnly;render();}));chips.addView(chip(L.s(this,R.string.feat_chip_archive),archive,()->{archive=!archive;render();}));top.addView(chips);gap(top,12);
   if(!archive)vectorsCard(s);
-  List<List<Engine.Post>> groups=Engine.group(recent(s,archive));
+  List<List<Engine.Post>> groups=GeminiVectors.groupSmart(recent(s,archive));
   if(groups.isEmpty()){LinearLayout empty=card(CARD);empty.addView(text(L.s(this,localOnly||archive?R.string.feat_feed_filtered:R.string.ui_044),17,INK,true));empty.addView(text(L.s(this,R.string.ui_063),14,MUTED,false));empty.addView(link(L.s(this,R.string.feat_sources_state),()->{tab=5;render();}));}
   feedCards(s,groups,60);
   // Monitoring channels are silent for hours when it is calm: show what they wrote before, marked as old.
-  if(groups.isEmpty()&&!archive){List<List<Engine.Post>> before=Engine.group(recent(s,true));if(!before.isEmpty()){TextView t=text(L.s(this,R.string.feat_feed_before),17,INK,true);t.setPadding(dp(4),dp(12),dp(4),dp(12));body.addView(t);feedCards(s,before,10);}}
+  if(groups.isEmpty()&&!archive){List<List<Engine.Post>> before=GeminiVectors.groupSmart(recent(s,true));if(!before.isEmpty()){TextView t=text(L.s(this,R.string.feat_feed_before),17,INK,true);t.setPadding(dp(4),dp(12),dp(4),dp(12));body.addView(t);feedCards(s,before,10);}}
  }
  /** Previews lose empty lines; the feed keeps the original text. */
  static String tight(String t){return t.replaceAll("\\s*\n\\s*\n\\s*","\n").trim();}
@@ -998,6 +1001,22 @@ public class MainActivity extends Activity {
   box.addView(link(L.s(this,R.string.feat_voice_install),()->{try{startActivity(new Intent("com.android.settings.TTS_SETTINGS"));}catch(Exception e){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}}));
   Voice.check(this,st->{state.setTextColor(st==Voice.READY?MINT:GOLD);state.setText(L.s(this,st==Voice.READY?R.string.feat_voice_ready:st==Voice.ONLINE?R.string.feat_voice_online:st==Voice.MISSING?R.string.feat_voice_missing:R.string.feat_voice_noengine));});
   AlertDialog d=new AlertDialog.Builder(this).setTitle(L.s(this,R.string.feat_voice_title)).setView(sc).setPositiveButton(android.R.string.ok,null).create();sheet(d);d.show();
+ }
+ void utilityDigestCard(){
+  long now=System.currentTimeMillis();
+  List<GeminiVectors.UtilityNote> notes=GeminiVectors.cachedUtility(this,now);
+  if(notes.isEmpty())return;
+  LinearLayout c=card(CARD);
+  tileHead(c,R.drawable.ic_l_zap,R.string.feat_uid_title);
+  TextView sub=text(L.s(this,R.string.feat_uid_sub),12,FAINT,false);sub.setPadding(0,0,0,dp(8));c.addView(sub);
+  for(int i=0;i<notes.size();i++){
+   GeminiVectors.UtilityNote n=notes.get(i);
+   LinearLayout col=column();col.setPadding(0,dp(i==0?0:8),0,dp(i==notes.size()-1?0:8));
+   int label=n.topic.equals("power")?R.string.feat_uid_power:n.topic.equals("water")?R.string.feat_uid_water:n.topic.equals("heat")?R.string.feat_uid_heat:R.string.feat_uid_other;
+   col.addView(text(L.s(this,label)+" \u00b7 "+n.summary,14,INK,true));
+   col.addView(text("@"+n.source+" \u00b7 "+L.age(this,n.time,now),12,FAINT,false));
+   c.addView(col);
+  }
  }
  void aiSettings(){
   LinearLayout box=column();box.setPadding(dp(20),dp(8),dp(20),dp(8));ScrollView sc=new ScrollView(this);sc.addView(box);
