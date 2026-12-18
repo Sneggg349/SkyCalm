@@ -219,24 +219,29 @@ public class MainActivity extends Activity {
    t.addView(text(String.format(Locale.ROOT,L.s(this,in<0?R.string.feat_glance_left:R.string.feat_glance_in),duration(Math.abs(in)*60_000L)),14,MUTED,false));t.setOnClickListener(this::toHome);LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(0,-1,1);if(pair.getChildCount()>0)tp.leftMargin=dp(12);pair.addView(t,tp);}
   if(pair.getChildCount()>0){LinearLayout.LayoutParams q=new LinearLayout.LayoutParams(-1,-2);q.bottomMargin=dp(12);body.addView(pair,q);}
  }
- /** Unofficial reported flight directions extracted strictly from fresh monitoring posts; never alters official status. */
- void vectorsCard(Repo.Snapshot s){
+ List<Vectors.Item> vectorItems(Repo.Snapshot s,boolean[] hasAiOut){
   long now=System.currentTimeMillis();
   List<Engine.Post> pool=new ArrayList<>(recent(s,false));
   if(Repo.airforce!=null&&Repo.airforce.posts!=null)pool.addAll(Repo.airforce.posts);
   List<Vectors.Item> base=Vectors.parse(pool,now,Vectors.MAX_AGE_MS);
   List<Vectors.Item> ai=GeminiVectors.cached(this,now);
-  boolean hasAi=!ai.isEmpty();
+  if(hasAiOut!=null&&hasAiOut.length>0)hasAiOut[0]=!ai.isEmpty();
   Map<String,Vectors.Item> merged=new LinkedHashMap<>();
   for(Vectors.Item it:ai)merged.put(it.target+"|"+it.to.toLowerCase(Locale.ROOT),it);
   for(Vectors.Item it:base){String k=it.target+"|"+it.to.toLowerCase(Locale.ROOT);if(!merged.containsKey(k))merged.put(k,it);}
   List<Vectors.Item> items=new ArrayList<>(merged.values());
-  if(items.isEmpty())return;
   items.sort((a,b)->a.near==b.near?Long.compare(b.time,a.time):a.near?-1:1);
-  if(items.size()>4)items=items.subList(0,4);
+  return items.size()>4?new ArrayList<>(items.subList(0,4)):items;
+ }
+ /** Unofficial reported flight directions extracted strictly from fresh monitoring posts; never alters official status. */
+ void vectorsCard(Repo.Snapshot s){
+  long now=System.currentTimeMillis();
+  boolean[] hasAi={false};
+  List<Vectors.Item> items=vectorItems(s,hasAi);
+  if(items.isEmpty())return;
   LinearLayout c=card(CARD);
   tileHead(c,R.drawable.ic_l_navigation,R.string.feat_vec_title);
-  TextView sub=text(L.s(this,hasAi?R.string.feat_vec_sub_ai:R.string.feat_vec_sub),12,FAINT,false);sub.setPadding(0,0,0,dp(8));c.addView(sub);
+  TextView sub=text(L.s(this,hasAi[0]?R.string.feat_vec_sub_ai:R.string.feat_vec_sub),12,FAINT,false);sub.setPadding(0,0,0,dp(8));c.addView(sub);
   for(int i=0;i<items.size();i++){
    Vectors.Item it=items.get(i);
    LinearLayout r=row();r.setGravity(Gravity.TOP);r.setPadding(0,dp(i==0?0:8),0,dp(i==items.size()-1?0:8));
@@ -643,7 +648,9 @@ public class MainActivity extends Activity {
  void openMap(View v,Maps.Entry m){v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);Intent i=new Intent(this,MapActivity.class).putExtra(MapActivity.EXTRA_MAP,m.key);double[] at=Maps.local(m)?(fix!=null?fix:lastFix()):null;if(at!=null)i.putExtra("lat",at[0]).putExtra("lon",at[1]);startActivity(i);}
  void maps(){
   boolean kyiv=Place.current(this).kyiv();Repo.Overview o=Repo.overview;LinearLayout hero=card(CARD);hero.setPadding(0,dp(12),0,dp(4));
-  hero.addView(new AlertMap(this,o.ids,Place.current(this).ids,o.valid()).animated(),new LinearLayout.LayoutParams(-1,dp(224)));
+  List<MapVectors.Mark> marks=MapVectors.resolve(vectorItems(Repo.get(this),null));
+  hero.addView(new AlertMap(this,o.ids,Place.current(this).ids,o.valid()).marks(marks).animated(),new LinearLayout.LayoutParams(-1,dp(224)));
+  if(!marks.isEmpty()){TextView mn=text(L.s(this,R.string.feat_vec_map_note),12,FAINT,false);mn.setPadding(dp(20),dp(4),dp(20),0);hero.addView(mn);}
   if(!o.valid()){TextView old=text(L.s(this,R.string.feat_ukraine_stale),12,GOLD,false);old.setPadding(dp(20),dp(4),dp(20),0);hero.addView(old);}mapRow(hero,Maps.ALERTS);
   LinearLayout c=card(CARD);c.setPadding(0,dp(8),0,dp(8));
   for(Maps.Entry m:Maps.ALL){if(m==Maps.ALERTS||Maps.local(m)&&(m==Maps.SHELTERS_UA?kyiv||!Repo.hasSpots(Place.current(this)):!kyiv))continue;mapRow(c,m);}
@@ -716,8 +723,10 @@ public class MainActivity extends Activity {
   Repo.Overview o=Repo.overview;boolean live=o.valid();Place place=Place.current(this);
   LinearLayout c=card(CARD);LinearLayout head=row();head.addView(text(L.s(this,R.string.feat_ukraine_title),17,INK,true),new LinearLayout.LayoutParams(0,-2,1));
   if(o.checked>0){TextView age=text(L.age(this,o.checked,System.currentTimeMillis()),11,live?MUTED:GOLD,false);head.addView(age);}c.addView(head);
-  AlertMap map=new AlertMap(this,o.ids,place.ids,live).animated();map.setOnClickListener(v->startActivity(new Intent(this,MapActivity.class)));
+  List<MapVectors.Mark> marks=MapVectors.resolve(vectorItems(Repo.get(this),null));
+  AlertMap map=new AlertMap(this,o.ids,place.ids,live).marks(marks).animated();map.setOnClickListener(v->startActivity(new Intent(this,MapActivity.class)));
   LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(-1,dp(192));mp.topMargin=dp(8);mp.bottomMargin=dp(8);c.addView(map,mp);
+  if(!marks.isEmpty())c.addView(text(L.s(this,R.string.feat_vec_map_note),12,FAINT,false));
   if(!live){c.addView(text(L.s(this,R.string.feat_ukraine_stale),13,GOLD,false));}
   else{
    List<String> states=new ArrayList<>();int partial=0;for(String id:o.ids){int r=AlertMap.rank(id);if(r==1){String n=AlertMap.shortName(id);if(n!=null)states.add(n);}else partial++;}

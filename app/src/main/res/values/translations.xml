@@ -640,6 +640,7 @@
   <string name="feat_vec_kab">"КАБ"</string>
   <string name="feat_vec_target">"Ціль"</string>
   <string name="feat_vec_sub_ai">"З каналів моніторингу · +Gemini · не змінює офіційний статус"</string>
+  <string name="feat_vec_map_note">"Стрілки на мапі — приблизні й неофіційні, з дописів каналів (до 15 хв)."</string>
   <string name="feat_ai_title">"Аналіз векторів (Gemini)"</string>
   <string name="feat_ai_help">"Необов'язково: якщо задати власний ключ Gemini API, свіжі дописи моніторингу (до 15 хв) надсилаються напряму з телефона до Google Gemini. Кожен результат перевіряється за цитатою і ніколи не змінює офіційний статус."</string>
   <string name="feat_ai_switch">"Використовувати Gemini API"</string>

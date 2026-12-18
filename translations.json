@@ -3846,6 +3846,12 @@
     "en": "From monitoring channels · +Gemini · does not change official status"
   },
   {
+    "id": "feat_vec_map_note",
+    "uk": "Стрілки на мапі — приблизні й неофіційні, з дописів каналів (до 15 хв).",
+    "ru": "Стрелки на карте — приблизительные и неофициальные, из постов каналов (до 15 мин).",
+    "en": "Map arrows are approximate and unofficial, from channel posts (up to 15 min)."
+  },
+  {
     "id": "feat_ai_title",
     "uk": "Аналіз векторів (Gemini)",
     "ru": "Анализ векторов (Gemini)",

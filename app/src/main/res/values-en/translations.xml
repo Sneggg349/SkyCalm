@@ -640,6 +640,7 @@
   <string name="feat_vec_kab">"Guided bomb"</string>
   <string name="feat_vec_target">"Target"</string>
   <string name="feat_vec_sub_ai">"From monitoring channels · +Gemini · does not change official status"</string>
+  <string name="feat_vec_map_note">"Map arrows are approximate and unofficial, from channel posts (up to 15 min)."</string>
   <string name="feat_ai_title">"Vector analysis (Gemini)"</string>
   <string name="feat_ai_help">"Optional: if you add your own Gemini API key, recent monitoring posts (up to 15 min) are sent directly from your phone to Google Gemini. Every result is verified by quote and never changes the official status."</string>
   <string name="feat_ai_switch">"Use Gemini API"</string>

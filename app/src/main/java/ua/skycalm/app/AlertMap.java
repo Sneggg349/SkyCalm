@@ -40,10 +40,15 @@ final class AlertMap extends View {
  static int rank(String id){Map<String,Shape> m=shapes;Shape s=m==null?null:m.get(id);return s==null?0:s.rank;}
 
  final Set<String> alerts;final List<String> place;final boolean live;
- final Paint fill=new Paint(Paint.ANTI_ALIAS_FLAG),line=new Paint(Paint.ANTI_ALIAS_FLAG);
+ final Paint fill=new Paint(Paint.ANTI_ALIAS_FLAG),line=new Paint(Paint.ANTI_ALIAS_FLAG),badge=new Paint(Paint.ANTI_ALIAS_FLAG),labelP=new Paint(Paint.ANTI_ALIAS_FLAG);
  private final Map<String,Path> cache=new HashMap<>();private float scale,ox,oy;
+ private List<MapVectors.Mark> marks=Collections.emptyList();
+ private DashPathEffect dash;private final Path arrow=new Path();private final RectF pill=new RectF();
  AlertMap(Context c,Set<String> alerts,List<String> place,boolean live){super(c);this.alerts=alerts;this.place=place;this.live=live;line.setStyle(Paint.Style.STROKE);line.setStrokeJoin(Paint.Join.ROUND);
+  labelP.setTextAlign(Paint.Align.CENTER);labelP.setTypeface(Glass.medium(c));
   if(shapes==null)load(c,this::invalidate);}
+ /** Optional unofficial trajectory markers overlaid on the map (widgets never call this). */
+ AlertMap marks(List<MapVectors.Mark> list){marks=list==null?Collections.emptyList():list;return this;}
  @Override protected void onSizeChanged(int w,int h,int ow,int oh){cache.clear();float mapW=(40.4f-LON0)*K,mapH=LAT1-44.1f;scale=Math.min(w/mapW,h/mapH);ox=(w-mapW*scale)/2;oy=(h-mapH*scale)/2;}
  private boolean animated;
  /** Alerted territories fade in from west to east when first seen; a new alert fades in when it appears. Widgets stay static. */
@@ -58,5 +63,53 @@ final class AlertMap extends View {
   line.setStrokeWidth(Math.max(1,0.8f*d));line.setColor(Glass.MAP_LINE);for(Shape s:m.values())if(s.rank==1)c.drawPath(path(s),line);
   for(int i=0;i<place.size();i++){Shape s=m.get(place.get(i));if(s==null)continue;boolean last=i==place.size()-1;line.setStrokeWidth((last?2.2f:1.4f)*d);line.setColor(last?Glass.ACCENT:0x998fb4ff);c.drawPath(path(s),line);
    if(last){float cx=ox+(s.minX+s.maxX)/2*scale,cy=oy+(s.minY+s.maxY)/2*scale;fill.setColor(Glass.ACCENT);c.drawCircle(cx,cy,3.2f*d,fill);fill.setColor(0x558fb4ff);c.drawCircle(cx,cy,7*d,fill);}}
+  if(!marks.isEmpty())drawMarks(c,d);
+ }
+ private float mx(double lon){return ox+(float)((lon-LON0)*K)*scale;}
+ private float my(double lat){return oy+(float)(LAT1-lat)*scale;}
+ private void drawMarks(Canvas c,float d){
+  if(dash==null)dash=new DashPathEffect(new float[]{5*d,3.5f*d},0);
+  boolean pulse=animated&&Motion.on();
+  float k=pulse?(android.os.SystemClock.uptimeMillis()%1600)/1600f:0.35f;
+  labelP.setTextSize(9.5f*d);
+  for(MapVectors.Mark mk:marks){
+   float tx=mx(mk.toLon),ty=my(mk.toLat);
+   boolean urgent="ballistic".equals(mk.target)||mk.near;
+   int col=urgent?0xffff6b6e:0xffffc247;
+   int rgb=col&0x00ffffff;
+   if(mk.hasOrigin){
+    float fx=mx(mk.fromLon),fy=my(mk.fromLat);
+    float dx=tx-fx,dy=ty-fy,len=(float)Math.hypot(dx,dy);
+    if(len>10*d){
+     // Subtle dashed trajectory line with faint dark backing so it pops over red oblasts.
+     line.setPathEffect(dash);line.setStrokeWidth(3.0f*d);line.setColor(0x800b0d14);
+     c.drawLine(fx,fy,tx,ty,line);
+     line.setStrokeWidth(1.8f*d);line.setColor(col);
+     c.drawLine(fx,fy,tx,ty,line);line.setPathEffect(null);
+     // Origin dot.
+     fill.setColor(0xaa0b0d14);c.drawCircle(fx,fy,3.6f*d,fill);
+     fill.setColor(col);c.drawCircle(fx,fy,2.4f*d,fill);
+     // Crisp arrowhead pointing at destination.
+     float ux=dx/len,uy=dy/len,ah=7.5f*d,aw=4.2f*d;
+     float bx=tx-ux*ah,by=ty-uy*ah;
+     arrow.rewind();arrow.moveTo(tx,ty);arrow.lineTo(bx-uy*aw,by+ux*aw);arrow.lineTo(bx+uy*aw,by-ux*aw);arrow.close();
+     fill.setColor(col);c.drawPath(arrow,fill);
+     // Compact badge at midpoint when space allows.
+     if(!mk.label.isEmpty()&&len>18*d){
+      float midX=(fx+tx)/2f,midY=(fy+ty)/2f-9*d;
+      float tw=labelP.measureText(mk.label);
+      pill.set(midX-tw/2-5*d,midY-8*d,midX+tw/2+5*d,midY+4.5f*d);
+      badge.setColor(0xcc0b0d14);c.drawRoundRect(pill,6*d,6*d,badge);
+      badge.setStyle(Paint.Style.STROKE);badge.setStrokeWidth(Math.max(1f,.8f*d));badge.setColor(rgb|0x88000000);c.drawRoundRect(pill,6*d,6*d,badge);badge.setStyle(Paint.Style.FILL);
+      labelP.setColor(col);c.drawText(mk.label,midX,midY+1.5f*d,labelP);
+     }
+    }
+   }
+   // Pulsing destination marker.
+   fill.setColor(rgb|((Math.round(0x88*(1-k)))<<24));
+   c.drawCircle(tx,ty,(4+9*Motion.ease(k))*d,fill);
+   fill.setColor(col);c.drawCircle(tx,ty,3.2f*d,fill);
+  }
+  if(pulse&&Motion.seen(this))postInvalidateOnAnimation();
  }
 }
