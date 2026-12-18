@@ -3888,6 +3888,36 @@
     "en": "Clear key"
   },
   {
+    "id": "feat_ai_test",
+    "uk": "Перевірити ключ",
+    "ru": "Проверить ключ",
+    "en": "Test key"
+  },
+  {
+    "id": "feat_ai_testing",
+    "uk": "Перевіряю ключ…",
+    "ru": "Проверяю ключ…",
+    "en": "Testing key…"
+  },
+  {
+    "id": "feat_ai_ok",
+    "uk": "Працює",
+    "ru": "Работает",
+    "en": "Working"
+  },
+  {
+    "id": "feat_ai_ok_at",
+    "uk": "Працює · перевірено о %s",
+    "ru": "Работает · проверено в %s",
+    "en": "Working · checked at %s"
+  },
+  {
+    "id": "feat_ai_err",
+    "uk": "Помилка: %s",
+    "ru": "Ошибка: %s",
+    "en": "Error: %s"
+  },
+  {
     "id": "feat_vec_near",
     "uk": "Поруч із вашим районом",
     "ru": "Рядом с вашим районом",

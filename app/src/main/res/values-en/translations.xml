@@ -647,6 +647,11 @@
   <string name="feat_ai_key_need">"API key required"</string>
   <string name="feat_ai_on">"Enabled · key set"</string>
   <string name="feat_ai_clear">"Clear key"</string>
+  <string name="feat_ai_test">"Test key"</string>
+  <string name="feat_ai_testing">"Testing key…"</string>
+  <string name="feat_ai_ok">"Working"</string>
+  <string name="feat_ai_ok_at">"Working · checked at %s"</string>
+  <string name="feat_ai_err">"Error: %s"</string>
   <string name="feat_vec_near">"Near your district"</string>
   <string name="feat_uid_title">"Summary: power, heat, water (Gemini)"</string>
   <string name="feat_uid_sub">"Unofficial summary from posts · verified by quote"</string>

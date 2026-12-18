@@ -960,8 +960,11 @@ public class MainActivity extends Activity {
   setting(list,R.string.feat_set_place,place.label(),MUTED,this::pickLocation);
   setting(list,R.string.feat_n_title,mayNotify()?String.format(Locale.ROOT,L.s(this,R.string.feat_set_notify),on,all):L.s(this,R.string.feat_set_blocked),mayNotify()?MUTED:GOLD,this::notificationSettings);
   setting(list,R.string.feat_voice_title,L.s(this,Voice.on(this)?R.string.feat_voice_on:R.string.feat_set_off),MUTED,this::voiceSettings);
-  String aiState=!GeminiVectors.on(this)?L.s(this,R.string.feat_set_off):GeminiVectors.key(this).isEmpty()?L.s(this,R.string.feat_ai_key_need):L.s(this,R.string.feat_ai_on);
-  setting(list,R.string.feat_ai_title,aiState,GeminiVectors.on(this)&&GeminiVectors.key(this).isEmpty()?GOLD:MUTED,this::aiSettings);
+  String aiSt=GeminiVectors.lastStatus(this);
+  boolean aiOn=GeminiVectors.on(this),aiHasKey=!GeminiVectors.key(this).isEmpty();
+  String aiState=!aiOn?L.s(this,R.string.feat_set_off):!aiHasKey?L.s(this,R.string.feat_ai_key_need):aiSt.equals("ok")?String.format(Locale.ROOT,L.s(this,R.string.feat_ai_ok_at),hhmm(GeminiVectors.lastOkAt(this))):aiSt.equals("error")?String.format(Locale.ROOT,L.s(this,R.string.feat_ai_err),GeminiVectors.lastErr(this)):L.s(this,R.string.feat_ai_on);
+  int aiColor=aiOn&&(!aiHasKey||aiSt.equals("error"))?GOLD:aiOn&&aiSt.equals("ok")?MINT:MUTED;
+  setting(list,R.string.feat_ai_title,aiState,aiColor,this::aiSettings);
   String group=PowerInfo.choice(this);if(PowerInfo.feed(this)!=null)setting(list,R.string.feat_set_power,group.equals("-")?L.s(this,R.string.feat_set_off):group.isEmpty()?L.s(this,R.string.feat_set_none):String.format(Locale.ROOT,L.s(this,R.string.feat_set_group),group),MUTED,this::chooseGroup);
   setting(list,R.string.feat_set_look,themeLabel(),MUTED,this::themeSettings);
   setting(list,R.string.ui_154,new String[]{"Українська","Русский","English"}[L.code(this).equals("ru")?1:L.code(this).equals("en")?2:0],MUTED,this::languageSettings);
@@ -1027,7 +1030,22 @@ public class MainActivity extends Activity {
   keyField.setText(GeminiVectors.key(this));keyField.setTextColor(INK);keyField.setTextSize(15);keyField.setMinHeight(dp(48));
   keyField.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
   box.addView(keyField,new LinearLayout.LayoutParams(-1,-2));
-  box.addView(link(L.s(this,R.string.feat_ai_clear),()->{keyField.setText("");GeminiVectors.clearCache(this);}));
+  TextView status=text("",13,MUTED,false);status.setPadding(0,dp(4),0,dp(4));box.addView(status);
+  String st=GeminiVectors.lastStatus(this);
+  if(st.equals("ok")){status.setTextColor(MINT);status.setText(String.format(Locale.ROOT,L.s(this,R.string.feat_ai_ok_at),hhmm(GeminiVectors.lastOkAt(this))));}
+  else if(st.equals("error")){status.setTextColor(GOLD);status.setText(String.format(Locale.ROOT,L.s(this,R.string.feat_ai_err),GeminiVectors.lastErr(this)));}
+  ViewGroup act=links();
+  act.addView(link(L.s(this,R.string.feat_ai_test),()->{
+   String k=keyField.getText().toString().trim();
+   if(k.isEmpty()){status.setTextColor(GOLD);status.setText(L.s(this,R.string.feat_ai_key_need));return;}
+   status.setTextColor(MUTED);status.setText(L.s(this,R.string.feat_ai_testing));
+   GeminiVectors.testKey(this,k,(ok,http,err)->{
+    if(ok){status.setTextColor(MINT);status.setText(L.s(this,R.string.feat_ai_ok));}
+    else{status.setTextColor(GOLD);status.setText(String.format(Locale.ROOT,L.s(this,R.string.feat_ai_err),err.isEmpty()?"HTTP "+http:err));}
+   });
+  }));
+  act.addView(link(L.s(this,R.string.feat_ai_clear),()->{keyField.setText("");status.setText("");GeminiVectors.clearCache(this);}));
+  box.addView(act);
   AlertDialog d=new AlertDialog.Builder(this).setTitle(L.s(this,R.string.feat_ai_title)).setView(sc)
    .setPositiveButton(L.s(this,R.string.ui_092),(x,w)->GeminiVectors.save(this,on.isChecked(),keyField.getText().toString()))
    .setNegativeButton(L.s(this,R.string.ui_062),null).create();

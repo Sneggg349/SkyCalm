@@ -647,6 +647,11 @@
   <string name="feat_ai_key_need">"Нужен ключ API"</string>
   <string name="feat_ai_on">"Включено · ключ задан"</string>
   <string name="feat_ai_clear">"Очистить ключ"</string>
+  <string name="feat_ai_test">"Проверить ключ"</string>
+  <string name="feat_ai_testing">"Проверяю ключ…"</string>
+  <string name="feat_ai_ok">"Работает"</string>
+  <string name="feat_ai_ok_at">"Работает · проверено в %s"</string>
+  <string name="feat_ai_err">"Ошибка: %s"</string>
   <string name="feat_vec_near">"Рядом с вашим районом"</string>
   <string name="feat_uid_title">"Коротко: свет, тепло, вода (Gemini)"</string>
   <string name="feat_uid_sub">"Неофициальная выжимка из постов · проверено по цитате"</string>

@@ -37,16 +37,45 @@ public final class GeminiVectors {
  public static boolean enabled(Context c){return on(c)&&!key(c).isEmpty();}
 
  public static void save(Context c,boolean enabled,String apiKey){
-  SharedPreferences.Editor e=Repo.prefs(c).edit().putBoolean("aiOn",enabled).putString("aiKey",apiKey==null?"":apiKey.trim());
-  if(!enabled||apiKey==null||apiKey.trim().isEmpty()){
-   e.remove("aiCache").remove("aiCacheAt").remove("aiHash").remove("aiUtilCache").remove("aiUtilAt").remove("aiUtilHash");
+  String k=apiKey==null?"":apiKey.trim();
+  String old=key(c);
+  SharedPreferences.Editor e=Repo.prefs(c).edit().putBoolean("aiOn",enabled).putString("aiKey",k);
+  if(!enabled||k.isEmpty()||!k.equals(old)){
+   e.remove("aiCache").remove("aiCacheAt").remove("aiHash").remove("aiUtilCache").remove("aiUtilAt").remove("aiUtilHash").remove("aiLastStatus").remove("aiLastHttp").remove("aiLastErr").remove("aiLastOkAt");
   }
   e.apply();
  }
 
  public static void clearCache(Context c){
-  Repo.prefs(c).edit().remove("aiCache").remove("aiCacheAt").remove("aiHash").remove("aiUtilCache").remove("aiUtilAt").remove("aiUtilHash").apply();
+  Repo.prefs(c).edit().remove("aiCache").remove("aiCacheAt").remove("aiHash").remove("aiUtilCache").remove("aiUtilAt").remove("aiUtilHash").remove("aiLastStatus").remove("aiLastHttp").remove("aiLastErr").remove("aiLastOkAt").apply();
  }
+
+ public static String lastStatus(Context c){return Repo.prefs(c).getString("aiLastStatus","");}
+ public static int lastHttp(Context c){return Repo.prefs(c).getInt("aiLastHttp",0);}
+ public static String lastErr(Context c){return Repo.prefs(c).getString("aiLastErr","");}
+ public static long lastOkAt(Context c){return Repo.prefs(c).getLong("aiLastOkAt",0);}
+
+ static void recordOk(Context c){
+  Repo.prefs(c).edit().putString("aiLastStatus","ok").putInt("aiLastHttp",200).putString("aiLastErr","").putLong("aiLastOkAt",System.currentTimeMillis()).apply();
+ }
+ static void recordErr(Context c,int http,String err){
+  Repo.prefs(c).edit().putString("aiLastStatus","error").putInt("aiLastHttp",http).putString("aiLastErr",err==null?"":err).apply();
+ }
+
+ /** Live one-tap key check from Settings; runs off the main thread and calls `onDone(ok, http, err)` on the main thread. */
+ public static void testKey(Context context,String apiKey,Result cb){
+  final Context c=context.getApplicationContext();
+  final String k=apiKey==null?"":apiKey.trim();
+  if(k.isEmpty()){cb.done(false,0,"empty");return;}
+  final android.os.Handler main=new android.os.Handler(android.os.Looper.getMainLooper());
+  WORK.execute(()->{
+   int[] code={0};String[] err={""};
+   String text=callGemini(k,"Reply with exactly []",code,err);
+   if(text!=null){recordOk(c);main.post(()->cb.done(true,200,""));}
+   else{recordErr(c,code[0],err[0]);main.post(()->cb.done(false,code[0],err[0]));}
+  });
+ }
+ public interface Result { void done(boolean ok,int http,String err); }
 
  public static List<Vectors.Item> cached(Context c,long now){
   SharedPreferences p=Repo.prefs(c);
@@ -113,13 +142,15 @@ public final class GeminiVectors {
   prefs.edit().putLong("aiLastTry",now).apply();
   WORK.execute(()->{
    try{
-    String text=callGemini(apiKey,buildPrompt(fresh,area));
-    if(text==null)return;
+    int[] code={0};String[] err={""};
+    String text=callGemini(apiKey,buildPrompt(fresh,area),code,err);
+    if(text==null){recordErr(c,code[0],err[0]);return;}
+    recordOk(c);
     List<Vectors.Item> items=parseAndVerify(text,fresh,now);
     JSONArray saveArr=new JSONArray();
     for(Vectors.Item it:items)saveArr.put(new JSONObject().put("target",it.target).put("to",it.to).put("source",it.source).put("quote",it.quote).put("time",it.time).put("bearing",it.bearing).put("near",it.near));
     Repo.prefs(c).edit().putString("aiCache",saveArr.toString()).putLong("aiCacheAt",System.currentTimeMillis()).putInt("aiHash",hash).apply();
-   }catch(Exception ignored){
+   }catch(Exception ex){recordErr(c,0,ex.getClass().getSimpleName());
    }finally{running=false;}
   });
  }
@@ -150,13 +181,15 @@ public final class GeminiVectors {
   prefs.edit().putLong("aiUtilLastTry",now).apply();
   WORK.execute(()->{
    try{
-    String text=callGemini(apiKey,buildUtilityPrompt(fresh,area));
-    if(text==null)return;
+    int[] code={0};String[] err={""};
+    String text=callGemini(apiKey,buildUtilityPrompt(fresh,area),code,err);
+    if(text==null){recordErr(c,code[0],err[0]);return;}
+    recordOk(c);
     List<UtilityNote> notes=parseUtilityAndVerify(text,fresh,now);
     JSONArray arr=new JSONArray();
     for(UtilityNote n:notes)arr.put(new JSONObject().put("topic",n.topic).put("summary",n.summary).put("source",n.source).put("quote",n.quote).put("time",n.time));
     Repo.prefs(c).edit().putString("aiUtilCache",arr.toString()).putLong("aiUtilAt",System.currentTimeMillis()).putInt("aiUtilHash",hash).apply();
-   }catch(Exception ignored){
+   }catch(Exception ex){recordErr(c,0,ex.getClass().getSimpleName());
    }finally{runningUtil=false;}
   });
  }
@@ -167,7 +200,7 @@ public final class GeminiVectors {
    ||x.contains("електро")||x.contains("электро")||x.contains("водо")||x.contains("воду")||x.contains("тепл")||x.contains("опален")||x.contains("отоплен");
  }
 
- private static String callGemini(String apiKey,String prompt)throws Exception{
+ private static String callGemini(String apiKey,String prompt,int[] outCode,String[] outErr){
   HttpURLConnection conn=null;
   try{
    JSONObject body=new JSONObject()
@@ -179,11 +212,14 @@ public final class GeminiVectors {
    conn.setRequestProperty("Content-Type","application/json");
    conn.setRequestProperty("x-goog-api-key",apiKey);
    try(OutputStream out=conn.getOutputStream()){out.write(body.toString().getBytes(StandardCharsets.UTF_8));}
-   if(conn.getResponseCode()!=200)return null;
+   int code=conn.getResponseCode();
+   outCode[0]=code;
+   if(code!=200){outErr[0]="HTTP "+code;return null;}
    ByteArrayOutputStream bytes=new ByteArrayOutputStream();
-   try(InputStream in=conn.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){bytes.write(buf,0,n);if(bytes.size()>200_000)return null;}}
+   try(InputStream in=conn.getInputStream()){byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1){bytes.write(buf,0,n);if(bytes.size()>200_000){outErr[0]="too large";return null;}}}
    JSONObject resp=new JSONObject(bytes.toString("UTF-8"));
    return resp.getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text");
+  }catch(Exception ex){outErr[0]=ex.getClass().getSimpleName();return null;
   }finally{if(conn!=null)conn.disconnect();}
  }
 
