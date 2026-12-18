@@ -1,0 +1,18 @@
+# local toolchain, key, builds: not in git
+toolchain/
+keys/
+*.keystore
+*.jks
+outputs/
+build/
+app/build/
+.gradle/
+local.properties
+*.idsig
+*.apk
+tests/work/
+tests/ui/lib/
+tests/ui/cls/
+tests/ui/tmp/
+tests/ui/out/
+tests/ui/.home/

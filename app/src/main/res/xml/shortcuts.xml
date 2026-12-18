@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+ <shortcut android:shortcutId="map" android:enabled="true" android:icon="@drawable/ic_sky" android:shortcutShortLabel="@string/feat_sc_map" android:shortcutLongLabel="@string/feat_sc_map"><intent android:action="ua.skycalm.app.MAP" android:targetPackage="ua.skycalm.app" android:targetClass="ua.skycalm.app.MainActivity"/></shortcut>
+ <shortcut android:shortcutId="reports" android:enabled="true" android:icon="@drawable/ic_sky" android:shortcutShortLabel="@string/feat_sc_reports" android:shortcutLongLabel="@string/feat_sc_reports"><intent android:action="ua.skycalm.app.REPORTS" android:targetPackage="ua.skycalm.app" android:targetClass="ua.skycalm.app.MainActivity"/></shortcut>
+ <shortcut android:shortcutId="locate" android:enabled="true" android:icon="@drawable/ic_sky" android:shortcutShortLabel="@string/feat_sc_locate" android:shortcutLongLabel="@string/feat_sc_locate"><intent android:action="ua.skycalm.app.LOCATE" android:targetPackage="ua.skycalm.app" android:targetClass="ua.skycalm.app.MainActivity"/></shortcut>
+</shortcuts>

@@ -1,0 +1,4190 @@
+[
+  {
+    "id": "ui_001",
+    "uk": " · до ",
+    "ru": " · до ",
+    "en": " · until "
+  },
+  {
+    "id": "ui_002",
+    "uk": " · згадка мого місця",
+    "ru": " · упоминание моего места",
+    "en": " · mentions my area"
+  },
+  {
+    "id": "ui_003",
+    "uk": " джерела",
+    "ru": " источника",
+    "en": " sources"
+  },
+  {
+    "id": "ui_004",
+    "uk": " згадок мого місця",
+    "ru": " упоминаний моего места",
+    "en": " mentions of my area"
+  },
+  {
+    "id": "ui_005",
+    "uk": " с · ",
+    "ru": " с · ",
+    "en": " s · "
+  },
+  {
+    "id": "ui_006",
+    "uk": " с",
+    "ru": " сек",
+    "en": " s"
+  },
+  {
+    "id": "ui_007",
+    "uk": " повідомлень за 15 хвилин · ",
+    "ru": " сообщений за 15 минут · ",
+    "en": " messages in 15 minutes · "
+  },
+  {
+    "id": "ui_008",
+    "uk": ". Зупинити можна зі сповіщення.",
+    "ru": ". Уведомление позволяет остановить его.",
+    "en": ". Stop it from the notification."
+  },
+  {
+    "id": "ui_009",
+    "uk": "\\nПеревірка: ",
+    "ru": "\\nПроверка: ",
+    "en": "\\nChecked: "
+  },
+  {
+    "id": "ui_010",
+    "uk": "Тихе небо",
+    "ru": "Тихое небо",
+    "en": "Quiet Sky"
+  },
+  {
+    "id": "ui_011",
+    "uk": "1 хв",
+    "ru": "1 мин",
+    "en": "1 min"
+  },
+  {
+    "id": "ui_012",
+    "uk": "5 с за офіційної балістичної загрози",
+    "ru": "5 сек. при официальной баллистике",
+    "en": "5 s for an official ballistic threat"
+  },
+  {
+    "id": "ui_013",
+    "uk": "Архів · ",
+    "ru": "Архив · ",
+    "en": "Archived · "
+  },
+  {
+    "id": "ui_014",
+    "uk": "Без облікового запису та реклами",
+    "ru": "Без аккаунта и без рекламы",
+    "en": "No account. No ads."
+  },
+  {
+    "id": "ui_015",
+    "uk": "Без сеансу фонові перевірки — приблизно раз на 15 хвилин або рідше. Віджет завжди показує час знімка.",
+    "ru": "Без сеанса фоновые проверки — примерно раз в 15 минут или реже. Виджет всегда показывает время снимка.",
+    "en": "Without a session, background checks run about every 15 minutes or less often. The widget always shows the snapshot time."
+  },
+  {
+    "id": "ui_016",
+    "uk": "Віджети оновлено",
+    "ru": "Виджеты обновлены",
+    "en": "Widgets updated"
+  },
+  {
+    "id": "ui_017",
+    "uk": "Усі дати — Europe/Kyiv. Тексти старші за 15 хвилин переходять до архіву; це не відбій.",
+    "ru": "Все даты — Europe/Kyiv. Тексты старше 15 минут уходят в архив; это не отбой.",
+    "en": "All times use Europe/Kyiv. Posts older than 15 minutes are archived; this is not an all-clear."
+  },
+  {
+    "id": "ui_018",
+    "uk": "Давність: %s",
+    "ru": "Давность: %s",
+    "en": "Age: %s"
+  },
+  {
+    "id": "ui_019",
+    "uk": "Дані застаріли",
+    "ru": "Данные устарели",
+    "en": "Data is stale"
+  },
+  {
+    "id": "ui_020",
+    "uk": "Документація джерела",
+    "ru": "Документация источника",
+    "en": "Source documentation"
+  },
+  {
+    "id": "ui_021",
+    "uk": "Ще не завантажено",
+    "ru": "Ещё не загружен",
+    "en": "Not loaded yet"
+  },
+  {
+    "id": "ui_022",
+    "uk": "Ще не перевіряли",
+    "ru": "Ещё не проверяли",
+    "en": "Not checked yet"
+  },
+  {
+    "id": "ui_023",
+    "uk": "Геолокація лише за кнопкою. Координати обробляються на телефоні; зберігається лише обрана територія. Фонового стеження немає. Telegram та вбудована мапа отримують звичайні вебзапити.",
+    "ru": "Геолокация только по кнопке. Координаты обрабатываются на телефоне; сохраняется лишь выбранная территория. Фонового слежения нет. Telegram и встроенная карта получают обычные веб-запросы.",
+    "en": "Location is requested only by tapping the button. Coordinates are processed on your phone; only the selected area is saved. No background location tracking. Telegram and the embedded map receive ordinary web requests."
+  },
+  {
+    "id": "ui_024",
+    "uk": "Зміни офіційного статусу",
+    "ru": "Изменения официального статуса",
+    "en": "Official status changes"
+  },
+  {
+    "id": "ui_025",
+    "uk": "Джерела",
+    "ru": "Источники",
+    "en": "Sources"
+  },
+  {
+    "id": "ui_026",
+    "uk": "Як у системі",
+    "ru": "Как в системе",
+    "en": "System theme"
+  },
+  {
+    "id": "ui_027",
+    "uk": "Канали можуть цитувати одне джерело. Збіг не підтверджує подію.",
+    "ru": "Каналы могут цитировать один источник. Совпадение не подтверждает событие.",
+    "en": "Channels may quote the same source. Matching posts do not confirm an event."
+  },
+  {
+    "id": "ui_028",
+    "uk": "Київ, Святошин",
+    "ru": "Киев, Святошин",
+    "en": "Kyiv, Sviatoshyn"
+  },
+  {
+    "id": "ui_029",
+    "uk": "Київ: повітряна тривога",
+    "ru": "Киев: воздушная тревога",
+    "en": "Kyiv: air raid alert"
+  },
+  {
+    "id": "ui_030",
+    "uk": "Київ: відбій тривоги",
+    "ru": "Киев: отбой тревоги",
+    "en": "Kyiv: all-clear"
+  },
+  {
+    "id": "ui_031",
+    "uk": "Київ Цифровий · перевірено ",
+    "ru": "Київ Цифровий · проверено ",
+    "en": "Kyiv Digital · checked "
+  },
+  {
+    "id": "ui_032",
+    "uk": "Київ Цифровий",
+    "ru": "Київ Цифровий",
+    "en": "Kyiv Digital"
+  },
+  {
+    "id": "ui_033",
+    "uk": "Великий",
+    "ru": "Крупный",
+    "en": "Large"
+  },
+  {
+    "id": "ui_034",
+    "uk": "Стрічка",
+    "ru": "Лента",
+    "en": "Feed"
+  },
+  {
+    "id": "ui_035",
+    "uk": "Ліміт: 2 хвилини",
+    "ru": "Лимит: 2 минуты",
+    "en": "Limit: 2 minutes"
+  },
+  {
+    "id": "ui_036",
+    "uk": "Канали моніторингу",
+    "ru": "Каналы мониторинга",
+    "en": "Monitoring channels"
+  },
+  {
+    "id": "ui_037",
+    "uk": "Налаштування безпеки Android",
+    "ru": "Настройки безопасности Android",
+    "en": "Android safety settings"
+  },
+  {
+    "id": "ui_038",
+    "uk": "Налаштування",
+    "ru": "Настройки",
+    "en": "Settings"
+  },
+  {
+    "id": "ui_039",
+    "uk": "Неофіційний моніторинговий канал",
+    "ru": "Неофициальный мониторинговый канал",
+    "en": "Unofficial monitoring channel"
+  },
+  {
+    "id": "ui_040",
+    "uk": "Немає даних",
+    "ru": "Нет данных",
+    "en": "No data"
+  },
+  {
+    "id": "ui_041",
+    "uk": "Немає застосунку для відкриття посилання",
+    "ru": "Нет приложения для открытия ссылки",
+    "en": "No app is available to open this link"
+  },
+  {
+    "id": "ui_042",
+    "uk": "Немає свіжих доступних повідомлень. Це не означає відсутність загроз.",
+    "ru": "Нет свежих доступных сообщений. Это не означает отсутствие угроз.",
+    "en": "No recent messages are available. This does not mean there is no danger."
+  },
+  {
+    "id": "ui_043",
+    "uk": "Немає свіжих повідомлень зі згадкою району. Це не означає відсутність загроз.",
+    "ru": "Нет свежих сообщений с упоминанием района. Это не означает отсутствие угроз.",
+    "en": "No recent messages mention the district. This does not mean there is no danger."
+  },
+  {
+    "id": "ui_044",
+    "uk": "За 15 хвилин нових дописів немає",
+    "ru": "За 15 минут новых публикаций нет",
+    "en": "No new posts in the last 15 minutes"
+  },
+  {
+    "id": "ui_045",
+    "uk": "Немає успішної перевірки",
+    "ru": "Нет успешной проверки",
+    "en": "No successful check"
+  },
+  {
+    "id": "ui_046",
+    "uk": "Потрібна нова перевірка",
+    "ru": "Нужна новая проверка",
+    "en": "A new check is needed"
+  },
+  {
+    "id": "ui_047",
+    "uk": "Про систему Google ↗",
+    "ru": "О системе Google ↗",
+    "en": "About Google alerts ↗"
+  },
+  {
+    "id": "ui_048",
+    "uk": "Огляд",
+    "ru": "Обзор",
+    "en": "Overview"
+  },
+  {
+    "id": "ui_049",
+    "uk": "Оновити зараз",
+    "ru": "Обновить сейчас",
+    "en": "Refresh now"
+  },
+  {
+    "id": "ui_050",
+    "uk": "Оновлюємо джерела…",
+    "ru": "Обновляем источники…",
+    "en": "Refreshing sources…"
+  },
+  {
+    "id": "ui_051",
+    "uk": "Звичайний",
+    "ru": "Обычный",
+    "en": "Standard"
+  },
+  {
+    "id": "ui_052",
+    "uk": "Офіційний статус обраної території",
+    "ru": "Официальный статус выбранной территории",
+    "en": "Official alert status for your area"
+  },
+  {
+    "id": "ui_053",
+    "uk": "Сповіщення Google",
+    "ru": "Оповещения Google",
+    "en": "Google alerts"
+  },
+  {
+    "id": "ui_054",
+    "uk": "Оригінал",
+    "ru": "Оригинал",
+    "en": "Original"
+  },
+  {
+    "id": "ui_055",
+    "uk": "Оригінали, без припущень",
+    "ru": "Оригиналы, без догадок",
+    "en": "Original posts, without guesswork"
+  },
+  {
+    "id": "ui_056",
+    "uk": "Зупинити фоновий сеанс",
+    "ru": "Остановить фоновый сеанс",
+    "en": "Stop background session"
+  },
+  {
+    "id": "ui_057",
+    "uk": "Зупинити",
+    "ru": "Остановить",
+    "en": "Stop"
+  },
+  {
+    "id": "ui_058",
+    "uk": "Відбій тривоги",
+    "ru": "Отбой тревоги",
+    "en": "All-clear"
+  },
+  {
+    "id": "ui_059",
+    "uk": "Окреме повідомлення",
+    "ru": "Отдельное сообщение",
+    "en": "Single report"
+  },
+  {
+    "id": "ui_060",
+    "uk": "Відкрити канал",
+    "ru": "Открыть канал",
+    "en": "Open channel"
+  },
+  {
+    "id": "ui_061",
+    "uk": "Відкрити спільну стрічку",
+    "ru": "Открыть общую ленту",
+    "en": "Open combined feed"
+  },
+  {
+    "id": "ui_062",
+    "uk": "Скасувати",
+    "ru": "Отмена",
+    "en": "Cancel"
+  },
+  {
+    "id": "ui_063",
+    "uk": "Відсутність дописів не означає відсутність загрози.",
+    "ru": "Отсутствие публикаций не означает отсутствие угрозы.",
+    "en": "No posts does not mean no threat."
+  },
+  {
+    "id": "ui_064",
+    "uk": "Офіційний міський API · лише місто Київ, не Київська область.",
+    "ru": "Официальный городской API · только город Киев, не Киевская область.",
+    "en": "Official city API · Kyiv city only, not Kyiv Oblast."
+  },
+  {
+    "id": "ui_065",
+    "uk": "Офіційне джерело · Київ Цифровий",
+    "ru": "Официальный источник · Київ Цифровий",
+    "en": "Official source · Kyiv Digital"
+  },
+  {
+    "id": "ui_066",
+    "uk": "Вигляд віджета",
+    "ru": "Оформление виджета",
+    "en": "Widget appearance"
+  },
+  {
+    "id": "ui_067",
+    "uk": "Дуже великий",
+    "ru": "Очень крупный",
+    "en": "Extra large"
+  },
+  {
+    "id": "ui_068",
+    "uk": "За останньою відповіддю міста",
+    "ru": "По последнему ответу города",
+    "en": "Latest city response"
+  },
+  {
+    "id": "ui_069",
+    "uk": "Тривогу для цієї території не оголошено. Це не гарантія безпеки.",
+    "ru": "Тревога для этой территории не объявлена. Это не гарантия безопасности.",
+    "en": "No alert is declared for this area. This does not guarantee safety."
+  },
+  {
+    "id": "ui_070",
+    "uk": "Показати старі / збережені дописи",
+    "ru": "Показать старые / сохранённые посты",
+    "en": "Show old / saved posts"
+  },
+  {
+    "id": "ui_071",
+    "uk": "Останній текстовий допис: ",
+    "ru": "Последний текстовый пост: ",
+    "en": "Latest text post: "
+  },
+  {
+    "id": "ui_072",
+    "uk": "Схожі публікації — не незалежне підтвердження. «Чисто» чи «відбій балістики» в каналі не скасовує міську тривогу. Застосунок не замінює сирени та офіційні сповіщення.",
+    "ru": "Похожие публикации — не независимое подтверждение. «Чисто» или «отбой по баллистике» в паблике не отменяет городскую тревогу. Приложение не заменяет сирены и официальные оповещения.",
+    "en": "Similar posts are not independent confirmation. A channel reporting a clear sky or an end to a ballistic threat does not cancel the city alert. This app does not replace sirens or official alerts."
+  },
+  {
+    "id": "ui_073",
+    "uk": "Схожі повідомлення · ",
+    "ru": "Похожие сообщения · ",
+    "en": "Similar reports · "
+  },
+  {
+    "id": "ui_074",
+    "uk": "Схожі тексти за 3 хвилини об\\'єднуються. Інші версії залишаються окремими картками. Система не визначає траєкторії та не перевіряє достовірність повідомлень.",
+    "ru": "Похожие тексты за 3 минуты собираются вместе. Остальные версии остаются отдельными карточками. Система не определяет траектории и не проверяет достоверность сообщений.",
+    "en": "Similar texts within 3 minutes are grouped. Other versions stay in separate cards. This system does not determine trajectories or verify reports."
+  },
+  {
+    "id": "ui_075",
+    "uk": "Застосувати",
+    "ru": "Применить",
+    "en": "Apply"
+  },
+  {
+    "id": "ui_076",
+    "uk": "Застосовується до всіх віджетів. Щоб побачити текст допису, збільште висоту віджета. Великий шрифт потребує більше місця.",
+    "ru": "Применяется ко всем виджетам. Для текста поста растяните виджет по высоте. При крупном шрифте ему потребуется больше места.",
+    "en": "Applies to all widgets. Increase the widget height to see post text. Larger text needs more space."
+  },
+  {
+    "id": "ui_077",
+    "uk": "Перевірте офіційні сповіщення. Немає даних — не означає відбій.",
+    "ru": "Проверьте официальные оповещения. Нет данных — не означает отбой.",
+    "en": "Check official alerts. Missing data is not an all-clear."
+  },
+  {
+    "id": "ui_078",
+    "uk": "Перевірте офіційні сповіщення",
+    "ru": "Проверьте официальные оповещения",
+    "en": "Check official alerts"
+  },
+  {
+    "id": "ui_079",
+    "uk": "Працюють окремо в Android. Застосунок не читає їх і не видає за власне джерело: загальнодоступний API статусу не підтверджено. Залишайте системні сповіщення увімкненими.",
+    "ru": "Работают отдельно в Android. Приложение не читает их и не выдаёт за свой источник: общедоступный API статуса не подтверждён. Сохраняйте системные оповещения включёнными.",
+    "en": "These work separately in Android. This app does not read them or claim them as a source: a public status API has not been confirmed. Keep system alerts enabled."
+  },
+  {
+    "id": "ui_080",
+    "uk": "Розмір тексту",
+    "ru": "Размер текста",
+    "en": "Text size"
+  },
+  {
+    "id": "ui_081",
+    "uk": "Дозволи сповіщень Android",
+    "ru": "Разрешения уведомлений Android",
+    "en": "Android notification permissions"
+  },
+  {
+    "id": "ui_082",
+    "uk": "Свіжих доступних повідомлень немає. Це нічого не говорить про відсутність загроз.",
+    "ru": "Свежих доступных сообщений нет. Это ничего не говорит об отсутствии угроз.",
+    "en": "No recent messages are available. This tells us nothing about the absence of danger."
+  },
+  {
+    "id": "ui_083",
+    "uk": "Світла",
+    "ru": "Светлая",
+    "en": "Light"
+  },
+  {
+    "id": "ui_084",
+    "uk": "Моє місце · ",
+    "ru": "Моё место · ",
+    "en": "My area · "
+  },
+  {
+    "id": "ui_085",
+    "uk": "Моє місце",
+    "ru": "Моё место",
+    "en": "My area"
+  },
+  {
+    "id": "ui_086",
+    "uk": "Сеанс активний. До ",
+    "ru": "Сеанс активен. До ",
+    "en": "Session active until "
+  },
+  {
+    "id": "ui_087",
+    "uk": "Стежити у фоні · 60 хвилин",
+    "ru": "Следить в фоне · 60 минут",
+    "en": "Monitor in background · 60 min"
+  },
+  {
+    "id": "ui_088",
+    "uk": "Дотримуйтеся офіційних вказівок.",
+    "ru": "Следуйте официальным указаниям.",
+    "en": "Follow official instructions."
+  },
+  {
+    "id": "ui_089",
+    "uk": "Дотримуйтеся вказівок влади та прямуйте в укриття.",
+    "ru": "Следуйте указаниям властей и пройдите в укрытие.",
+    "en": "Follow official instructions and move to a shelter."
+  },
+  {
+    "id": "ui_090",
+    "uk": "Наступна перевірка через ",
+    "ru": "Следующая проверка через ",
+    "en": "Next check in "
+  },
+  {
+    "id": "ui_091",
+    "uk": "Вміст",
+    "ru": "Содержимое",
+    "en": "Content"
+  },
+  {
+    "id": "ui_092",
+    "uk": "Зберегти",
+    "ru": "Сохранить",
+    "en": "Save"
+  },
+  {
+    "id": "ui_093",
+    "uk": "Статус + останній допис",
+    "ru": "Статус + последний пост",
+    "en": "Status + latest post"
+  },
+  {
+    "id": "ui_094",
+    "uk": "Згадки мого місця",
+    "ru": "Упоминания моего места",
+    "en": "Mentions of my area"
+  },
+  {
+    "id": "ui_095",
+    "uk": "Статус міста ≠ дописи каналів",
+    "ru": "Статус города ≠ сводки каналов",
+    "en": "City status ≠ channel reports"
+  },
+  {
+    "id": "ui_096",
+    "uk": "Сторінку отримано: ",
+    "ru": "Страница получена: ",
+    "en": "Page received: "
+  },
+  {
+    "id": "ui_097",
+    "uk": "Лічильник давності відраховує час від останньої успішної перевірки. Ліміт свіжості — 2 хвилини. Енергозбереження Android може затримати зміну кольору; орієнтуйтеся також на лічильник і час.",
+    "ru": "Счётчик давности идёт с последней успешной проверки. Лимит свежести — 2 минуты. При энергосбережении Android может задержать смену цвета; ориентируйтесь также на счётчик и время.",
+    "en": "The age counter starts at the last successful check. Freshness limit: 2 minutes. Android power saving may delay colour changes; also check the counter and timestamp."
+  },
+  {
+    "id": "ui_098",
+    "uk": "Тема",
+    "ru": "Тема",
+    "en": "Theme"
+  },
+  {
+    "id": "ui_099",
+    "uk": "Темна",
+    "ru": "Тёмная",
+    "en": "Dark"
+  },
+  {
+    "id": "ui_100",
+    "uk": "Тихі сповіщення про зміну статусу",
+    "ru": "Тихие уведомления о смене статуса",
+    "en": "Silent status-change notifications"
+  },
+  {
+    "id": "ui_101",
+    "uk": "Тихе небо · фонова перевірка",
+    "ru": "Тихое небо · фоновая проверка",
+    "en": "Quiet Sky · background checks"
+  },
+  {
+    "id": "ui_102",
+    "uk": "Лише офіційний статус",
+    "ru": "Только официальный статус",
+    "en": "Official status only"
+  },
+  {
+    "id": "ui_103",
+    "uk": "Лише перехід тривога ↔ відбій за міським API. Без звуку й вібрації. Доставка залежить від перевірок: для частих перевірок увімкніть фоновий сеанс. Це не заміна офіційному сповіщенню.",
+    "ru": "Только переход тревога ↔ отбой по городскому API. Без звука и вибрации. Доставка зависит от проверок: для частых проверок включите фоновый сеанс. Это не замена официальному оповещению.",
+    "en": "Only alert ↔ all-clear changes from the city API. No sound or vibration. Delivery depends on checks: enable a background session for frequent checks. This does not replace official alerts."
+  },
+  {
+    "id": "ui_104",
+    "uk": "Зміни офіційного статусу обраної території. Без звуку та вібрації.",
+    "ru": "Изменения официального статуса выбранной территории. Без звука и вибрации.",
+    "en": "Changes to official alert status for your area. Silent, without vibration."
+  },
+  {
+    "id": "ui_105",
+    "uk": "Лише згадки мого місця",
+    "ru": "Только упоминания моего места",
+    "en": "Only mentions of my area"
+  },
+  {
+    "id": "ui_106",
+    "uk": "Тривога в Києві",
+    "ru": "Тревога в Киеве",
+    "en": "Alert in Kyiv"
+  },
+  {
+    "id": "ui_107",
+    "uk": "Тривога",
+    "ru": "Тревога",
+    "en": "Alert"
+  },
+  {
+    "id": "ui_108",
+    "uk": "Telegram-канали стрічки",
+    "ru": "Telegram-каналы ленты",
+    "en": "Telegram channels of the feed"
+  },
+  {
+    "id": "ui_109",
+    "uk": "Сповіщення вимкнено: Android не надав дозвіл.",
+    "ru": "Уведомления выключены: Android не дал разрешение.",
+    "en": "Notifications are off: Android permission was not granted."
+  },
+  {
+    "id": "ui_110",
+    "uk": "Укажіть три різні канали",
+    "ru": "Укажите три разных канала",
+    "en": "Enter three different channels"
+  },
+  {
+    "id": "ui_111",
+    "uk": "Успішна перевірка: ",
+    "ru": "Успешная проверка: ",
+    "en": "Last successful check: "
+  },
+  {
+    "id": "ui_112",
+    "uk": "Застаріло",
+    "ru": "Устарело",
+    "en": "Stale"
+  },
+  {
+    "id": "ui_113",
+    "uk": "Фонова перевірка",
+    "ru": "Фоновая проверка",
+    "en": "Background checks"
+  },
+  {
+    "id": "ui_114",
+    "uk": "Частота перевірки",
+    "ru": "Частота проверки",
+    "en": "Check interval"
+  },
+  {
+    "id": "ui_115",
+    "uk": "Що пишуть канали",
+    "ru": "Что пишут каналы",
+    "en": "Channel reports"
+  },
+  {
+    "id": "ui_116",
+    "uk": "Поза Києвом статус перевіряється не частіше ніж раз на 15 с.",
+    "ru": "Вне Киева статус проверяется не чаще раза в 15 с.",
+    "en": "Outside Kyiv the status is checked at most every 15 s."
+  },
+  {
+    "id": "ui_117",
+    "uk": "Android не дозволив запуск. Відкрийте застосунок і спробуйте ще раз.",
+    "ru": "Android не разрешил запуск. Откройте приложение и повторите.",
+    "en": "Android did not allow the service to start. Open the app and try again."
+  },
+  {
+    "id": "ui_118",
+    "uk": "Немає актуального статусу",
+    "ru": "Нет актуального статуса",
+    "en": "No current status"
+  },
+  {
+    "id": "ui_119",
+    "uk": "У Києві тривога",
+    "ru": "В Киеве тревога",
+    "en": "Air raid alert in Kyiv"
+  },
+  {
+    "id": "ui_120",
+    "uk": "У Києві відбій",
+    "ru": "В Киеве отбой",
+    "en": "All-clear in Kyiv"
+  },
+  {
+    "id": "ui_121",
+    "uk": "Причину не зазначено",
+    "ru": "Причина не указана",
+    "en": "Cause not specified"
+  },
+  {
+    "id": "ui_122",
+    "uk": "масована атака БпЛА",
+    "ru": "массированная атака БПЛА",
+    "en": "mass drone attack"
+  },
+  {
+    "id": "ui_123",
+    "uk": "ракети та БпЛА",
+    "ru": "ракеты и БПЛА",
+    "en": "missiles and drones"
+  },
+  {
+    "id": "ui_124",
+    "uk": "балістика",
+    "ru": "баллистика",
+    "en": "ballistic threat"
+  },
+  {
+    "id": "ui_125",
+    "uk": "ракети",
+    "ru": "ракеты",
+    "en": "missiles"
+  },
+  {
+    "id": "ui_126",
+    "uk": "БпЛА",
+    "ru": "БПЛА",
+    "en": "drones"
+  },
+  {
+    "id": "ui_127",
+    "uk": "зліт МіГ-31",
+    "ru": "взлёт МиГ-31",
+    "en": "MiG-31 takeoff"
+  },
+  {
+    "id": "ui_128",
+    "uk": "ще не перевіряли",
+    "ru": "ещё не проверяли",
+    "en": "not checked yet"
+  },
+  {
+    "id": "ui_129",
+    "uk": "час у майбутньому — перевірте годинник",
+    "ru": "время в будущем — проверьте часы",
+    "en": "future timestamp — check your clock"
+  },
+  {
+    "id": "ui_130",
+    "uk": " с тому",
+    "ru": " сек. назад",
+    "en": " s ago"
+  },
+  {
+    "id": "ui_131",
+    "uk": " хв тому",
+    "ru": " мин. назад",
+    "en": " min ago"
+  },
+  {
+    "id": "ui_132",
+    "uk": " год тому",
+    "ru": " ч. назад",
+    "en": " h ago"
+  },
+  {
+    "id": "ui_133",
+    "uk": " дн. тому",
+    "ru": " дн. назад",
+    "en": " d ago"
+  },
+  {
+    "id": "ui_134",
+    "uk": "Потрібне посилання на публічний канал, наприклад t.me/AerisRimor",
+    "ru": "Нужна ссылка на публичный канал, например t.me/AerisRimor",
+    "en": "Enter a public channel link, such as t.me/AerisRimor"
+  },
+  {
+    "id": "ui_135",
+    "uk": "Ще немає даних",
+    "ru": "Ещё нет данных",
+    "en": "No data yet"
+  },
+  {
+    "id": "ui_136",
+    "uk": "Джерело обмежило частоту запитів",
+    "ru": "Источник ограничил частоту запросов",
+    "en": "The source has limited request frequency"
+  },
+  {
+    "id": "ui_137",
+    "uk": "Завелика відповідь",
+    "ru": "Слишком большой ответ",
+    "en": "Response is too large"
+  },
+  {
+    "id": "ui_138",
+    "uk": "Немає доступних текстових дописів / канал закрито",
+    "ru": "Нет доступных текстовых постов / канал закрыт",
+    "en": "No public text posts / channel is private"
+  },
+  {
+    "id": "ui_139",
+    "uk": "Джерело недоступне",
+    "ru": "Источник недоступен",
+    "en": "Source unavailable"
+  },
+  {
+    "id": "ui_140",
+    "uk": "Пауза до ",
+    "ru": "Пауза до ",
+    "en": "Paused until "
+  },
+  {
+    "id": "ui_141",
+    "uk": "Очікування після помилки API до ",
+    "ru": "Ожидание после ошибки API до ",
+    "en": "Waiting after an API error until "
+  },
+  {
+    "id": "ui_142",
+    "uk": "Не вдалося перевірити статус",
+    "ru": "Не удалось проверить статус",
+    "en": "Could not check the status"
+  },
+  {
+    "id": "ui_143",
+    "uk": "Оновлення не завершено",
+    "ru": "Обновление не завершено",
+    "en": "Refresh did not complete"
+  },
+  {
+    "id": "ui_144",
+    "uk": "Відповідь застаріла або час телефону неправильний",
+    "ru": "Ответ устарел или неверное время телефона",
+    "en": "The response is stale or the phone clock is incorrect"
+  },
+  {
+    "id": "ui_145",
+    "uk": "Невідомий формат статусу",
+    "ru": "Неизвестный формат статуса",
+    "en": "Unknown status format"
+  },
+  {
+    "id": "ui_146",
+    "uk": "Невідомий статус",
+    "ru": "Неизвестный статус",
+    "en": "Unknown status"
+  },
+  {
+    "id": "ui_147",
+    "uk": "Суперечлива відповідь міського API",
+    "ru": "Противоречивый ответ городского API",
+    "en": "Conflicting city API response"
+  },
+  {
+    "id": "ui_148",
+    "uk": "Київ Цифровий · Київ",
+    "ru": "Київ Цифровий · Киев",
+    "en": "Kyiv Digital · Kyiv"
+  },
+  {
+    "id": "ui_149",
+    "uk": "Відкрити ↗",
+    "ru": "Открыть ↗",
+    "en": "Open ↗"
+  },
+  {
+    "id": "ui_150",
+    "uk": "Відкрити застосунок та оновити дані",
+    "ru": "Открыть приложение и обновить данные",
+    "en": "Open the app and refresh data"
+  },
+  {
+    "id": "ui_151",
+    "uk": "Останнє повідомлення",
+    "ru": "Последнее сообщение",
+    "en": "Latest message"
+  },
+  {
+    "id": "ui_152",
+    "uk": "Відкрийте застосунок для завантаження джерел.",
+    "ru": "Откройте приложение для загрузки источников.",
+    "en": "Open the app to load sources."
+  },
+  {
+    "id": "ui_153",
+    "uk": "Статус тривоги обраної території, час перевірки та дописи джерел.",
+    "ru": "Статус тревоги выбранной территории, время проверки и сообщения источников.",
+    "en": "Alert status for your area, last check time and source posts."
+  },
+  {
+    "id": "ui_154",
+    "uk": "Мова",
+    "ru": "Язык",
+    "en": "Language"
+  },
+  {
+    "id": "ui_155",
+    "uk": "Мова застосунку",
+    "ru": "Язык приложения",
+    "en": "App language"
+  },
+  {
+    "id": "ui_156",
+    "uk": "Інтерфейс, віджет і сповіщення. Дописи каналів та зовнішня мапа залишаються мовою джерела.",
+    "ru": "Интерфейс, виджет и уведомления. Сообщения каналов и внешняя карта остаются на языке источника.",
+    "en": "Interface, widget, and notifications. Channel posts and the external map remain in the source language."
+  },
+  {
+    "id": "ui_157",
+    "uk": "Мапа",
+    "ru": "Карта",
+    "en": "Map"
+  },
+  {
+    "id": "ui_158",
+    "uk": "Офіційна мапа",
+    "ru": "Официальная карта",
+    "en": "Official map"
+  },
+  {
+    "id": "ui_159",
+    "uk": "Назад",
+    "ru": "Назад",
+    "en": "Back"
+  },
+  {
+    "id": "ui_160",
+    "uk": "У браузері ↗",
+    "ru": "В браузере ↗",
+    "en": "Browser ↗"
+  },
+  {
+    "id": "ui_161",
+    "uk": "Оновити",
+    "ru": "Обновить",
+    "en": "Refresh"
+  },
+  {
+    "id": "ui_162",
+    "uk": "Мапа: дані самого джерела. Положення цілей орієнтовне; доступність шару залежить від сервісу. Відсутність маркерів не означає відсутність небезпеки.",
+    "ru": "Карта: данные самого источника. Положение целей ориентировочное; доступность слоя зависит от сервиса. Отсутствие маркеров не означает отсутствие опасности.",
+    "en": "Map data comes from the source. Target locations are approximate; layer availability depends on the service. No markers does not mean no danger."
+  },
+  {
+    "id": "ui_163",
+    "uk": "Офіційний сайт map.ukrainealarm.com. Його мову, шари й оновлення визначає сам сайт.",
+    "ru": "Официальный сайт map.ukrainealarm.com. Его язык, слои и обновления управляются самим сайтом.",
+    "en": "Official website: map.ukrainealarm.com. Its language, layers, and refresh behaviour are controlled by the website."
+  },
+  {
+    "id": "ui_164",
+    "uk": "Завантаження мапи…",
+    "ru": "Загрузка карты…",
+    "en": "Loading map…"
+  },
+  {
+    "id": "ui_165",
+    "uk": "Не вдалося завантажити мапу. Повторіть або відкрийте її в браузері.",
+    "ru": "Не удалось загрузить карту. Повторите или откройте её в браузере.",
+    "en": "Could not load the map. Retry or open it in a browser."
+  },
+  {
+    "id": "ui_166",
+    "uk": "Android WebView недоступний. Відкрийте мапу в браузері.",
+    "ru": "Android WebView недоступен. Откройте карту в браузере.",
+    "en": "Android WebView is unavailable. Open the map in a browser."
+  },
+  {
+    "id": "ui_167",
+    "uk": "Мапа відкриває офіційний сайт. Наш застосунок не розраховує траєкторії, місце запуску чи час підльоту.",
+    "ru": "Карта открывает официальный сайт. Наше приложение не рассчитывает траектории, место запуска или время подлёта.",
+    "en": "The map opens the official website. Our app does not calculate trajectories, launch locations, or arrival times."
+  },
+  {
+    "id": "ui_168",
+    "uk": "Відкрити інтерактивну мапу",
+    "ru": "Открыть интерактивную карту",
+    "en": "Open interactive map"
+  },
+  {
+    "id": "auto_start",
+    "uk": "Увімкнути автооновлення",
+    "ru": "Включить автообновление",
+    "en": "Enable auto-refresh"
+  },
+  {
+    "id": "auto_stop",
+    "uk": "Зупинити часті перевірки",
+    "ru": "Остановить частые проверки",
+    "en": "Stop frequent checks"
+  },
+  {
+    "id": "auto_active",
+    "uk": "Автооновлення працює без натискань. Часті перевірки збільшують витрату батареї. Android може обмежити фон; орієнтуйтеся на час знімка.",
+    "ru": "Автообновление работает без нажатий. Частые проверки увеличивают расход батареи. Android может ограничить фон; время снимка остаётся главным ориентиром.",
+    "en": "Auto-refresh runs without taps. Frequent checks use more battery. Android may limit background work; always check the snapshot time."
+  },
+  {
+    "id": "auto_fallback",
+    "uk": "Частий фон не працює. Системні перевірки тривають приблизно раз на 15 хвилин або рідше. Після відкриття застосунку авторежим відновиться, якщо ви його не вимкнули.",
+    "ru": "Частый фон не работает. Системные проверки продолжаются примерно раз в 15 минут или реже. При открытии приложения авторежим возобновится, если вы не отключили его.",
+    "en": "Frequent background checks are not running. System checks continue about every 15 minutes or less often. Opening the app resumes auto mode unless you disabled it."
+  },
+  {
+    "id": "auto_limits",
+    "uk": "Android 15+: частий фон цього типу обмежено 6 годинами за 24 години; відкриття застосунку скидає системний лічильник. Після перезавантаження потрібно відкрити застосунок. Режим 24/7 з мінімальною затримкою потребує окремого push-сервера.",
+    "ru": "Android 15+: частый фон этого типа ограничен 6 часами за 24 часа; открытие приложения сбрасывает системный счётчик. После перезагрузки нужен запуск приложения. Режим 24/7 с минимальной задержкой требует отдельного push-сервера.",
+    "en": "Android 15+: this foreground service type has a 6-hour limit per 24 hours; opening the app resets the system timer. Open the app after a reboot. Low-latency 24/7 operation needs a separate push server."
+  },
+  {
+    "id": "auto_battery",
+    "uk": "Фонова робота в налаштуваннях Android",
+    "ru": "Фоновая работа в настройках Android",
+    "en": "Android background/battery settings"
+  },
+  {
+    "id": "auto_note",
+    "uk": "Автоматичне оновлення віджета",
+    "ru": "Автоматическое обновление виджета",
+    "en": "Automatic widget updates"
+  },
+  {
+    "id": "auto_limited",
+    "uk": "Android обмежив фон",
+    "ru": "Android ограничил фон",
+    "en": "Android limited background work"
+  },
+  {
+    "id": "auto_boot",
+    "uk": "Після перезапуску — рідкі перевірки",
+    "ru": "После перезагрузки — редкий фон",
+    "en": "After reboot: periodic checks"
+  },
+  {
+    "id": "auto_paused",
+    "uk": "Часті перевірки вимкнено",
+    "ru": "Частые проверки отключены",
+    "en": "Frequent checks are off"
+  },
+  {
+    "id": "auto_not_running",
+    "uk": "Фонові перевірки — за графіком Android",
+    "ru": "Фоновые проверки — по графику Android",
+    "en": "Background checks follow Android scheduling"
+  },
+  {
+    "id": "auto_notice_help",
+    "uk": "Сповіщення надходять лише після отримання нового офіційного статусу. Для частих оновлень увімкнено авторежим. Якщо Android обмежив фон, можлива затримка.",
+    "ru": "Уведомления приходят только при получении нового официального статуса. Для частых обновлений включён авторежим. Если Android ограничил фон, возможна задержка.",
+    "en": "Notifications appear only when a new official status is received. Auto mode enables frequent checks. Android background limits can delay delivery."
+  },
+  {
+    "id": "geo_alert",
+    "uk": "Повітряна тривога",
+    "ru": "Воздушная тревога",
+    "en": "Air raid alert"
+  },
+  {
+    "id": "geo_clear",
+    "uk": "Тривогу не оголошено",
+    "ru": "Тревога не объявлена",
+    "en": "No active air raid alert"
+  },
+  {
+    "id": "geo_map_source",
+    "uk": "Мапа «Повітряна тривога»",
+    "ru": "Карта «Повітряна тривога»",
+    "en": "Air Alert map"
+  },
+  {
+    "id": "geo_button",
+    "uk": "Моє місце",
+    "ru": "Моё место",
+    "en": "My place"
+  },
+  {
+    "id": "geo_wait",
+    "uk": "Визначаємо місце…",
+    "ru": "Определяем место…",
+    "en": "Finding your location…"
+  },
+  {
+    "id": "geo_found",
+    "uk": "Перевірте визначене місце",
+    "ru": "Проверьте определённое место",
+    "en": "Check detected location"
+  },
+  {
+    "id": "geo_confirm",
+    "uk": "Статус тривоги та віджет використовуватимуть цю територію. GPS визначається лише після натискання кнопки.",
+    "ru": "Статус тревоги и виджет будут использовать эту территорию. GPS определяется только по нажатию кнопки.",
+    "en": "Alerts and the widget will use this area. Location is requested only when you tap the button."
+  },
+  {
+    "id": "geo_use",
+    "uk": "Обрати це місце",
+    "ru": "Выбрать это место",
+    "en": "Use this location"
+  },
+  {
+    "id": "geo_unknown",
+    "uk": "Місце не визначено",
+    "ru": "Место не определено",
+    "en": "Location unknown"
+  },
+  {
+    "id": "geo_permission_denied",
+    "uk": "Дозвольте визначення місця, щоб обрати свою територію.",
+    "ru": "Разрешите геолокацию, чтобы выбрать свою территорию.",
+    "en": "Allow location access to select your area."
+  },
+  {
+    "id": "geo_unavailable",
+    "uk": "Не вдалося визначити місце. Увімкніть геолокацію та спробуйте ще раз.",
+    "ru": "Не удалось определить место. Включите геолокацию и повторите.",
+    "en": "Could not find your location. Enable location services and try again."
+  },
+  {
+    "id": "geo_boundary",
+    "uk": "Ви поблизу межі територій. Для точного вибору потрібна точніша геолокація. Спробуйте ще раз просто неба.",
+    "ru": "Вы возле границы территорий. Нужна более точная геолокация. Повторите под открытым небом.",
+    "en": "You are near an area boundary. A more accurate location is needed. Try again outdoors."
+  },
+  {
+    "id": "geo_accuracy",
+    "uk": "Недостатня точність GPS. Спробуйте ще раз.",
+    "ru": "Недостаточная точность GPS. Повторите.",
+    "en": "Location accuracy is too low. Please retry."
+  },
+  {
+    "id": "geo_outside",
+    "uk": "Ця точка поза територіями на доступній мапі України.",
+    "ru": "Эта точка вне территорий на доступной карте Украины.",
+    "en": "This point is outside the areas covered by the Ukraine map."
+  },
+  {
+    "id": "geo_reports",
+    "uk": "Наслідки",
+    "ru": "Последствия",
+    "en": "Reports"
+  },
+  {
+    "id": "geo_reports_title",
+    "uk": "Офіційні повідомлення про наслідки",
+    "ru": "Официальные сообщения о последствиях",
+    "en": "Official aftermath reports"
+  },
+  {
+    "id": "geo_reports_help",
+    "uk": "Дописи ДСНС і влади про область за 24 години. Відбір за словами, перелік неповний.",
+    "ru": "Публикации ГСЧС и властей об области за 24 часа. Отбор по словам, список неполный.",
+    "en": "Posts by rescuers and authorities about the oblast, last 24 hours. Picked by keywords, not complete."
+  },
+  {
+    "id": "geo_reports_empty",
+    "uk": "Доступних повідомлень не знайдено. Це не означає, що наслідків немає.",
+    "ru": "Доступных сообщений не найдено. Это не означает, что последствий нет.",
+    "en": "No available reports found. This does not mean no damage occurred."
+  },
+  {
+    "id": "geo_published",
+    "uk": "Опубліковано: ",
+    "ru": "Опубликовано: ",
+    "en": "Published: "
+  },
+  {
+    "id": "feat_tile_label",
+    "uk": "Статус тривоги",
+    "ru": "Статус тревоги",
+    "en": "Alert status"
+  },
+  {
+    "id": "feat_tile_alert",
+    "uk": "Тривога",
+    "ru": "Тревога",
+    "en": "Alert"
+  },
+  {
+    "id": "feat_tile_clear",
+    "uk": "Без тривоги",
+    "ru": "Без тревоги",
+    "en": "No alert"
+  },
+  {
+    "id": "feat_tile_unknown",
+    "uk": "Статус невідомий",
+    "ru": "Статус неизвестен",
+    "en": "Status unknown"
+  },
+  {
+    "id": "feat_mini_label",
+    "uk": "Тихе небо · міні",
+    "ru": "Тихое небо · мини",
+    "en": "Quiet Sky · mini"
+  },
+  {
+    "id": "feat_mini_description",
+    "uk": "Компактний статус: тривога, місце та давність перевірки.",
+    "ru": "Компактный статус: тревога, место и давность проверки.",
+    "en": "Compact status: alert, place and check age."
+  },
+  {
+    "id": "feat_sc_map",
+    "uk": "Мапа тривог",
+    "ru": "Карта тревог",
+    "en": "Alert map"
+  },
+  {
+    "id": "feat_sc_reports",
+    "uk": "Наслідки",
+    "ru": "Последствия",
+    "en": "Aftermath"
+  },
+  {
+    "id": "feat_sc_locate",
+    "uk": "Моє місце",
+    "ru": "Моё место",
+    "en": "My location"
+  },
+  {
+    "id": "feat_checked",
+    "uk": "Перевірено ",
+    "ru": "Проверено ",
+    "en": "Checked "
+  },
+  {
+    "id": "feat_history_title",
+    "uk": "Тривоги за 24 години",
+    "ru": "Тревоги за 24 часа",
+    "en": "Alerts in the last 24 hours"
+  },
+  {
+    "id": "feat_history_none",
+    "uk": "За добу цей телефон не бачив тривог для обраного місця.",
+    "ru": "За сутки этот телефон не видел тревог для выбранного места.",
+    "en": "This phone saw no alerts for the selected place in the last 24 hours."
+  },
+  {
+    "id": "feat_history_summary",
+    "uk": "Разів: %1$d · загалом %2$s",
+    "ru": "Раз: %1$d · всего %2$s",
+    "en": "Times: %1$d · total %2$s"
+  },
+  {
+    "id": "feat_history_active",
+    "uk": "триває зараз",
+    "ru": "идёт сейчас",
+    "en": "ongoing now"
+  },
+  {
+    "id": "feat_history_partial",
+    "uk": "початок не зафіксовано",
+    "ru": "начало не зафиксировано",
+    "en": "start not observed"
+  },
+  {
+    "id": "feat_history_note",
+    "uk": "Лише те, що бачив цей телефон під час перевірок. Початок і кінець — час перевірки, а не точний час оголошення. Коли телефон не перевіряв, можливі пропуски (заштриховано).",
+    "ru": "Только то, что видел этот телефон во время проверок. Начало и конец — время проверки, а не точное время объявления. Когда телефон не проверял, возможны пропуски (заштриховано).",
+    "en": "Only what this phone saw during its checks. Start and end are check times, not the exact announcement time. Gaps are possible while the phone was not checking (hatched)."
+  },
+  {
+    "id": "feat_hours_minutes",
+    "uk": "%1$d год %2$d хв",
+    "ru": "%1$d ч %2$d мин",
+    "en": "%1$d h %2$d min"
+  },
+  {
+    "id": "feat_minutes",
+    "uk": "%1$d хв",
+    "ru": "%1$d мин",
+    "en": "%1$d min"
+  },
+  {
+    "id": "feat_now",
+    "uk": "зараз",
+    "ru": "сейчас",
+    "en": "now"
+  },
+  {
+    "id": "feat_official_title",
+    "uk": "Офіційно з області",
+    "ru": "Официально из области",
+    "en": "Official from the region"
+  },
+  {
+    "id": "feat_official_help",
+    "uk": "Дописи влади про безпеку за 6 годин.",
+    "ru": "Публикации властей о безопасности за 6 часов.",
+    "en": "Posts by the authorities about safety, last 6 hours."
+  },
+  {
+    "id": "feat_official_none",
+    "uk": "Свіжих дописів про безпеку немає. Це не означає, що подій немає.",
+    "ru": "Свежих сообщений о безопасности нет. Это не значит, что событий нет.",
+    "en": "No recent safety posts. This does not mean nothing happened."
+  },
+  {
+    "id": "feat_official_unavailable",
+    "uk": "Для цієї області не знайдено офіційного каналу з підтвердженням на gov.ua. У «Наслідках» показуємо лише ДСНС.",
+    "ru": "Для этой области не найден официальный канал с подтверждением на gov.ua. В «Последствиях» показываем только ГСЧС.",
+    "en": "No official channel confirmed on gov.ua was found for this region. Aftermath shows DSNS only."
+  },
+  {
+    "id": "feat_ukraine_title",
+    "uk": "Україна зараз",
+    "ru": "Украина сейчас",
+    "en": "Ukraine now"
+  },
+  {
+    "id": "feat_ukraine_summary",
+    "uk": "Повітряна тривога: областей — %1$d, ще окремих районів і громад — %2$d",
+    "ru": "Воздушная тревога: областей — %1$d, ещё отдельных районов и громад — %2$d",
+    "en": "Air alert: %1$d regions, plus %2$d separate districts and communities"
+  },
+  {
+    "id": "feat_ukraine_none",
+    "uk": "Зараз на мапі немає повітряних тривог.",
+    "ru": "Сейчас на карте нет воздушных тревог.",
+    "en": "No air alerts on the map right now."
+  },
+  {
+    "id": "feat_ukraine_stale",
+    "uk": "Дані мапи застаріли або ще завантажуються. Не вважайте це відбоєм.",
+    "ru": "Данные карты устарели или ещё загружаются. Не считайте это отбоем.",
+    "en": "Map data is stale or still loading. Do not treat this as all-clear."
+  },
+  {
+    "id": "feat_ukraine_note",
+    "uk": "Джерело — публічна мапа «Повітряна тривога». Ваше місце обведено. Натисніть на мапу, щоб відкрити повну.",
+    "ru": "Источник — публичная карта «Повітряна тривога». Ваше место обведено. Нажмите на карту, чтобы открыть полную.",
+    "en": "Source: the public “Povitriana tryvoha” map. Your place is outlined. Tap the map to open the full one."
+  },
+  {
+    "id": "feat_alarm_switch",
+    "uk": "Гучний сигнал на початку тривоги",
+    "ru": "Громкий сигнал при начале тревоги",
+    "en": "Loud signal when an alert starts"
+  },
+  {
+    "id": "feat_alarm_help",
+    "uk": "Окремий канал сповіщень зі звуком і вібрацією лише для початку тривоги. Відбій — тихо. Вмикає й сповіщення про зміну статусу. Не замінює офіційні сирени та Push-сповіщення.",
+    "ru": "Отдельный канал уведомлений со звуком и вибрацией только для начала тревоги. Отбой — тихо. Включает и уведомления о смене статуса. Не заменяет официальные сирены и push-уведомления.",
+    "en": "A separate notification channel with sound and vibration, only for the start of an alert. All-clear stays silent. Also turns on status-change notifications. Does not replace official sirens or push alerts."
+  },
+  {
+    "id": "feat_alarm_channel",
+    "uk": "Початок тривоги (гучно)",
+    "ru": "Начало тревоги (громко)",
+    "en": "Alert start (loud)"
+  },
+  {
+    "id": "feat_shelter",
+    "uk": "Укриття поруч",
+    "ru": "Укрытие рядом",
+    "en": "Shelter nearby"
+  },
+  {
+    "id": "feat_shelter_query",
+    "uk": "укриття",
+    "ru": "укриття",
+    "en": "укриття"
+  },
+  {
+    "id": "feat_share",
+    "uk": "Поділитися",
+    "ru": "Поделиться",
+    "en": "Share"
+  },
+  {
+    "id": "feat_widget_glass",
+    "uk": "Прозорість фону",
+    "ru": "Прозрачность фона",
+    "en": "Background transparency"
+  },
+  {
+    "id": "feat_glass_0",
+    "uk": "Скло",
+    "ru": "Стекло",
+    "en": "Glass"
+  },
+  {
+    "id": "feat_glass_1",
+    "uk": "Щільніше",
+    "ru": "Плотнее",
+    "en": "Denser"
+  },
+  {
+    "id": "feat_glass_2",
+    "uk": "Непрозорий",
+    "ru": "Непрозрачный",
+    "en": "Opaque"
+  },
+  {
+    "id": "feat_official_unconfirmed",
+    "uk": "канал без посилання з gov.ua, додано на ваше прохання.",
+    "ru": "канал без ссылки с gov.ua, добавлен по вашей просьбе.",
+    "en": "channel has no gov.ua link; added at your request."
+  },
+  {
+    "id": "feat_power_title",
+    "uk": "Світло: графік відключень",
+    "ru": "Свет: график отключений",
+    "en": "Power: outage schedule"
+  },
+  {
+    "id": "feat_power_source",
+    "uk": "%1$s · група %2$s",
+    "ru": "%1$s · группа %2$s",
+    "en": "%1$s · group %2$s"
+  },
+  {
+    "id": "feat_power_choose_help",
+    "uk": "Оберіть свою групу (чергу) відключень. Її видно за вашою адресою на сайті постачальника.",
+    "ru": "Выберите свою группу (очередь) отключений. Её видно по вашему адресу на сайте поставщика.",
+    "en": "Choose your outage group (queue). Look it up by your address on the supplier’s site."
+  },
+  {
+    "id": "feat_power_choose",
+    "uk": "Обрати групу",
+    "ru": "Выбрать группу",
+    "en": "Choose group"
+  },
+  {
+    "id": "feat_power_change",
+    "uk": "Змінити групу",
+    "ru": "Сменить группу",
+    "en": "Change group"
+  },
+  {
+    "id": "feat_power_hide",
+    "uk": "Не показувати",
+    "ru": "Не показывать",
+    "en": "Hide"
+  },
+  {
+    "id": "feat_power_site",
+    "uk": "Сайт",
+    "ru": "Сайт",
+    "en": "Website"
+  },
+  {
+    "id": "feat_power_dialog",
+    "uk": "Група відключень світла",
+    "ru": "Группа отключений света",
+    "en": "Power outage group"
+  },
+  {
+    "id": "feat_power_loading",
+    "uk": "Графік ще завантажується.",
+    "ru": "График ещё загружается.",
+    "en": "Schedule is loading."
+  },
+  {
+    "id": "feat_power_failed",
+    "uk": "Не вдалося отримати актуальний графік на сьогодні. Перевірте на сайті постачальника.",
+    "ru": "Не удалось получить актуальный график на сегодня. Проверьте на сайте поставщика.",
+    "en": "Could not get today’s schedule. Check the supplier’s site."
+  },
+  {
+    "id": "feat_power_off_now",
+    "uk": "За графіком світла немає",
+    "ru": "По графику света нет",
+    "en": "Scheduled: no power"
+  },
+  {
+    "id": "feat_power_on_now",
+    "uk": "За графіком світло є",
+    "ru": "По графику свет есть",
+    "en": "Scheduled: power on"
+  },
+  {
+    "id": "feat_power_until_on",
+    "uk": "Увімкнення о %1$s · через %2$s",
+    "ru": "Включение в %1$s · через %2$s",
+    "en": "Back on at %1$s · in %2$s"
+  },
+  {
+    "id": "feat_power_until_off",
+    "uk": "Відключення о %1$s · через %2$s",
+    "ru": "Отключение в %1$s · через %2$s",
+    "en": "Outage at %1$s · in %2$s"
+  },
+  {
+    "id": "feat_power_no_more",
+    "uk": "До кінця доби відключень за графіком немає.",
+    "ru": "До конца суток отключений по графику нет.",
+    "en": "No more scheduled outages today."
+  },
+  {
+    "id": "feat_power_today",
+    "uk": "Сьогодні",
+    "ru": "Сегодня",
+    "en": "Today"
+  },
+  {
+    "id": "feat_power_tomorrow",
+    "uk": "Завтра",
+    "ru": "Завтра",
+    "en": "Tomorrow"
+  },
+  {
+    "id": "feat_power_total",
+    "uk": "без світла %1$s",
+    "ru": "без света %1$s",
+    "en": "%1$s without power"
+  },
+  {
+    "id": "feat_power_waiting",
+    "uk": "Графік ще не опубліковано.",
+    "ru": "График ещё не опубликован.",
+    "en": "Schedule not published yet."
+  },
+  {
+    "id": "feat_power_none_day",
+    "uk": "Відключень за графіком немає.",
+    "ru": "Отключений по графику нет.",
+    "en": "No scheduled outages."
+  },
+  {
+    "id": "feat_power_status",
+    "uk": "Статус графіка: %1$s",
+    "ru": "Статус графика: %1$s",
+    "en": "Schedule status: %1$s"
+  },
+  {
+    "id": "feat_power_updated",
+    "uk": "Графік змінено: %1$s · завантажено %2$s",
+    "ru": "График изменён: %1$s · загружено %2$s",
+    "en": "Schedule changed: %1$s · downloaded %2$s"
+  },
+  {
+    "id": "feat_power_note",
+    "uk": "Це графік, а не фактичний стан мережі. Екстрені відключення можуть не збігатися з ним; після «увімкнення» можлива затримка до 30 хв.",
+    "ru": "Это график, а не фактическое состояние сети. Экстренные отключения могут не совпадать с ним; после «включения» возможна задержка до 30 мин.",
+    "en": "This is a schedule, not the live grid state. Emergency outages may differ; power may return up to 30 min late."
+  },
+  {
+    "id": "feat_ongoing_channel",
+    "uk": "Тривога триває",
+    "ru": "Тревога продолжается",
+    "en": "Alert in progress"
+  },
+  {
+    "id": "feat_ongoing_switch",
+    "uk": "Рядок із таймером у шторці під час тривоги",
+    "ru": "Строка с таймером в шторке во время тревоги",
+    "en": "Timer row in the notification shade during an alert"
+  },
+  {
+    "id": "feat_ongoing_official",
+    "uk": "офіційно з",
+    "ru": "официально с",
+    "en": "officially since"
+  },
+  {
+    "id": "feat_ongoing_observed",
+    "uk": "помічено о",
+    "ru": "замечено в",
+    "en": "seen at"
+  },
+  {
+    "id": "feat_ongoing_stale",
+    "uk": "Дані застаріли. Останній відомий стан — тривога. Відкрийте застосунок, щоб оновити.",
+    "ru": "Данные устарели. Последнее известное состояние — тревога. Откройте приложение, чтобы обновить.",
+    "en": "Data is stale. Last known state: alert. Open the app to refresh."
+  },
+  {
+    "id": "feat_ballistic_short",
+    "uk": "Балістика",
+    "ru": "Баллистика",
+    "en": "Ballistic"
+  },
+  {
+    "id": "feat_ballistic_title",
+    "uk": "Балістична загроза",
+    "ru": "Баллистическая угроза",
+    "en": "Ballistic threat"
+  },
+  {
+    "id": "feat_ballistic_help",
+    "uk": "Офіційний статус Києва: оголошено тривогу з балістичною загрозою. Час підльоту — лічені хвилини. Негайно перейдіть в укриття, не чекайте вибухів.",
+    "ru": "Официальный статус Киева: объявлена тревога с баллистической угрозой. Время подлёта — считанные минуты. Немедленно перейдите в укрытие, не ждите взрывов.",
+    "en": "Kyiv official status: alert with a ballistic threat. Flight time is a few minutes. Go to a shelter now; do not wait for explosions."
+  },
+  {
+    "id": "feat_power_widget_on",
+    "uk": "Світло за графіком до %1$s",
+    "ru": "Свет по графику до %1$s",
+    "en": "Power on until %1$s (schedule)"
+  },
+  {
+    "id": "feat_power_widget_off",
+    "uk": "Без світла за графіком до %1$s",
+    "ru": "Без света по графику до %1$s",
+    "en": "No power until %1$s (schedule)"
+  },
+  {
+    "id": "feat_power_widget_free",
+    "uk": "Світло: до кінця доби без відключень",
+    "ru": "Свет: до конца суток без отключений",
+    "en": "Power: no more outages today"
+  },
+  {
+    "id": "feat_power_channel",
+    "uk": "Нагадування про відключення світла",
+    "ru": "Напоминание об отключении света",
+    "en": "Power outage reminder"
+  },
+  {
+    "id": "feat_power_remind_title",
+    "uk": "Через %1$d хв відключення світла за графіком",
+    "ru": "Через %1$d мин отключение света по графику",
+    "en": "Scheduled power outage in %1$d min"
+  },
+  {
+    "id": "feat_power_remind_text",
+    "uk": "Графік може змінитися; екстрені відключення в ньому не враховано.",
+    "ru": "График может измениться; экстренные отключения в нём не учтены.",
+    "en": "The schedule may change; emergency outages are not included."
+  },
+  {
+    "id": "feat_power_remind_setting",
+    "uk": "Нагадувати перед відключенням світла",
+    "ru": "Напоминать перед отключением света",
+    "en": "Remind before a power outage"
+  },
+  {
+    "id": "feat_power_remind_off",
+    "uk": "Не нагадувати",
+    "ru": "Не напоминать",
+    "en": "Off"
+  },
+  {
+    "id": "feat_kyiv_fallback",
+    "uk": "API «Київ Цифровий» зараз не відповідає. Статус Києва взято з офіційної мапи «Повітряна тривога»; тип загрози (зокрема балістика) з неї недоступний.",
+    "ru": "API «Киев Цифровой» сейчас не отвечает. Статус Киева взят с официальной карты «Повітряна тривога»; тип угрозы (в том числе баллистика) с неё недоступен.",
+    "en": "The Kyiv Digital API is not responding. Kyiv status comes from the official “Povitriana tryvoha” map; the threat type (including ballistic) is not available there."
+  },
+  {
+    "id": "feat_theme_title",
+    "uk": "Тема застосунку",
+    "ru": "Тема приложения",
+    "en": "App theme"
+  },
+  {
+    "id": "feat_theme_night",
+    "uk": "Ніч",
+    "ru": "Ночь",
+    "en": "Night"
+  },
+  {
+    "id": "feat_theme_amoled",
+    "uk": "Чорна (AMOLED)",
+    "ru": "Чёрная (AMOLED)",
+    "en": "Black (AMOLED)"
+  },
+  {
+    "id": "feat_theme_light",
+    "uk": "Світла",
+    "ru": "Светлая",
+    "en": "Light"
+  },
+  {
+    "id": "feat_theme_system",
+    "uk": "Як у системі",
+    "ru": "Как в системе",
+    "en": "System"
+  },
+  {
+    "id": "feat_power_emergency_title",
+    "uk": "Екстрені відключення",
+    "ru": "Экстренные отключения",
+    "en": "Emergency outages"
+  },
+  {
+    "id": "feat_power_emergency_help",
+    "uk": "Графіки зараз не діють: світло можуть вимкнути будь-коли і на невідомий час. Стежте за повідомленнями постачальника.",
+    "ru": "Графики сейчас не действуют: свет могут отключить в любой момент и на неизвестное время. Следите за сообщениями поставщика.",
+    "en": "Schedules are suspended: power may go off at any time for an unknown period. Follow your supplier’s messages."
+  },
+  {
+    "id": "feat_power_emergency_day",
+    "uk": "графік не діє",
+    "ru": "график не действует",
+    "en": "no schedule"
+  },
+  {
+    "id": "feat_power_widget_emergency",
+    "uk": "Екстрені відключення · графіки не діють",
+    "ru": "Экстренные отключения · графики не действуют",
+    "en": "Emergency outages · no schedule"
+  },
+  {
+    "id": "feat_power_legend_on",
+    "uk": "світло є",
+    "ru": "свет есть",
+    "en": "power on"
+  },
+  {
+    "id": "feat_power_legend_off",
+    "uk": "відключення",
+    "ru": "отключение",
+    "en": "outage"
+  },
+  {
+    "id": "feat_power_legend_unknown",
+    "uk": "не прогнозується",
+    "ru": "не прогнозируется",
+    "en": "not predictable"
+  },
+  {
+    "id": "feat_history_official",
+    "uk": "Офіційна історія · Київ Цифровий",
+    "ru": "Официальная история · Київ Цифровий",
+    "en": "Official history · Kyiv Digital"
+  },
+  {
+    "id": "feat_history_official_note",
+    "uk": "Дані міського API: час оголошення й відбою та причини тривоги.",
+    "ru": "Данные городского API: время объявления и отбоя и причины тревоги.",
+    "en": "City API data: announcement and all-clear times and alert causes."
+  },
+  {
+    "id": "feat_home_title",
+    "uk": "Дім: тепло, вода, погода",
+    "ru": "Дом: тепло, вода, погода",
+    "en": "Home: heating, water, weather"
+  },
+  {
+    "id": "feat_weather_title",
+    "uk": "Погода",
+    "ru": "Погода",
+    "en": "Weather"
+  },
+  {
+    "id": "feat_weather_feels",
+    "uk": "відчувається як %1$s",
+    "ru": "ощущается как %1$s",
+    "en": "feels like %1$s"
+  },
+  {
+    "id": "feat_weather_low",
+    "uk": "найнижча за 12 год: %1$s",
+    "ru": "самая низкая за 12 ч: %1$s",
+    "en": "lowest in 12 h: %1$s"
+  },
+  {
+    "id": "feat_frost_outage",
+    "uk": "Мороз до %1$s під час відключення о %2$s. Подбайте про тепло заздалегідь.",
+    "ru": "Мороз до %1$s во время отключения в %2$s. Позаботьтесь о тепле заранее.",
+    "en": "Frost down to %1$s during the outage at %2$s. Prepare to keep warm."
+  },
+  {
+    "id": "feat_frost_emergency",
+    "uk": "Мороз до %1$s, а світло можуть вимкнути будь-коли. Подбайте про тепло заздалегідь.",
+    "ru": "Мороз до %1$s, а свет могут выключить в любой момент. Позаботьтесь о тепле заранее.",
+    "en": "Frost down to %1$s and power can go off any time. Prepare to keep warm."
+  },
+  {
+    "id": "feat_home_district",
+    "uk": "Мій район: %1$s",
+    "ru": "Мой район: %1$s",
+    "en": "My district: %1$s"
+  },
+  {
+    "id": "feat_home_district_all",
+    "uk": "усі райони",
+    "ru": "все районы",
+    "en": "all districts"
+  },
+  {
+    "id": "feat_home_change",
+    "uk": "Змінити",
+    "ru": "Изменить",
+    "en": "Change"
+  },
+  {
+    "id": "feat_district_dialog",
+    "uk": "Район Києва",
+    "ru": "Район Киева",
+    "en": "Kyiv district"
+  },
+  {
+    "id": "feat_home_none",
+    "uk": "За 2 доби немає повідомлень про тепло чи воду. Це не гарантує, що проблем немає.",
+    "ru": "За 2 суток нет сообщений о тепле или воде. Это не гарантирует, что проблем нет.",
+    "en": "No heating or water news in 2 days. This does not guarantee there are no problems."
+  },
+  {
+    "id": "feat_home_mine",
+    "uk": "ваш район",
+    "ru": "ваш район",
+    "en": "your district"
+  },
+  {
+    "id": "feat_home_help",
+    "uk": "Офіційні канали Київтеплоенерго, КМДА і КМВА, відбір за словами. У Київводоканалу немає підтвердженого каналу.",
+    "ru": "Официальные каналы Київтеплоенерго, КГГА и КГВА, отбор по словам. У Київводоканалу нет подтверждённого канала.",
+    "en": "Official channels of Kyivteploenergo, Kyiv City Administration and KMVA, keyword filter. Kyivvodokanal has no confirmed channel."
+  },
+  {
+    "id": "feat_weather_source",
+    "uk": "Погода: Open-Meteo (модель, не офіційний прогноз) для центру обраної території",
+    "ru": "Погода: Open-Meteo (модель, не официальный прогноз) для центра выбранной территории",
+    "en": "Weather: Open-Meteo (a model, not an official forecast) for the centre of the selected area"
+  },
+  {
+    "id": "feat_district_holosiiv",
+    "uk": "Голосіївський",
+    "ru": "Голосеевский",
+    "en": "Holosiivskyi"
+  },
+  {
+    "id": "feat_district_darnytsia",
+    "uk": "Дарницький",
+    "ru": "Дарницкий",
+    "en": "Darnytskyi"
+  },
+  {
+    "id": "feat_district_desna",
+    "uk": "Деснянський",
+    "ru": "Деснянский",
+    "en": "Desnianskyi"
+  },
+  {
+    "id": "feat_district_dnipro",
+    "uk": "Дніпровський",
+    "ru": "Днепровский",
+    "en": "Dniprovskyi"
+  },
+  {
+    "id": "feat_district_obolon",
+    "uk": "Оболонський",
+    "ru": "Оболонский",
+    "en": "Obolonskyi"
+  },
+  {
+    "id": "feat_district_pechersk",
+    "uk": "Печерський",
+    "ru": "Печерский",
+    "en": "Pecherskyi"
+  },
+  {
+    "id": "feat_district_podil",
+    "uk": "Подільський",
+    "ru": "Подольский",
+    "en": "Podilskyi"
+  },
+  {
+    "id": "feat_district_sviatoshyn",
+    "uk": "Святошинський",
+    "ru": "Святошинский",
+    "en": "Sviatoshynskyi"
+  },
+  {
+    "id": "feat_district_solomianka",
+    "uk": "Солом'янський",
+    "ru": "Соломенский",
+    "en": "Solomianskyi"
+  },
+  {
+    "id": "feat_district_shevchenko",
+    "uk": "Шевченківський",
+    "ru": "Шевченковский",
+    "en": "Shevchenkivskyi"
+  },
+  {
+    "id": "feat_battery",
+    "uk": "Заряд телефону %1$d%%",
+    "ru": "Заряд телефона %1$d%%",
+    "en": "Phone battery %1$d%%"
+  },
+  {
+    "id": "feat_battery_charge",
+    "uk": "Заряд телефону %1$d%% — зарядіть телефон і павербанк",
+    "ru": "Заряд телефона %1$d%% — зарядите телефон и павербанк",
+    "en": "Phone battery %1$d%% — charge the phone and power bank"
+  },
+  {
+    "id": "feat_battery_low",
+    "uk": "заряд %1$d%% — візьміть павербанк",
+    "ru": "заряд %1$d%% — возьмите павербанк",
+    "en": "battery %1$d%% — take a power bank"
+  },
+  {
+    "id": "feat_w_power_title",
+    "uk": "Світло · група %1$s",
+    "ru": "Свет · группа %1$s",
+    "en": "Power · group %1$s"
+  },
+  {
+    "id": "feat_w_power_none",
+    "uk": "Оберіть групу світла в застосунку",
+    "ru": "Выберите группу света в приложении",
+    "en": "Choose your power group in the app"
+  },
+  {
+    "id": "feat_w_map_loading",
+    "uk": "Мапа ще завантажується",
+    "ru": "Карта ещё загружается",
+    "en": "Map is loading"
+  },
+  {
+    "id": "feat_w_power_label",
+    "uk": "Тихе небо · світло",
+    "ru": "Тихое небо · свет",
+    "en": "Quiet Sky · power"
+  },
+  {
+    "id": "feat_w_power_desc",
+    "uk": "Графік світла на сьогодні: сітка годин і найближче відключення чи увімкнення.",
+    "ru": "График света на сегодня: сетка часов и ближайшее отключение или включение.",
+    "en": "Today's power schedule: hour grid and the next outage or switch-on."
+  },
+  {
+    "id": "feat_w_combo_label",
+    "uk": "Тихе небо · тривога і світло",
+    "ru": "Тихое небо · тревога и свет",
+    "en": "Quiet Sky · alert and power"
+  },
+  {
+    "id": "feat_w_combo_desc",
+    "uk": "Статус тривоги й графік світла в одному віджеті.",
+    "ru": "Статус тревоги и график света в одном виджете.",
+    "en": "Alert status and power schedule in one widget."
+  },
+  {
+    "id": "feat_w_map_label",
+    "uk": "Тихе небо · Україна зараз",
+    "ru": "Тихое небо · Украина сейчас",
+    "en": "Quiet Sky · Ukraine now"
+  },
+  {
+    "id": "feat_w_map_desc",
+    "uk": "Мапа тривог України з вашим місцем.",
+    "ru": "Карта тревог Украины с вашим местом.",
+    "en": "Ukraine alert map with your place."
+  },
+  {
+    "id": "feat_tab_home",
+    "uk": "Дім",
+    "ru": "Дом",
+    "en": "Home"
+  },
+  {
+    "id": "feat_tab_safety",
+    "uk": "Безпека",
+    "ru": "Защита",
+    "en": "Safety"
+  },
+  {
+    "id": "feat_tab_game",
+    "uk": "Гра",
+    "ru": "Игра",
+    "en": "Game"
+  },
+  {
+    "id": "feat_home_empty",
+    "uk": "Тут будуть світло, тепло, вода й погода. Оберіть групу світла, щоб почати.",
+    "ru": "Здесь будут свет, тепло, вода и погода. Выберите группу света, чтобы начать.",
+    "en": "Power, heating, water and weather appear here. Choose your power group to start."
+  },
+  {
+    "id": "feat_sources_open",
+    "uk": "Джерела даних",
+    "ru": "Источники данных",
+    "en": "Data sources"
+  },
+  {
+    "id": "feat_game_title",
+    "uk": "ППО · Нічна зміна",
+    "ru": "ПВО · Ночная смена",
+    "en": "Air defence · Night shift"
+  },
+  {
+    "id": "feat_game_hint",
+    "uk": "Торкніться, щоб почати · тримайте, щоб стріляти",
+    "ru": "Коснитесь, чтобы начать · держите, чтобы стрелять",
+    "en": "Tap to start · hold to fire"
+  },
+  {
+    "id": "feat_game_over",
+    "uk": "Зміну завершено",
+    "ru": "Смена окончена",
+    "en": "Shift over"
+  },
+  {
+    "id": "feat_game_score",
+    "uk": "Рахунок",
+    "ru": "Счёт",
+    "en": "Score"
+  },
+  {
+    "id": "feat_game_best",
+    "uk": "Рекорд",
+    "ru": "Рекорд",
+    "en": "Best"
+  },
+  {
+    "id": "feat_game_wave",
+    "uk": "Хвиля",
+    "ru": "Волна",
+    "en": "Wave"
+  },
+  {
+    "id": "feat_game_overheat",
+    "uk": "Перегрів",
+    "ru": "Перегрев",
+    "en": "Overheat"
+  },
+  {
+    "id": "feat_game_alert_title",
+    "uk": "Повітряна тривога",
+    "ru": "Воздушная тревога",
+    "en": "Air alert"
+  },
+  {
+    "id": "feat_game_alert_body",
+    "uk": "Гра на паузі. Спершу — укриття.",
+    "ru": "Игра на паузе. Сначала — укрытие.",
+    "en": "Game paused. Shelter first."
+  },
+  {
+    "id": "feat_game_resume",
+    "uk": "Продовжити",
+    "ru": "Продолжить",
+    "en": "Resume"
+  },
+  {
+    "id": "feat_game_paused",
+    "uk": "Пауза · торкніться, щоб продовжити",
+    "ru": "Пауза · коснитесь, чтобы продолжить",
+    "en": "Paused · tap to resume"
+  },
+  {
+    "id": "feat_safety_title",
+    "uk": "Безпека",
+    "ru": "Безопасность",
+    "en": "Safety"
+  },
+  {
+    "id": "feat_safety_help",
+    "uk": "Екстрені номери, укриття й пам'ятки. Пам'ятки працюють без інтернету.",
+    "ru": "Экстренные номера, укрытия и памятки. Памятки работают без интернета.",
+    "en": "Emergency numbers, shelters and memos. Memos work offline."
+  },
+  {
+    "id": "feat_num_101",
+    "uk": "ДСНС",
+    "ru": "ГСЧС",
+    "en": "Rescue"
+  },
+  {
+    "id": "feat_num_102",
+    "uk": "Поліція",
+    "ru": "Полиция",
+    "en": "Police"
+  },
+  {
+    "id": "feat_num_103",
+    "uk": "Швидка",
+    "ru": "Скорая",
+    "en": "Ambulance"
+  },
+  {
+    "id": "feat_num_112",
+    "uk": "Екстрена",
+    "ru": "Экстренная",
+    "en": "Emergency"
+  },
+  {
+    "id": "feat_shelter_map",
+    "uk": "Мапа укриттів Києва",
+    "ru": "Карта укрытий Киева",
+    "en": "Kyiv shelter map"
+  },
+  {
+    "id": "feat_nezlamnist",
+    "uk": "Пункти незламності",
+    "ru": "Пункты несокрушимости",
+    "en": "Invincibility points"
+  },
+  {
+    "id": "feat_memo_title",
+    "uk": "Що робити",
+    "ru": "Что делать",
+    "en": "What to do"
+  },
+  {
+    "id": "feat_memo_help",
+    "uk": "Коротко, своїми словами за матеріалами ДСНС і МОЗ. Повний текст — за посиланням на джерело.",
+    "ru": "Кратко, своими словами по материалам ГСЧС и Минздрава. Полный текст — по ссылке на источник.",
+    "en": "A short summary of DSNS and Ministry of Health guidance. Full text via the source link."
+  },
+  {
+    "id": "feat_memo_source_dsns",
+    "uk": "Джерело: ДСНС",
+    "ru": "Источник: ГСЧС",
+    "en": "Source: DSNS"
+  },
+  {
+    "id": "feat_memo_source_moz",
+    "uk": "Джерело: МОЗ",
+    "ru": "Источник: Минздрав",
+    "en": "Source: Ministry of Health"
+  },
+  {
+    "id": "feat_memo_alert_t",
+    "uk": "Тривога, ви вдома",
+    "ru": "Тревога, вы дома",
+    "en": "Alert while at home"
+  },
+  {
+    "id": "feat_memo_alert_b",
+    "uk": "• Стежте за повідомленнями з офіційних джерел.\n• Вимкніть газ, електроприлади й світло; вікна залиште в режимі провітрювання.\n• Візьміть тривожну валізу.\n• Йдіть в укриття. Ліфтом не користуйтеся: світло може зникнути.\n• Виходьте лише після офіційного відбою.",
+    "ru": "• Следите за сообщениями официальных источников.\n• Выключите газ, электроприборы и свет; окна оставьте в режиме проветривания.\n• Возьмите тревожный чемоданчик.\n• Идите в укрытие. Лифтом не пользуйтесь: свет может пропасть.\n• Выходите только после официального отбоя.",
+    "en": "• Follow official sources.\n• Turn off gas, appliances and lights; leave windows on the vent setting.\n• Take your emergency bag.\n• Go to a shelter. Do not use the lift: power may go out.\n• Leave only after the official all-clear."
+  },
+  {
+    "id": "feat_memo_nocover_t",
+    "uk": "Не встигаєте в укриття",
+    "ru": "Не успеваете в укрытие",
+    "en": "No time to reach a shelter"
+  },
+  {
+    "id": "feat_memo_nocover_b",
+    "uk": "• Тримайтеся подалі від вікон, зовнішніх стін і балконів.\n• Найкраще — коридор між несучими стінами («правило двох стін»). Воно не гарантує захисту, лише зменшує ризик від уламків скла й ударної хвилі.\n• Уникайте кімнат з великою кількістю скла, дзеркал, газовими котлами чи балонами.\n• Залишайтеся там до відбою.",
+    "ru": "• Держитесь подальше от окон, наружных стен и балконов.\n• Лучше всего — коридор между несущими стенами («правило двух стен»). Оно не гарантирует защиты, лишь снижает риск от осколков стекла и ударной волны.\n• Избегайте комнат с большим количеством стекла, зеркал, газовыми котлами или баллонами.\n• Оставайтесь там до отбоя.",
+    "en": "• Stay away from windows, outer walls and balconies.\n• Best is a corridor between load-bearing walls (the “two walls rule”). It does not guarantee safety, it only reduces the risk from glass and the blast wave.\n• Avoid rooms with lots of glass, mirrors, gas boilers or cylinders.\n• Stay there until the all-clear."
+  },
+  {
+    "id": "feat_memo_outside_t",
+    "uk": "На вулиці або в транспорті",
+    "ru": "На улице или в транспорте",
+    "en": "Outdoors or in transport"
+  },
+  {
+    "id": "feat_memo_outside_b",
+    "uk": "• Йдіть до найближчого укриття; якщо часу немає — у підземний перехід, метро чи підвал.\n• За містом: найнижче місце, ляжте й прикрийте потилицю долонями. Не під деревами й не біля машин.\n• Тримайтеся подалі від військових і промислових об'єктів та електростанцій.\n• В авто: зупиніться, не заважаючи руху, і йдіть в укриття. З громадського транспорту виходьте на найближчій зупинці.",
+    "ru": "• Идите в ближайшее укрытие; если времени нет — в подземный переход, метро или подвал.\n• За городом: самое низкое место, лягте и прикройте затылок ладонями. Не под деревьями и не возле машин.\n• Держитесь подальше от военных и промышленных объектов и электростанций.\n• В машине: остановитесь, не мешая движению, и идите в укрытие. Из общественного транспорта выходите на ближайшей остановке.",
+    "en": "• Head to the nearest shelter; with no time, use an underpass, the metro or a basement.\n• Outside the city: lowest ground, lie down and cover the back of your head. Not under trees or next to cars.\n• Keep away from military and industrial sites and power plants.\n• In a car: stop without blocking traffic and go to a shelter. Leave public transport at the next stop."
+  },
+  {
+    "id": "feat_memo_hit_t",
+    "uk": "Влучання, пожежа, завали",
+    "ru": "Попадание, пожар, завалы",
+    "en": "Hit, fire, rubble"
+  },
+  {
+    "id": "feat_memo_hit_b",
+    "uk": "• Якщо можете — негайно залиште пошкоджене місце і телефонуйте 101.\n• Не можете вийти — телефонуйте 101: точна адреса, поверх, квартира, що бачите.\n• Під завалами: зберігайте спокій, телефонуйте 101, подавайте сигнали — стукайте по трубах і стінах, світіть ліхтариком. Не запалюйте вогонь: можливий витік газу.\n• Спершу зупиніть кровотечу, бережіть сили й тепло, кличте на допомогу, коли настає тиша.",
+    "ru": "• Если можете — немедленно покиньте повреждённое место и звоните 101.\n• Не можете выйти — звоните 101: точный адрес, этаж, квартира, что видите.\n• Под завалами: сохраняйте спокойствие, звоните 101, подавайте сигналы — стучите по трубам и стенам, светите фонариком. Не зажигайте огонь: возможна утечка газа.\n• Сначала остановите кровотечение, берегите силы и тепло, зовите на помощь, когда наступает тишина.",
+    "en": "• If you can, leave the damaged place at once and call 101.\n• If you cannot get out, call 101: exact address, floor, flat, what you see.\n• Under rubble: stay calm, call 101, signal by knocking on pipes and walls or with a torch. No open flame: gas may be leaking.\n• Stop bleeding first, save strength and warmth, call out when it goes quiet."
+  },
+  {
+    "id": "feat_memo_debris_t",
+    "uk": "Уламки після атаки",
+    "ru": "Обломки после атаки",
+    "en": "Debris after an attack"
+  },
+  {
+    "id": "feat_memo_debris_b",
+    "uk": "• Після відбою дивіться під ноги, ходіть асфальтом, не заходьте в траву.\n• Не підходьте до місця влучання й за огородження.\n• Знайшли уламок чи підозрілий предмет: зупиніться, не торкайтеся, не фотографуйте й не телефонуйте поруч.\n• Відійдіть щонайменше на 100 м тим самим шляхом і телефонуйте 101, 102 або 112: адреса й що бачите.\n• Касетні елементи бувають схожі на сріблясті кульки чи невеликі циліндри. Попередьте дітей.",
+    "ru": "• После отбоя смотрите под ноги, ходите по асфальту, не заходите в траву.\n• Не подходите к месту попадания и за ограждение.\n• Нашли обломок или подозрительный предмет: остановитесь, не трогайте, не фотографируйте и не звоните рядом.\n• Отойдите минимум на 100 м тем же путём и звоните 101, 102 или 112: адрес и что видите.\n• Кассетные элементы бывают похожи на серебристые шарики или небольшие цилиндры. Предупредите детей.",
+    "en": "• After the all-clear watch your step, keep to paved paths, stay off grass.\n• Do not approach the impact site or cross cordons.\n• Found debris or a suspicious object: stop, do not touch, film or call next to it.\n• Walk back at least 100 m the way you came and call 101, 102 or 112 with the address and what you see.\n• Cluster submunitions can look like silvery balls or small cylinders. Warn children."
+  },
+  {
+    "id": "feat_memo_bleed_t",
+    "uk": "Сильна кровотеча",
+    "ru": "Сильное кровотечение",
+    "en": "Severe bleeding"
+  },
+  {
+    "id": "feat_memo_bleed_b",
+    "uk": "• Телефонуйте 103 або 112.\n• Сильно притисніть рану; якщо можливо — щільно затампонуйте й туго перев'яжіть.\n• Сильна кровотеча з руки чи ноги: турнікет якомога вище на кінцівці, затягуйте, доки кровотеча не зупиниться, і запишіть час.\n• Не знімайте турнікет самостійно — це роблять медики.",
+    "ru": "• Звоните 103 или 112.\n• Сильно прижмите рану; если можно — плотно затампонируйте и туго перевяжите.\n• Сильное кровотечение из руки или ноги: турникет как можно выше на конечности, затягивайте, пока кровотечение не остановится, и запишите время.\n• Не снимайте турникет сами — это делают медики.",
+    "en": "• Call 103 or 112.\n• Press hard on the wound; if possible pack it tightly and bandage firmly.\n• Severe bleeding from an arm or leg: tourniquet as high on the limb as possible, tighten until bleeding stops and note the time.\n• Do not remove the tourniquet yourself; medics do that."
+  },
+  {
+    "id": "feat_bag_title",
+    "uk": "Тривожна валіза",
+    "ru": "Тревожный чемоданчик",
+    "en": "Emergency bag"
+  },
+  {
+    "id": "feat_bag_docs",
+    "uk": "Документи й копії в пакеті",
+    "ru": "Документы и копии в пакете",
+    "en": "Documents and copies in a bag"
+  },
+  {
+    "id": "feat_bag_money",
+    "uk": "Готівка, картки, ключі",
+    "ru": "Наличные, карты, ключи",
+    "en": "Cash, cards, keys"
+  },
+  {
+    "id": "feat_bag_power",
+    "uk": "Павербанк і зарядки",
+    "ru": "Павербанк и зарядки",
+    "en": "Power bank and chargers"
+  },
+  {
+    "id": "feat_bag_radio",
+    "uk": "Радіоприймач (УКХ)",
+    "ru": "Радиоприёмник (УКВ)",
+    "en": "FM radio"
+  },
+  {
+    "id": "feat_bag_light",
+    "uk": "Ліхтарик і батарейки",
+    "ru": "Фонарик и батарейки",
+    "en": "Torch and batteries"
+  },
+  {
+    "id": "feat_bag_aid",
+    "uk": "Аптечка й турнікет",
+    "ru": "Аптечка и турникет",
+    "en": "First-aid kit and tourniquet"
+  },
+  {
+    "id": "feat_bag_meds",
+    "uk": "Ліки на тиждень із рецептами",
+    "ru": "Лекарства на неделю с рецептами",
+    "en": "A week of medicines with prescriptions"
+  },
+  {
+    "id": "feat_bag_water",
+    "uk": "Вода на 1–2 дні",
+    "ru": "Вода на 1–2 дня",
+    "en": "Water for 1–2 days"
+  },
+  {
+    "id": "feat_bag_food",
+    "uk": "Їжа тривалого зберігання",
+    "ru": "Еда длительного хранения",
+    "en": "Long-life food"
+  },
+  {
+    "id": "feat_bag_clothes",
+    "uk": "Білизна, шкарпетки, теплий одяг",
+    "ru": "Бельё, носки, тёплая одежда",
+    "en": "Underwear, socks, warm clothes"
+  },
+  {
+    "id": "feat_bag_hygiene",
+    "uk": "Засоби гігієни",
+    "ru": "Средства гигиены",
+    "en": "Hygiene items"
+  },
+  {
+    "id": "feat_bag_tools",
+    "uk": "Ніж або мультитул, свисток, скотч",
+    "ru": "Нож или мультитул, свисток, скотч",
+    "en": "Knife or multitool, whistle, tape"
+  },
+  {
+    "id": "feat_bag_contacts",
+    "uk": "Записка з контактами рідних",
+    "ru": "Записка с контактами родных",
+    "en": "Note with family contacts"
+  },
+  {
+    "id": "feat_bag_never",
+    "uk": "Валізу ще не перевіряли",
+    "ru": "Чемоданчик ещё не проверяли",
+    "en": "Bag not checked yet"
+  },
+  {
+    "id": "feat_bag_checked",
+    "uk": "Перевірено %1$s",
+    "ru": "Проверено %1$s",
+    "en": "Checked %1$s"
+  },
+  {
+    "id": "feat_bag_mark",
+    "uk": "Перевірено сьогодні",
+    "ru": "Проверено сегодня",
+    "en": "Checked today"
+  },
+  {
+    "id": "feat_game_ew",
+    "uk": "РЕБ",
+    "ru": "РЭБ",
+    "en": "EW"
+  },
+  {
+    "id": "feat_game_sam",
+    "uk": "ЗРК",
+    "ru": "ЗРК",
+    "en": "SAM"
+  },
+  {
+    "id": "feat_curfew_title",
+    "uk": "Комендантська година",
+    "ru": "Комендантский час",
+    "en": "Curfew"
+  },
+  {
+    "id": "feat_curfew_until",
+    "uk": "Почнеться через %1$s",
+    "ru": "Начнётся через %1$s",
+    "en": "Starts in %1$s"
+  },
+  {
+    "id": "feat_curfew_on",
+    "uk": "Триває, закінчиться через %1$s",
+    "ru": "Идёт, закончится через %1$s",
+    "en": "On now, ends in %1$s"
+  },
+  {
+    "id": "feat_curfew_source",
+    "uk": "Джерело: КМДА та Київська ОВА, діє з 10.09.2026. Під час тривоги в комендантську годину можна йти в укриття.",
+    "ru": "Источник: КГГА и Киевская ОВА, действует с 10.09.2026. Во время тревоги в комендантский час можно идти в укрытие.",
+    "en": "Source: Kyiv City and Kyiv Oblast administrations, in force since 10.09.2026. During an alert you may go to a shelter in curfew hours."
+  },
+  {
+    "id": "feat_city_title",
+    "uk": "Місто: метро і транспорт",
+    "ru": "Город: метро и транспорт",
+    "en": "City: metro and transport"
+  },
+  {
+    "id": "feat_metro_normal",
+    "uk": "Метро працює у звичайному режимі",
+    "ru": "Метро работает в обычном режиме",
+    "en": "Metro is running normally"
+  },
+  {
+    "id": "feat_metro_changed",
+    "uk": "У роботі метро є зміни",
+    "ru": "В работе метро есть изменения",
+    "en": "Metro service changes"
+  },
+  {
+    "id": "feat_metro_unknown",
+    "uk": "Останнє повідомлення метро",
+    "ru": "Последнее сообщение метро",
+    "en": "Latest metro update"
+  },
+  {
+    "id": "feat_metro_none",
+    "uk": "За добу повідомлень метро немає.",
+    "ru": "За сутки сообщений метро нет.",
+    "en": "No metro updates in 24 hours."
+  },
+  {
+    "id": "feat_transit_title",
+    "uk": "Зміни руху наземного транспорту",
+    "ru": "Изменения движения наземного транспорта",
+    "en": "Surface transport changes"
+  },
+  {
+    "id": "feat_transit_none",
+    "uk": "За 12 годин змін руху не оголошено.",
+    "ru": "За 12 часов изменений движения не объявлено.",
+    "en": "No route changes announced in 12 hours."
+  },
+  {
+    "id": "feat_city_help",
+    "uk": "Офіційні канали Київського метрополітену та Київпастрансу; посилання на них є на kyivcity.gov.ua і kpt.kyiv.ua.",
+    "ru": "Официальные каналы Киевского метрополитена и Київпастрансу; ссылки на них есть на kyivcity.gov.ua и kpt.kyiv.ua.",
+    "en": "Official channels of Kyiv Metro and Kyivpastrans, linked from kyivcity.gov.ua and kpt.kyiv.ua."
+  },
+  {
+    "id": "feat_rates_title",
+    "uk": "Курс валют",
+    "ru": "Курс валют",
+    "en": "Exchange rates"
+  },
+  {
+    "id": "feat_rates_nbu",
+    "uk": "НБУ",
+    "ru": "НБУ",
+    "en": "NBU"
+  },
+  {
+    "id": "feat_rates_bank",
+    "uk": "Монобанк",
+    "ru": "Монобанк",
+    "en": "Monobank"
+  },
+  {
+    "id": "feat_rates_buy_sell",
+    "uk": "%1$s / %2$s",
+    "ru": "%1$s / %2$s",
+    "en": "%1$s / %2$s"
+  },
+  {
+    "id": "feat_rates_cross",
+    "uk": "крос %1$s",
+    "ru": "кросс %1$s",
+    "en": "cross %1$s"
+  },
+  {
+    "id": "feat_rates_note",
+    "uk": "НБУ — офіційний курс на %1$s. Монобанк — купівля / продаж банку, оновлено %2$s.",
+    "ru": "НБУ — официальный курс на %1$s. Монобанк — покупка / продажа банка, обновлено %2$s.",
+    "en": "NBU: official rate for %1$s. Monobank: bank buy / sell, updated %2$s."
+  },
+  {
+    "id": "feat_rates_loading",
+    "uk": "Курси ще завантажуються.",
+    "ru": "Курсы ещё загружаются.",
+    "en": "Rates are loading."
+  },
+  {
+    "id": "feat_forecast_today",
+    "uk": "Сьогодні",
+    "ru": "Сегодня",
+    "en": "Today"
+  },
+  {
+    "id": "feat_wind",
+    "uk": "вітер %1$d км/год",
+    "ru": "ветер %1$d км/ч",
+    "en": "wind %1$d km/h"
+  },
+  {
+    "id": "feat_rain",
+    "uk": "опади %1$s мм",
+    "ru": "осадки %1$s мм",
+    "en": "precip. %1$s mm"
+  },
+  {
+    "id": "feat_sky_0",
+    "uk": "ясно",
+    "ru": "ясно",
+    "en": "clear"
+  },
+  {
+    "id": "feat_sky_1",
+    "uk": "хмарно",
+    "ru": "облачно",
+    "en": "cloudy"
+  },
+  {
+    "id": "feat_sky_2",
+    "uk": "туман",
+    "ru": "туман",
+    "en": "fog"
+  },
+  {
+    "id": "feat_sky_3",
+    "uk": "мряка",
+    "ru": "морось",
+    "en": "drizzle"
+  },
+  {
+    "id": "feat_sky_4",
+    "uk": "дощ",
+    "ru": "дождь",
+    "en": "rain"
+  },
+  {
+    "id": "feat_sky_5",
+    "uk": "сніг",
+    "ru": "снег",
+    "en": "snow"
+  },
+  {
+    "id": "feat_sky_6",
+    "uk": "гроза",
+    "ru": "гроза",
+    "en": "thunderstorm"
+  },
+  {
+    "id": "feat_air_title",
+    "uk": "Повітря",
+    "ru": "Воздух",
+    "en": "Air"
+  },
+  {
+    "id": "feat_air_line",
+    "uk": "%1$s · AQI %2$d · PM2.5 %3$s",
+    "ru": "%1$s · AQI %2$d · PM2.5 %3$s",
+    "en": "%1$s · AQI %2$d · PM2.5 %3$s"
+  },
+  {
+    "id": "feat_air_0",
+    "uk": "добре",
+    "ru": "хорошее",
+    "en": "good"
+  },
+  {
+    "id": "feat_air_1",
+    "uk": "прийнятне",
+    "ru": "приемлемое",
+    "en": "fair"
+  },
+  {
+    "id": "feat_air_2",
+    "uk": "помірне",
+    "ru": "умеренное",
+    "en": "moderate"
+  },
+  {
+    "id": "feat_air_3",
+    "uk": "погане",
+    "ru": "плохое",
+    "en": "poor"
+  },
+  {
+    "id": "feat_air_4",
+    "uk": "дуже погане",
+    "ru": "очень плохое",
+    "en": "very poor"
+  },
+  {
+    "id": "feat_air_5",
+    "uk": "надзвичайно погане",
+    "ru": "крайне плохое",
+    "en": "extremely poor"
+  },
+  {
+    "id": "feat_air_advice",
+    "uk": "Краще не провітрювати й обмежити час на вулиці.",
+    "ru": "Лучше не проветривать и ограничить время на улице.",
+    "en": "Better not to air the rooms and to limit time outdoors."
+  },
+  {
+    "id": "feat_air_source",
+    "uk": "Повітря: Open-Meteo (модель CAMS, не вимірювання станцій)",
+    "ru": "Воздух: Open-Meteo (модель CAMS, не измерения станций)",
+    "en": "Air: Open-Meteo (CAMS model, not station measurements)"
+  },
+  {
+    "id": "feat_digest_setting",
+    "uk": "Ранкове зведення",
+    "ru": "Утренняя сводка",
+    "en": "Morning digest"
+  },
+  {
+    "id": "feat_digest_channel",
+    "uk": "Ранкове зведення",
+    "ru": "Утренняя сводка",
+    "en": "Morning digest"
+  },
+  {
+    "id": "feat_digest_title",
+    "uk": "Ранкове зведення · %1$s",
+    "ru": "Утренняя сводка · %1$s",
+    "en": "Morning digest · %1$s"
+  },
+  {
+    "id": "feat_digest_alert_now",
+    "uk": "Зараз триває повітряна тривога",
+    "ru": "Сейчас идёт воздушная тревога",
+    "en": "An air alert is on now"
+  },
+  {
+    "id": "feat_digest_night",
+    "uk": "Вночі тривог: %1$d, загалом %2$s",
+    "ru": "Ночью тревог: %1$d, всего %2$s",
+    "en": "Night alerts: %1$d, total %2$s"
+  },
+  {
+    "id": "feat_digest_night_none",
+    "uk": "Вночі тривог не було",
+    "ru": "Ночью тревог не было",
+    "en": "No alerts overnight"
+  },
+  {
+    "id": "feat_digest_power",
+    "uk": "Без світла за графіком: %1$s",
+    "ru": "Без света по графику: %1$s",
+    "en": "Scheduled outages: %1$s"
+  },
+  {
+    "id": "feat_digest_max",
+    "uk": "вдень до %1$s",
+    "ru": "днём до %1$s",
+    "en": "daytime up to %1$s"
+  },
+  {
+    "id": "feat_w_home_label",
+    "uk": "Тихе небо · дім",
+    "ru": "Тихое небо · дом",
+    "en": "Quiet Sky · home"
+  },
+  {
+    "id": "feat_w_home_desc",
+    "uk": "Погода, світло на сьогодні, комендантська година й курс долара.",
+    "ru": "Погода, свет на сегодня, комендантский час и курс доллара.",
+    "en": "Weather, today's power, curfew and the dollar rate."
+  },
+  {
+    "id": "feat_w_curfew_now",
+    "uk": "зараз",
+    "ru": "сейчас",
+    "en": "now"
+  },
+  {
+    "id": "feat_near_title",
+    "uk": "Укриття, вода, пункти незламності",
+    "ru": "Укрытия, вода, пункты несокрушимости",
+    "en": "Shelters, water, resilience points"
+  },
+  {
+    "id": "feat_near_loading",
+    "uk": "Дані міста ще завантажуються. Після першого завантаження пошук працюватиме без інтернету.",
+    "ru": "Данные города ещё загружаются. После первой загрузки поиск будет работать без интернета.",
+    "en": "City data is loading. After the first download the search works offline."
+  },
+  {
+    "id": "feat_near_help",
+    "uk": "Покаже найближчі. Працює без інтернету, ваше місце не зберігається.",
+    "ru": "Покажет ближайшие. Работает без интернета, ваше место не сохраняется.",
+    "en": "Shows the nearest ones. Works offline, your location is not stored."
+  },
+  {
+    "id": "feat_near_find",
+    "uk": "Знайти укриття",
+    "ru": "Найти укрытие",
+    "en": "Find a shelter"
+  },
+  {
+    "id": "feat_near_shelters",
+    "uk": "Укриття",
+    "ru": "Укрытия",
+    "en": "Shelters"
+  },
+  {
+    "id": "feat_near_points",
+    "uk": "Пункти незламності",
+    "ru": "Пункты несокрушимости",
+    "en": "Invincibility points"
+  },
+  {
+    "id": "feat_near_pumps",
+    "uk": "Бювет",
+    "ru": "Бювет",
+    "en": "Water pump"
+  },
+  {
+    "id": "feat_near_access",
+    "uk": "доступне для людей з інвалідністю",
+    "ru": "доступно для людей с инвалидностью",
+    "en": "wheelchair accessible"
+  },
+  {
+    "id": "feat_near_route",
+    "uk": "Маршрут",
+    "ru": "Маршрут",
+    "en": "Route"
+  },
+  {
+    "id": "feat_near_again",
+    "uk": "Оновити місце",
+    "ru": "Обновить место",
+    "en": "Update position"
+  },
+  {
+    "id": "feat_near_source",
+    "uk": "Відкриті дані КМДА (gis.kyivcity.gov.ua): %1$d місць, оновлено %2$s. Укриття лише для учнів закладів не показуємо.",
+    "ru": "Открытые данные КГГА (gis.kyivcity.gov.ua): %1$d мест, обновлено %2$s. Укрытия только для учеников заведений не показываем.",
+    "en": "Kyiv City open data (gis.kyivcity.gov.ua): %1$d places, updated %2$s. School-only shelters are not shown."
+  },
+  {
+    "id": "feat_unit_m",
+    "uk": "м",
+    "ru": "м",
+    "en": "m"
+  },
+  {
+    "id": "feat_unit_km",
+    "uk": "км",
+    "ru": "км",
+    "en": "km"
+  },
+  {
+    "id": "feat_am_heat",
+    "uk": "обігрів",
+    "ru": "обогрев",
+    "en": "heating"
+  },
+  {
+    "id": "feat_am_generator",
+    "uk": "генератор",
+    "ru": "генератор",
+    "en": "generator"
+  },
+  {
+    "id": "feat_am_charge",
+    "uk": "зарядка",
+    "ru": "зарядка",
+    "en": "charging"
+  },
+  {
+    "id": "feat_am_water",
+    "uk": "вода",
+    "ru": "вода",
+    "en": "water"
+  },
+  {
+    "id": "feat_am_internet",
+    "uk": "інтернет",
+    "ru": "интернет",
+    "en": "internet"
+  },
+  {
+    "id": "feat_am_mobile",
+    "uk": "зв'язок",
+    "ru": "связь",
+    "en": "mobile signal"
+  },
+  {
+    "id": "feat_am_aid",
+    "uk": "аптечка",
+    "ru": "аптечка",
+    "en": "first aid"
+  },
+  {
+    "id": "feat_af_title",
+    "uk": "Повітряні сили · офіційно",
+    "ru": "Воздушные силы · официально",
+    "en": "Air Force · official"
+  },
+  {
+    "id": "feat_af_help",
+    "uk": "Канал Повітряних сил ЗСУ. Спершу те, що стосується вашого місця.",
+    "ru": "Канал Воздушных сил ВСУ. Сначала то, что касается вашего места.",
+    "en": "Ukrainian Air Force channel. Posts about your place come first."
+  },
+  {
+    "id": "feat_af_none",
+    "uk": "Свіжих повідомлень про загрози немає.",
+    "ru": "Свежих сообщений об угрозах нет.",
+    "en": "No recent threat updates."
+  },
+  {
+    "id": "feat_af_mine",
+    "uk": "ваша область",
+    "ru": "ваша область",
+    "en": "your region"
+  },
+  {
+    "id": "feat_energy_title",
+    "uk": "Енергосистема · Укренерго",
+    "ru": "Энергосистема · Укрэнерго",
+    "en": "Power grid · Ukrenergo"
+  },
+  {
+    "id": "feat_energy_none",
+    "uk": "За півтори доби Укренерго не повідомляло про відключення чи стан енергосистеми.",
+    "ru": "За полтора суток Укрэнерго не сообщало об отключениях или состоянии энергосистемы.",
+    "en": "No Ukrenergo updates on outages or the grid in 36 hours."
+  },
+  {
+    "id": "feat_energy_help",
+    "uk": "Офіційний канал Укренерго: прогноз відключень по країні з'являється тут раніше, ніж погодинні графіки.",
+    "ru": "Официальный канал Укрэнерго: прогноз отключений по стране появляется здесь раньше почасовых графиков.",
+    "en": "Official Ukrenergo channel: the national outage outlook appears here before the hourly schedules."
+  },
+  {
+    "id": "feat_rail_title",
+    "uk": "Укрзалізниця",
+    "ru": "Укрзализныця",
+    "en": "Ukrzaliznytsia"
+  },
+  {
+    "id": "feat_rail_hint",
+    "uk": "Київ — Івано-Франківськ",
+    "ru": "Киев — Ивано-Франковск",
+    "en": "Kyiv — Ivano-Frankivsk"
+  },
+  {
+    "id": "feat_rail_help",
+    "uk": "Вкажіть станції свого маршруту — покажемо затримки й зміни руху з офіційного каналу Укрзалізниці.",
+    "ru": "Укажите станции своего маршрута — покажем задержки и изменения движения из официального канала Укрзализныци.",
+    "en": "Enter your route's stations to see delays and changes from the official Ukrzaliznytsia channel."
+  },
+  {
+    "id": "feat_rail_set",
+    "uk": "Вказати маршрут",
+    "ru": "Указать маршрут",
+    "en": "Set route"
+  },
+  {
+    "id": "feat_rail_none",
+    "uk": "За добу повідомлень про ваш маршрут немає.",
+    "ru": "За сутки сообщений о вашем маршруте нет.",
+    "en": "No updates about your route in 24 hours."
+  },
+  {
+    "id": "feat_danger_title",
+    "uk": "Небезпека поруч",
+    "ru": "Опасность рядом",
+    "en": "Danger near you"
+  },
+  {
+    "id": "feat_early_switch",
+    "uk": "Раннє попередження про балістику й ракети",
+    "ru": "Раннее предупреждение о баллистике и ракетах",
+    "en": "Early warning of ballistic missiles and missiles"
+  },
+  {
+    "id": "feat_early_help",
+    "uk": "Канали моніторингу часто пишуть «балістика» за 30–90 с до офіційної тривоги. Сигнал гучний, як будильник, лунає й у беззвучному режимі. Неофіційно: може помилятися, офіційний статус не змінює. Частіші перевірки витрачають більше батареї.",
+    "ru": "Каналы мониторинга часто пишут «баллистика» за 30–90 с до официальной тревоги. Сигнал громкий, как будильник, звучит и в беззвучном режиме. Неофициально: может ошибаться, официальный статус не меняет. Частые проверки тратят больше батареи.",
+    "en": "Monitoring channels often post “ballistic” 30–90 s before the official alert. The signal is loud like an alarm clock and plays in silent mode. Unofficial: it can be wrong and never changes the official status. Frequent checks use more battery."
+  },
+  {
+    "id": "feat_near_switch",
+    "uk": "«Біля мене»: ваш район у повідомленнях",
+    "ru": "«Рядом»: ваш район в сообщениях",
+    "en": "“Near me”: your district in reports"
+  },
+  {
+    "id": "feat_near_switch_help",
+    "uk": "Під час тривоги й 30 хв після: якщо канали пишуть про вибухи, ППО чи уламки у вашому районі (у Києві — район із вкладки «Дім», інакше Святошин). Неофіційно.",
+    "ru": "Во время тревоги и 30 мин после: если каналы пишут о взрывах, ПВО или обломках в вашем районе (в Киеве — район из вкладки «Дом», иначе Святошин). Неофициально.",
+    "en": "During an alert and 30 min after: if channels report explosions, air defence or debris in your district (in Kyiv the district from the Home tab, otherwise Sviatoshyn). Unofficial."
+  },
+  {
+    "id": "feat_allclear_switch",
+    "uk": "Після відбою: «можна виходити» з нагадуванням про уламки",
+    "ru": "После отбоя: «можно выходить» с напоминанием об обломках",
+    "en": "After the all-clear: “you can go out” with a debris reminder"
+  },
+  {
+    "id": "feat_dnd_grant",
+    "uk": "Дозволити сигналу обходити «Не турбувати»",
+    "ru": "Разрешить сигналу обходить «Не беспокоить»",
+    "en": "Let the signal bypass Do Not Disturb"
+  },
+  {
+    "id": "feat_dnd_granted",
+    "uk": "Обхід «Не турбувати» дозволено",
+    "ru": "Обход «Не беспокоить» разрешён",
+    "en": "Do Not Disturb bypass allowed"
+  },
+  {
+    "id": "feat_dnd_help",
+    "uk": "Без цього дозволу сигнал звучить у беззвучному режимі, але не в режимі «Не турбувати». Дозвіл дає лише ваш вибір в Android.",
+    "ru": "Без этого разрешения сигнал звучит в беззвучном режиме, но не в режиме «Не беспокоить». Разрешение даёте только вы в Android.",
+    "en": "Without this the signal plays in silent mode but not in Do Not Disturb. Only you can grant it in Android."
+  },
+  {
+    "id": "feat_early_test",
+    "uk": "Перевірити гучність сигналу",
+    "ru": "Проверить громкость сигнала",
+    "en": "Test the signal volume"
+  },
+  {
+    "id": "feat_early_test_text",
+    "uk": "Це перевірка. Так звучатиме раннє попередження.",
+    "ru": "Это проверка. Так будет звучать раннее предупреждение.",
+    "en": "This is a test. This is how the early warning will sound."
+  },
+  {
+    "id": "feat_early_channel",
+    "uk": "Раннє попередження (гучно)",
+    "ru": "Раннее предупреждение (громко)",
+    "en": "Early warning (loud)"
+  },
+  {
+    "id": "feat_early_title",
+    "uk": "Раннє попередження · неофіційно",
+    "ru": "Раннее предупреждение · неофициально",
+    "en": "Early warning · unofficial"
+  },
+  {
+    "id": "feat_early_unofficial",
+    "uk": "Неофіційно, з каналу моніторингу. Йдіть в укриття, не чекайте сирени.",
+    "ru": "Неофициально, из канала мониторинга. Идите в укрытие, не ждите сирены.",
+    "en": "Unofficial, from a monitoring channel. Go to a shelter, do not wait for the siren."
+  },
+  {
+    "id": "feat_early_official",
+    "uk": "Офіційний статус:",
+    "ru": "Официальный статус:",
+    "en": "Official status:"
+  },
+  {
+    "id": "feat_near_channel",
+    "uk": "Небезпека біля вас",
+    "ru": "Опасность рядом с вами",
+    "en": "Danger near you"
+  },
+  {
+    "id": "feat_near_notify_title",
+    "uk": "Біля вас · неофіційно",
+    "ru": "Рядом с вами · неофициально",
+    "en": "Near you · unofficial"
+  },
+  {
+    "id": "feat_allclear_channel",
+    "uk": "Відбій",
+    "ru": "Отбой",
+    "en": "All-clear"
+  },
+  {
+    "id": "feat_allclear_title",
+    "uk": "Відбій · %1$s",
+    "ru": "Отбой · %1$s",
+    "en": "All-clear · %1$s"
+  },
+  {
+    "id": "feat_allclear_text",
+    "uk": "Можна виходити з укриття. Дивіться під ноги, не підходьте до уламків і місць влучань; знайшли щось підозріле — телефонуйте 101.",
+    "ru": "Можно выходить из укрытия. Смотрите под ноги, не подходите к обломкам и местам попаданий; нашли что-то подозрительное — звоните 101.",
+    "en": "You can leave the shelter. Watch your step, keep away from debris and impact sites; if you find anything suspicious, call 101."
+  },
+  {
+    "id": "feat_allclear_near",
+    "uk": "Під час тривоги канали писали про ваш район — будьте особливо уважні дорогою.",
+    "ru": "Во время тревоги каналы писали о вашем районе — будьте особенно внимательны по дороге.",
+    "en": "Channels mentioned your district during the alert, so take extra care on your way."
+  },
+  {
+    "id": "feat_ds_title",
+    "uk": "Мапа фронту · DeepState",
+    "ru": "Карта фронта · DeepState",
+    "en": "Frontline map · DeepState"
+  },
+  {
+    "id": "feat_ds_open",
+    "uk": "Відкрити мапу DeepState",
+    "ru": "Открыть карту DeepState",
+    "en": "Open the DeepState map"
+  },
+  {
+    "id": "feat_ds_help",
+    "uk": "Лінія фронту й напрямки боїв",
+    "ru": "Линия фронта и направления боёв",
+    "en": "The front line and directions of fighting"
+  },
+  {
+    "id": "feat_ds_note",
+    "uk": "DeepState — волонтерський проєкт, не офіційне джерело. Лінія фронту орієнтовна й оновлюється із затримкою; на статус тривоги в застосунку не впливає.",
+    "ru": "DeepState — волонтёрский проект, не официальный источник. Линия фронта ориентировочная и обновляется с задержкой; на статус тревоги в приложении не влияет.",
+    "en": "DeepState is a volunteer project, not an official source. The front line is approximate and updated with a delay; it never affects the alert status in the app."
+  },
+  {
+    "id": "feat_ds_loaded",
+    "uk": "Сайт deepstatemap.live. Мову, шари й оновлення визначає сам сайт.",
+    "ru": "Сайт deepstatemap.live. Язык, слои и обновления определяет сам сайт.",
+    "en": "Site deepstatemap.live. Its language, layers and updates are set by the site itself."
+  },
+  {
+    "id": "feat_tab_maps",
+    "uk": "Мапи",
+    "ru": "Карты",
+    "en": "Maps"
+  },
+  {
+    "id": "feat_maps_title",
+    "uk": "Мапи",
+    "ru": "Карты",
+    "en": "Maps"
+  },
+  {
+    "id": "feat_maps_help",
+    "uk": "Неофіційні мапи не змінюють статус тривоги.",
+    "ru": "Неофициальные карты не меняют статус тревоги.",
+    "en": "Unofficial maps never change the alert status."
+  },
+  {
+    "id": "feat_map_open",
+    "uk": "Відкрити",
+    "ru": "Открыть",
+    "en": "Open"
+  },
+  {
+    "id": "feat_map_official",
+    "uk": "Офіційне джерело",
+    "ru": "Официальный источник",
+    "en": "Official source"
+  },
+  {
+    "id": "feat_map_unofficial",
+    "uk": "Неофіційне джерело",
+    "ru": "Неофициальный источник",
+    "en": "Unofficial source"
+  },
+  {
+    "id": "feat_map_loaded",
+    "uk": "Сайт %1$s. Мову, шари й оновлення визначає сам сайт.",
+    "ru": "Сайт %1$s. Язык, слои и обновления определяет сам сайт.",
+    "en": "Site %1$s. Its language, layers and updates are set by the site itself."
+  },
+  {
+    "id": "feat_map_alert_help",
+    "uk": "Області й громади, наживо",
+    "ru": "Области и громады, вживую",
+    "en": "Regions and communities, live"
+  },
+  {
+    "id": "feat_map_air_title",
+    "uk": "Якість повітря · SaveEcoBot",
+    "ru": "Качество воздуха · SaveEcoBot",
+    "en": "Air quality · SaveEcoBot"
+  },
+  {
+    "id": "feat_map_air_help",
+    "uk": "Чи зачинити вікна після вибухів і пожеж",
+    "ru": "Закрыть ли окна после взрывов и пожаров",
+    "en": "Whether to close windows after blasts and fires"
+  },
+  {
+    "id": "feat_map_air_note",
+    "uk": "SaveEcoBot збирає дані державних і громадських станцій. Показники орієнтовні, станції оновлюються з різною частотою.",
+    "ru": "SaveEcoBot собирает данные государственных и общественных станций. Показатели ориентировочные, станции обновляются с разной частотой.",
+    "en": "SaveEcoBot collects data from state and community stations. Readings are indicative; stations update at different rates."
+  },
+  {
+    "id": "feat_map_rad_title",
+    "uk": "Радіаційний фон · SaveEcoBot",
+    "ru": "Радиационный фон · SaveEcoBot",
+    "en": "Radiation · SaveEcoBot"
+  },
+  {
+    "id": "feat_map_rad_help",
+    "uk": "Фон зі станцій ДСНС, ЧАЕС і громадських датчиків",
+    "ru": "Фон со станций ГСЧС, ЧАЭС и общественных датчиков",
+    "en": "Background from SES, Chornobyl and public sensors"
+  },
+  {
+    "id": "feat_map_rad_note",
+    "uk": "Звичайний природний фон в Україні — до 0,30 мкЗв/год. Станції оновлюються з різною частотою; офіційні рекомендації дає ДСНС.",
+    "ru": "Обычный естественный фон в Украине — до 0,30 мкЗв/ч. Станции обновляются с разной частотой; официальные рекомендации даёт ГСЧС.",
+    "en": "Normal natural background in Ukraine is up to 0.30 µSv/h. Stations update at different rates; official advice comes from the State Emergency Service."
+  },
+  {
+    "id": "feat_map_fire_title",
+    "uk": "Пожежі · SaveEcoBot",
+    "ru": "Пожары · SaveEcoBot",
+    "en": "Fires · SaveEcoBot"
+  },
+  {
+    "id": "feat_map_fire_help",
+    "uk": "Великі пожежі за супутниковими даними",
+    "ru": "Крупные пожары по спутниковым данным",
+    "en": "Large fires from satellite data"
+  },
+  {
+    "id": "feat_map_fire_note",
+    "uk": "Супутники бачать лише великі осередки й із запізненням у кілька годин; хмари можуть приховати пожежу.",
+    "ru": "Спутники видят только крупные очаги и с опозданием в несколько часов; облака могут скрыть пожар.",
+    "en": "Satellites see only large hotspots, several hours late; clouds can hide a fire."
+  },
+  {
+    "id": "feat_map_wind_title",
+    "uk": "Вітер · Windy",
+    "ru": "Ветер · Windy",
+    "en": "Wind · Windy"
+  },
+  {
+    "id": "feat_map_wind_help",
+    "uk": "Куди понесе дим після влучання чи пожежі",
+    "ru": "Куда понесёт дым после попадания или пожара",
+    "en": "Where smoke will drift after a strike or fire"
+  },
+  {
+    "id": "feat_map_wind_note",
+    "uk": "Windy показує прогнозну модель, а не спостереження. Відкривається на вашому місті.",
+    "ru": "Windy показывает прогнозную модель, а не наблюдения. Открывается на вашем городе.",
+    "en": "Windy shows a forecast model, not observations. Opens on your city."
+  },
+  {
+    "id": "feat_map_shelter_title",
+    "uk": "Укриття Києва · КМДА",
+    "ru": "Укрытия Киева · КГГА",
+    "en": "Kyiv shelters · city GIS"
+  },
+  {
+    "id": "feat_map_shelter_help",
+    "uk": "Також пункти незламності й бювети",
+    "ru": "Также пункты несокрушимости и бюветы",
+    "en": "Plus resilience points and water pumps"
+  },
+  {
+    "id": "feat_map_shelter_note",
+    "uk": "Офіційні дані ГІС КМДА, оновлюються раз на тиждень. Перевіряйте вхід на місці: укриття буває зачинене.",
+    "ru": "Официальные данные ГИС КГГА, обновляются раз в неделю. Проверяйте вход на месте: укрытие бывает закрыто.",
+    "en": "Official city GIS data, refreshed weekly. Check the entrance on site: a shelter may be locked."
+  },
+  {
+    "id": "feat_map_shelter_loading",
+    "uk": "Завантажую укриття з ГІС КМДА…",
+    "ru": "Загружаю укрытия из ГИС КГГА…",
+    "en": "Loading shelters from the city GIS…"
+  },
+  {
+    "id": "feat_map_shelter_empty",
+    "uk": "Немає збережених укриттів. Перевірте інтернет і натисніть «Оновити».",
+    "ru": "Нет сохранённых укрытий. Проверьте интернет и нажмите «Обновить».",
+    "en": "No saved shelters. Check the connection and tap Refresh."
+  },
+  {
+    "id": "feat_map_shelter_count",
+    "uk": "%1$d укриттів · %2$d пунктів незламності · %3$d бюветів. Дані КМДА, оновлено %4$s.",
+    "ru": "%1$d укрытий · %2$d пунктов несокрушимости · %3$d бюветов. Данные КГГА, обновлено %4$s.",
+    "en": "%1$d shelters · %2$d resilience points · %3$d pumps. City data, updated %4$s."
+  },
+  {
+    "id": "feat_map_you",
+    "uk": "Ви тут",
+    "ru": "Вы здесь",
+    "en": "You are here"
+  },
+  {
+    "id": "feat_map_power_title",
+    "uk": "Світло · Мій інвертор",
+    "ru": "Свет · Мій інвертор",
+    "en": "Power · Miy Invertor"
+  },
+  {
+    "id": "feat_map_power_help",
+    "uk": "Де зараз за графіком немає світла",
+    "ru": "Где сейчас по графику нет света",
+    "en": "Where power is off by schedule now"
+  },
+  {
+    "id": "feat_map_power_note",
+    "uk": "«Мій інвертор» — незалежний сервіс, збирає офіційні графіки обленерго. Показує графіки, а не фактичну наявність світла.",
+    "ru": "«Мій інвертор» — независимый сервис, собирает официальные графики облэнерго. Показывает графики, а не фактическое наличие света.",
+    "en": "Miy Invertor is an independent service that collects the official schedules. It shows schedules, not whether power is actually on."
+  },
+  {
+    "id": "feat_n_title",
+    "uk": "Сповіщення",
+    "ru": "Уведомления",
+    "en": "Notifications"
+  },
+  {
+    "id": "feat_n_help",
+    "uk": "Для кожного виду окремо: чи показувати його і чи зі звуком. Зміни діють одразу.",
+    "ru": "Для каждого вида отдельно: показывать ли его и со звуком ли. Изменения действуют сразу.",
+    "en": "For each type: whether to show it and whether it makes a sound. Changes apply immediately."
+  },
+  {
+    "id": "feat_n_sound",
+    "uk": "Зі звуком",
+    "ru": "Со звуком",
+    "en": "With sound"
+  },
+  {
+    "id": "feat_n_silent_suffix",
+    "uk": "без звуку",
+    "ru": "без звука",
+    "en": "silent"
+  },
+  {
+    "id": "feat_n_alert",
+    "uk": "Початок тривоги",
+    "ru": "Начало тревоги",
+    "en": "Alert starts"
+  },
+  {
+    "id": "feat_n_alert_help",
+    "uk": "Офіційна тривога у вашому місці. Не замінює сирени та офіційні Push-сповіщення.",
+    "ru": "Официальная тревога в вашем месте. Не заменяет сирены и официальные Push-уведомления.",
+    "en": "An official alert for your place. Does not replace sirens or official push alerts."
+  },
+  {
+    "id": "feat_n_ballistic",
+    "uk": "Балістична загроза",
+    "ru": "Баллистическая угроза",
+    "en": "Ballistic threat"
+  },
+  {
+    "id": "feat_n_ballistic_help",
+    "uk": "Офіційна причина тривоги — балістика: одразу або вже під час тривоги.",
+    "ru": "Официальная причина тревоги — баллистика: сразу или уже во время тревоги.",
+    "en": "The official cause of the alert is ballistic, from the start or added during the alert."
+  },
+  {
+    "id": "feat_n_early",
+    "uk": "Раннє попередження · неофіційно",
+    "ru": "Раннее предупреждение · неофициально",
+    "en": "Early warning · unofficial"
+  },
+  {
+    "id": "feat_n_early_help",
+    "uk": "Канали пишуть про балістику чи ракети ще до сирени. Зі звуком — гучно, як будильник, навіть у беззвучному режимі. Без звуку легко пропустити. Поки увімкнено, канали перевіряються частіше, батарея витрачається швидше.",
+    "ru": "Каналы пишут о баллистике или ракетах ещё до сирены. Со звуком — громко, как будильник, даже в беззвучном режиме. Без звука легко пропустить. Пока включено, каналы проверяются чаще, батарея расходуется быстрее.",
+    "en": "Channels report ballistic missiles or missiles before the siren. With sound it is loud like an alarm clock, even in silent mode. Without sound it is easy to miss. While on, channels are checked more often, which uses more battery."
+  },
+  {
+    "id": "feat_n_near",
+    "uk": "Біля мене · неофіційно",
+    "ru": "Рядом со мной · неофициально",
+    "en": "Near me · unofficial"
+  },
+  {
+    "id": "feat_n_clear",
+    "uk": "Відбій тривоги",
+    "ru": "Отбой тревоги",
+    "en": "All-clear"
+  },
+  {
+    "id": "feat_n_clear_help",
+    "uk": "Офіційний відбій із нагадуванням про уламки.",
+    "ru": "Официальный отбой с напоминанием об обломках.",
+    "en": "The official all-clear with a debris reminder."
+  },
+  {
+    "id": "feat_n_ongoing",
+    "uk": "Таймер тривоги в шторці",
+    "ru": "Таймер тревоги в шторке",
+    "en": "Alert timer in the shade"
+  },
+  {
+    "id": "feat_n_ongoing_help",
+    "uk": "Рядок, який висить, доки триває тривога. Завжди без звуку.",
+    "ru": "Строка, которая висит, пока идёт тревога. Всегда без звука.",
+    "en": "A row that stays while the alert lasts. Always silent."
+  },
+  {
+    "id": "feat_n_power",
+    "uk": "Скоро вимкнуть світло",
+    "ru": "Скоро отключат свет",
+    "en": "Power outage soon"
+  },
+  {
+    "id": "feat_n_power_help",
+    "uk": "Нагадування перед відключенням за графіком вашої групи.",
+    "ru": "Напоминание перед отключением по графику вашей группы.",
+    "en": "A reminder before a planned outage for your group."
+  },
+  {
+    "id": "feat_n_digest",
+    "uk": "Ранкове зведення",
+    "ru": "Утренняя сводка",
+    "en": "Morning digest"
+  },
+  {
+    "id": "feat_n_digest_help",
+    "uk": "Раз на день: ніч, світло, погода, метро, курс.",
+    "ru": "Раз в день: ночь, свет, погода, метро, курс.",
+    "en": "Once a day: the night, power, weather, metro, exchange rate."
+  },
+  {
+    "id": "feat_n_power_lead",
+    "uk": "За скільки попередити",
+    "ru": "За сколько предупредить",
+    "en": "How far ahead"
+  },
+  {
+    "id": "feat_n_digest_time",
+    "uk": "О котрій",
+    "ru": "Во сколько",
+    "en": "At what time"
+  },
+  {
+    "id": "feat_n_blocked",
+    "uk": "Вимкнено в налаштуваннях Android. Натисніть, щоб відкрити.",
+    "ru": "Выключено в настройках Android. Нажмите, чтобы открыть.",
+    "en": "Turned off in Android settings. Tap to open."
+  },
+  {
+    "id": "feat_n_muted",
+    "uk": "Звук вимкнено в налаштуваннях Android. Натисніть, щоб відкрити.",
+    "ru": "Звук выключен в настройках Android. Нажмите, чтобы открыть.",
+    "en": "Sound is turned off in Android settings. Tap to open."
+  },
+  {
+    "id": "feat_n_all_blocked",
+    "uk": "Android зараз не показує жодних сповіщень цього застосунку.",
+    "ru": "Android сейчас не показывает никаких уведомлений этого приложения.",
+    "en": "Android is currently blocking all notifications from this app."
+  },
+  {
+    "id": "feat_n_monitor",
+    "uk": "Рядок авторежиму в шторці вимагає сам Android: без нього фонові перевірки неможливі. Він завжди без звуку.",
+    "ru": "Строку авторежима в шторке требует сам Android: без неё фоновые проверки невозможны. Она всегда без звука.",
+    "en": "Android itself requires the auto mode row in the shade: background checks are impossible without it. It is always silent."
+  },
+  {
+    "id": "feat_power_nofeed",
+    "uk": "Погодинного графіка для цієї області ніхто не публікує. Про відключення пише Укренерго: повідомлення нижче.",
+    "ru": "Почасового графика для этой области никто не публикует. Об отключениях пишет Укрэнерго: сообщения ниже.",
+    "en": "Nobody publishes an hourly schedule for this oblast. Ukrenergo posts about outages: see the messages below."
+  },
+  {
+    "id": "feat_power_operator",
+    "uk": "Постачальник",
+    "ru": "Поставщик",
+    "en": "Supplier"
+  },
+  {
+    "id": "feat_power_unofficial",
+    "uk": "Графік зібрав волонтерський проєкт Wattlo, джерело: %1$s. Це не офіційний сервіс: звіряйте із сайтом обленерго.",
+    "ru": "График собрал волонтёрский проект Wattlo, источник: %1$s. Это не официальный сервис: сверяйте с сайтом облэнерго.",
+    "en": "Schedule collected by the volunteer project Wattlo, source: %1$s. It is not an official service: check your supplier’s site."
+  },
+  {
+    "id": "feat_power_stale",
+    "uk": "Графік давно не перевіряли: %1$s. Звірте його на сайті обленерго.",
+    "ru": "График давно не проверяли: %1$s. Сверьте его на сайте облэнерго.",
+    "en": "The schedule was last checked %1$s. Compare it with your supplier’s site."
+  },
+  {
+    "id": "feat_power_differs",
+    "uk": "Джерела цього графіка розходяться. Звірте його на сайті обленерго.",
+    "ru": "Источники этого графика расходятся. Сверьте его на сайте облэнерго.",
+    "en": "Sources of this schedule disagree. Compare it with your supplier’s site."
+  },
+  {
+    "id": "feat_curfew_none",
+    "uk": "В області не діє",
+    "ru": "В области не действует",
+    "en": "Not in force in this oblast"
+  },
+  {
+    "id": "feat_curfew_varies",
+    "uk": "У прифронтових громадах години довші. Уточніть у своїй військовій адміністрації.",
+    "ru": "В прифронтовых громадах часы длиннее. Уточните в своей военной администрации.",
+    "en": "Hours are longer in front-line communities. Check with your military administration."
+  },
+  {
+    "id": "feat_curfew_source_ua",
+    "uk": "Перевірено 11.12.2026 за повідомленнями обласних адміністрацій та оглядом «Вільного радіо». Години можуть змінити. Під час тривоги в комендантську годину можна йти в укриття.",
+    "ru": "Проверено 11.12.2026 по сообщениям областных администраций и обзору «Вільного радіо». Часы могут изменить. Во время тревоги в комендантский час можно идти в укрытие.",
+    "en": "Checked on 11.12.2026 against regional administrations and the Vilne Radio overview. Hours may change. During an alert you may go to a shelter in curfew hours."
+  },
+  {
+    "id": "feat_near_title_ua",
+    "uk": "Найближчі укриття",
+    "ru": "Ближайшие укрытия",
+    "en": "Nearest shelters"
+  },
+  {
+    "id": "feat_near_loading_ua",
+    "uk": "Список укриттів області ще завантажується. Потім відстань і маршрут працюватимуть без інтернету.",
+    "ru": "Список укрытий области ещё загружается. Потом расстояние и маршрут будут работать без интернета.",
+    "en": "The oblast’s shelter list is still loading. After that, distance and route work offline."
+  },
+  {
+    "id": "feat_near_help_ua",
+    "uk": "Покаже укриття поруч із вами. Місце визначається один раз і ніде не зберігається. Адреси завантажуються з інтернету й залишаються в телефоні.",
+    "ru": "Покажет укрытия рядом с вами. Место определяется один раз и нигде не сохраняется. Адреса загружаются из интернета и остаются в телефоне.",
+    "en": "Shows shelters near you. Your position is read once and never stored. Addresses load from the internet and stay on the phone."
+  },
+  {
+    "id": "feat_near_source_ua",
+    "uk": "Реєстр ДСНС (shelters.dsns.gov.ua): %1$d укриттів області, оновлено %2$s. Не готових і не рекомендованих немає в списку.",
+    "ru": "Реестр ГСЧС (shelters.dsns.gov.ua): %1$d укрытий области, обновлено %2$s. Неготовых и нерекомендованных в списке нет.",
+    "en": "State Emergency Service register (shelters.dsns.gov.ua): %1$d shelters in the oblast, updated %2$s. Not ready and not recommended ones are left out."
+  },
+  {
+    "id": "feat_near_nodata",
+    "uk": "ДСНС не публікує укриття для цієї області. Дізнайтеся адресу у своїй громаді або за номером 101.",
+    "ru": "ГСЧС не публикует укрытия для этой области. Узнайте адрес в своей громаде или по номеру 101.",
+    "en": "The State Emergency Service publishes no shelters for this oblast. Ask your community or call 101."
+  },
+  {
+    "id": "feat_near_noaddress",
+    "uk": "Адреса не завантажилася, маршрут працює",
+    "ru": "Адрес не загрузился, маршрут работает",
+    "en": "Address not loaded, route works"
+  },
+  {
+    "id": "feat_near_address_wait",
+    "uk": "Завантажуємо адресу…",
+    "ru": "Загружаем адрес…",
+    "en": "Loading address…"
+  },
+  {
+    "id": "feat_near_closed",
+    "uk": "Люди скаржилися в Дії, що було зачинено",
+    "ru": "Люди жаловались в Дії, что было закрыто",
+    "en": "People reported in Diia that it was closed"
+  },
+  {
+    "id": "feat_near_far",
+    "uk": "Найближче укриття з цього списку далеко. Якщо ви в іншій області, змініть територію вгорі екрана.",
+    "ru": "Ближайшее укрытие из этого списка далеко. Если вы в другой области, смените территорию вверху экрана.",
+    "en": "The nearest shelter in this list is far away. If you are in another oblast, change the place at the top."
+  },
+  {
+    "id": "feat_points_help",
+    "uk": "Відкритої мапи пунктів незламності для всієї країни немає. Держава показує їх у Дії та в боті @nezlamnistbot.",
+    "ru": "Открытой карты пунктов несокрушимости для всей страны нет. Государство показывает их в Дії и в боте @nezlamnistbot.",
+    "en": "There is no open nationwide map of invincibility points. The state shows them in Diia and in the bot @nezlamnistbot."
+  },
+  {
+    "id": "feat_map_shelter_title_ua",
+    "uk": "Укриття області · ДСНС",
+    "ru": "Укрытия области · ГСЧС",
+    "en": "Shelters in your oblast · DSNS"
+  },
+  {
+    "id": "feat_map_shelter_help_ua",
+    "uk": "Укриття обраної області з реєстру ДСНС",
+    "ru": "Укрытия выбранной области из реестра ГСЧС",
+    "en": "Shelters of the chosen region from the SES register"
+  },
+  {
+    "id": "feat_map_shelter_note_ua",
+    "uk": "Офіційні дані ДСНС, оновлюються раз на тиждень. Перевіряйте вхід на місці: укриття буває зачинене.",
+    "ru": "Официальные данные ГСЧС, обновляются раз в неделю. Проверяйте вход на месте: укрытие бывает закрыто.",
+    "en": "Official State Emergency Service data, refreshed weekly. Check the entrance yourself: a shelter may be locked."
+  },
+  {
+    "id": "feat_map_shelter_hidden",
+    "uk": "Це укриття закрите для відвідувачів",
+    "ru": "Это укрытие закрыто для посетителей",
+    "en": "This shelter is not open to the public"
+  },
+  {
+    "id": "feat_util_title",
+    "uk": "Світло, вода, тепло: повідомлення",
+    "ru": "Свет, вода, тепло: сообщения",
+    "en": "Power, water, heating: posts"
+  },
+  {
+    "id": "feat_util_none",
+    "uk": "За 2 доби таких повідомлень немає. Це не гарантує, що проблем немає.",
+    "ru": "За 2 суток таких сообщений нет. Это не гарантирует, что проблем нет.",
+    "en": "No such posts in the last 2 days. That does not guarantee there are no problems."
+  },
+  {
+    "id": "feat_util_help",
+    "uk": "Офіційні канали: %1$s. Відбір за словами.",
+    "ru": "Официальные каналы: %1$s. Отбор по словам.",
+    "en": "Official channels: %1$s. Selected by keywords."
+  },
+  {
+    "id": "feat_util_help_mixed",
+    "uk": "Канали: %1$s. Канал адміністрації не підтверджено на сайтах gov.ua. Відбір за словами.",
+    "ru": "Каналы: %1$s. Канал администрации не подтверждён на сайтах gov.ua. Отбор по словам.",
+    "en": "Channels: %1$s. The administration’s channel is not confirmed on gov.ua sites. Selected by keywords."
+  },
+  {
+    "id": "feat_early_airforce",
+    "uk": "Офіційний канал Повітряних сил. Йдіть в укриття, не чекайте сирени.",
+    "ru": "Официальный канал Воздушных сил. Идите в укрытие, не ждите сирены.",
+    "en": "Official Air Force channel. Go to a shelter, do not wait for the siren."
+  },
+  {
+    "id": "feat_early_title_af",
+    "uk": "Загроза · Повітряні сили",
+    "ru": "Угроза · Воздушные силы",
+    "en": "Threat · Air Force"
+  },
+  {
+    "id": "feat_near_none",
+    "uk": "У реєстрі ДСНС поруч немає укриттів, відкритих для людей. Дізнайтеся адресу у своїй громаді або за номером 101.",
+    "ru": "В реестре ГСЧС рядом нет укрытий, открытых для людей. Узнайте адрес в своей громаде или по номеру 101.",
+    "en": "The register shows no shelters open to the public nearby. Ask your community or call 101."
+  },
+  {
+    "id": "feat_place_choose",
+    "uk": "Оберіть місце",
+    "ru": "Выберите место",
+    "en": "Choose a place"
+  },
+  {
+    "id": "feat_place_where",
+    "uk": "Де ви зараз?",
+    "ru": "Где вы сейчас?",
+    "en": "Where are you?"
+  },
+  {
+    "id": "feat_place_why",
+    "uk": "Тривога, стрічка, світло й укриття будуть саме для вашого міста. Місце можна змінити будь-коли.",
+    "ru": "Тревога, лента, свет и укрытия будут именно для вашего города. Место можно сменить в любой момент.",
+    "en": "Alerts, the feed, power and shelters will be for your town. You can change it at any time."
+  },
+  {
+    "id": "feat_place_title",
+    "uk": "Моє місце",
+    "ru": "Моё место",
+    "en": "My place"
+  },
+  {
+    "id": "feat_place_gps",
+    "uk": "Визначити за GPS",
+    "ru": "Определить по GPS",
+    "en": "Detect by GPS"
+  },
+  {
+    "id": "feat_place_search",
+    "uk": "Знайти за назвою",
+    "ru": "Найти по названию",
+    "en": "Find by name"
+  },
+  {
+    "id": "feat_place_hint",
+    "uk": "Місто або громада",
+    "ru": "Город или громада",
+    "en": "Town or community"
+  },
+  {
+    "id": "feat_place_help",
+    "uk": "Працює без інтернету. Сіл у списку немає: шукайте свою громаду або визначте місце за GPS.",
+    "ru": "Работает без интернета. Сёл в списке нет: ищите свою громаду или определите место по GPS.",
+    "en": "Works offline. Villages are not listed: search for the community or use GPS."
+  },
+  {
+    "id": "feat_place_none",
+    "uk": "Нічого не знайдено. Спробуйте назву громади або району.",
+    "ru": "Ничего не найдено. Попробуйте название громады или района.",
+    "en": "Nothing found. Try the community or district name."
+  },
+  {
+    "id": "feat_feed_scope",
+    "uk": "Лише про місце: %s",
+    "ru": "Только о месте: %s",
+    "en": "Only about: %s"
+  },
+  {
+    "id": "feat_feed_count",
+    "uk": "За 15 хвилин повідомлень: %d",
+    "ru": "За 15 минут сообщений: %d",
+    "en": "Posts in the last 15 minutes: %d"
+  },
+  {
+    "id": "feat_channels_help",
+    "uk": "Для кожного міста канали підбираються самі. Якщо впишете свої, вони діятимуть для всіх місць. Порожні поля можна лишити.",
+    "ru": "Для каждого города каналы подбираются сами. Если впишете свои, они будут действовать для всех мест. Пустые поля можно оставить.",
+    "en": "Channels are picked for each town. If you enter your own, they apply to every place. Empty fields are fine."
+  },
+  {
+    "id": "feat_src_airforce",
+    "uk": "Офіційний канал Повітряних сил",
+    "ru": "Официальный канал Воздушных сил",
+    "en": "Official Air Force channel"
+  },
+  {
+    "id": "feat_src_public",
+    "uk": "Суспільне мовлення, місцеві новини",
+    "ru": "Общественное вещание, местные новости",
+    "en": "Public broadcaster, local news"
+  },
+  {
+    "id": "feat_src_official",
+    "uk": "Офіційний канал влади області",
+    "ru": "Официальный канал власти области",
+    "en": "Official channel of the oblast authorities"
+  },
+  {
+    "id": "feat_near_shelter_one",
+    "uk": "Укриття",
+    "ru": "Укрытие",
+    "en": "Shelter"
+  },
+  {
+    "id": "feat_arrow",
+    "uk": "Стрілка",
+    "ru": "Стрелка",
+    "en": "Arrow"
+  },
+  {
+    "id": "feat_arrow_ahead",
+    "uk": "Прямо",
+    "ru": "Прямо",
+    "en": "Straight ahead"
+  },
+  {
+    "id": "feat_arrow_right",
+    "uk": "Поверніть праворуч",
+    "ru": "Поверните направо",
+    "en": "Turn right"
+  },
+  {
+    "id": "feat_arrow_left",
+    "uk": "Поверніть ліворуч",
+    "ru": "Поверните налево",
+    "en": "Turn left"
+  },
+  {
+    "id": "feat_arrow_behind",
+    "uk": "Позаду вас",
+    "ru": "Позади вас",
+    "en": "Behind you"
+  },
+  {
+    "id": "feat_arrow_here",
+    "uk": "Ви поруч, шукайте вхід",
+    "ru": "Вы рядом, ищите вход",
+    "en": "You are close, look for the entrance"
+  },
+  {
+    "id": "feat_arrow_note",
+    "uk": "Стрілка веде напряму, а не вулицями. Працює без інтернету.",
+    "ru": "Стрелка ведёт по прямой, а не по улицам. Работает без интернета.",
+    "en": "The arrow points in a straight line, not along streets. Works offline."
+  },
+  {
+    "id": "feat_arrow_weak",
+    "uk": "Компас неточний. Опишіть телефоном вісімку в повітрі та відійдіть від металу.",
+    "ru": "Компас неточен. Опишите телефоном восьмёрку в воздухе и отойдите от металла.",
+    "en": "The compass is inaccurate. Move the phone in a figure eight, away from metal."
+  },
+  {
+    "id": "feat_arrow_nocompass",
+    "uk": "Компас не відповідає. Північ на колі вгорі, стрілка показує сторону світу.",
+    "ru": "Компас не отвечает. Север на круге вверху, стрелка показывает сторону света.",
+    "en": "The compass is not responding. North is at the top, the arrow shows the bearing."
+  },
+  {
+    "id": "feat_arrow_accuracy",
+    "uk": "Точність місця: %1$d м.",
+    "ru": "Точность места: %1$d м.",
+    "en": "Position accuracy: %1$d m."
+  },
+  {
+    "id": "feat_arrow_close",
+    "uk": "Закрити",
+    "ru": "Закрыть",
+    "en": "Close"
+  },
+  {
+    "id": "feat_arrow_north",
+    "uk": "Пн",
+    "ru": "С",
+    "en": "N"
+  },
+  {
+    "id": "feat_dir_0",
+    "uk": "На північ",
+    "ru": "На север",
+    "en": "North"
+  },
+  {
+    "id": "feat_dir_1",
+    "uk": "На північний схід",
+    "ru": "На северо-восток",
+    "en": "North-east"
+  },
+  {
+    "id": "feat_dir_2",
+    "uk": "На схід",
+    "ru": "На восток",
+    "en": "East"
+  },
+  {
+    "id": "feat_dir_3",
+    "uk": "На південний схід",
+    "ru": "На юго-восток",
+    "en": "South-east"
+  },
+  {
+    "id": "feat_dir_4",
+    "uk": "На південь",
+    "ru": "На юг",
+    "en": "South"
+  },
+  {
+    "id": "feat_dir_5",
+    "uk": "На південний захід",
+    "ru": "На юго-запад",
+    "en": "South-west"
+  },
+  {
+    "id": "feat_dir_6",
+    "uk": "На захід",
+    "ru": "На запад",
+    "en": "West"
+  },
+  {
+    "id": "feat_dir_7",
+    "uk": "На північний захід",
+    "ru": "На северо-запад",
+    "en": "North-west"
+  },
+  {
+    "id": "feat_official_word",
+    "uk": "офіційно",
+    "ru": "официально",
+    "en": "official"
+  },
+  {
+    "id": "feat_not_guarantee",
+    "uk": "Це не гарантія безпеки.",
+    "ru": "Это не гарантия безопасности.",
+    "en": "This does not guarantee safety."
+  },
+  {
+    "id": "feat_lasts",
+    "uk": "Триває %1$s · з %2$s",
+    "ru": "Длится %1$s · с %2$s",
+    "en": "On for %1$s · since %2$s"
+  },
+  {
+    "id": "feat_lasts_seen",
+    "uk": "Триває щонайменше %1$s · помічено о %2$s",
+    "ru": "Длится не меньше %1$s · замечено в %2$s",
+    "en": "On for at least %1$s · first seen at %2$s"
+  },
+  {
+    "id": "feat_go_now",
+    "uk": "Негайно в укриття. Час підльоту — лічені хвилини.",
+    "ru": "Немедленно в укрытие. Время подлёта — считаные минуты.",
+    "en": "Go to a shelter now. Impact can be minutes away."
+  },
+  {
+    "id": "feat_go",
+    "uk": "Прямуйте в укриття.",
+    "ru": "Идите в укрытие.",
+    "en": "Go to a shelter."
+  },
+  {
+    "id": "feat_lost_title",
+    "uk": "Немає зв’язку з джерелом",
+    "ru": "Нет связи с источником",
+    "en": "No connection to the source"
+  },
+  {
+    "id": "feat_lost_alert",
+    "uk": "Остання відома: тривога, %s",
+    "ru": "Последний известный: тревога, %s",
+    "en": "Last known: alert, %s"
+  },
+  {
+    "id": "feat_lost_help",
+    "uk": "Вважайте, що тривога триває, доки не побачите офіційний відбій.",
+    "ru": "Считайте, что тревога продолжается, пока не увидите официальный отбой.",
+    "en": "Assume the alert is still on until you see the official all-clear."
+  },
+  {
+    "id": "feat_last_ok",
+    "uk": "остання вдала перевірка %s",
+    "ru": "последняя удачная проверка %s",
+    "en": "last successful check %s"
+  },
+  {
+    "id": "feat_src_silent",
+    "uk": "Джерело не відповідає",
+    "ru": "Источник не отвечает",
+    "en": "The source is not responding"
+  },
+  {
+    "id": "feat_src_failed",
+    "uk": "Не вдалося перевірити @%1$s. Остання вдала перевірка: %2$s",
+    "ru": "Не удалось проверить @%1$s. Последняя удачная проверка: %2$s",
+    "en": "Could not check @%1$s. Last successful check: %2$s"
+  },
+  {
+    "id": "feat_never",
+    "uk": "ще не було",
+    "ru": "ещё не было",
+    "en": "none yet"
+  },
+  {
+    "id": "feat_before_alert",
+    "uk": "До початку тривоги",
+    "ru": "До начала тревоги",
+    "en": "Before this alert"
+  },
+  {
+    "id": "feat_fix_age",
+    "uk": "Ваше місце визначено: %s",
+    "ru": "Ваше место определено: %s",
+    "en": "Your position found: %s"
+  },
+  {
+    "id": "feat_search_maps",
+    "uk": "Шукати в мапах",
+    "ru": "Искать в картах",
+    "en": "Search in maps"
+  },
+  {
+    "id": "feat_banner_blocked",
+    "uk": "Сповіщення вимкнено. Про тривогу телефон не повідомить.",
+    "ru": "Уведомления выключены. О тревоге телефон не сообщит.",
+    "en": "Notifications are off. The phone will not tell you about an alert."
+  },
+  {
+    "id": "feat_banner_slow",
+    "uk": "Часті перевірки вимкнено. Сповіщення можуть запізнюватися.",
+    "ru": "Частые проверки выключены. Уведомления могут опаздывать.",
+    "en": "Frequent checks are off. Notifications may be late."
+  },
+  {
+    "id": "feat_turn_on",
+    "uk": "Увімкнути",
+    "ru": "Включить",
+    "en": "Turn on"
+  },
+  {
+    "id": "feat_hide",
+    "uk": "Сховати",
+    "ru": "Скрыть",
+    "en": "Hide"
+  },
+  {
+    "id": "feat_over_title",
+    "uk": "Відбій помічено о %s",
+    "ru": "Отбой замечен в %s",
+    "en": "All clear seen at %s"
+  },
+  {
+    "id": "feat_over_lasted",
+    "uk": "Тривога тривала %s",
+    "ru": "Тревога длилась %s",
+    "en": "The alert lasted %s"
+  },
+  {
+    "id": "feat_over_help",
+    "uk": "Не чіпайте уламків і підозрілих предметів. Побачили — відійдіть і телефонуйте 101 або 102.",
+    "ru": "Не трогайте обломки и подозрительные предметы. Увидели — отойдите и звоните 101 или 102.",
+    "en": "Do not touch debris or suspicious objects. If you see any, move away and call 101 or 102."
+  },
+  {
+    "id": "feat_over_memo",
+    "uk": "Пам’ятка про уламки",
+    "ru": "Памятка про обломки",
+    "en": "Debris memo"
+  },
+  {
+    "id": "feat_how",
+    "uk": "Як це працює",
+    "ru": "Как это работает",
+    "en": "How it works"
+  },
+  {
+    "id": "feat_chip_mine",
+    "uk": "Мій район",
+    "ru": "Мой район",
+    "en": "My district"
+  },
+  {
+    "id": "feat_chip_archive",
+    "uk": "З архівом",
+    "ru": "С архивом",
+    "en": "With archive"
+  },
+  {
+    "id": "feat_sources_state",
+    "uk": "Стан джерел",
+    "ru": "Состояние источников",
+    "en": "Source status"
+  },
+  {
+    "id": "feat_set_place",
+    "uk": "Місце",
+    "ru": "Место",
+    "en": "Place"
+  },
+  {
+    "id": "feat_set_power",
+    "uk": "Світло",
+    "ru": "Свет",
+    "en": "Power"
+  },
+  {
+    "id": "feat_set_look",
+    "uk": "Тема",
+    "ru": "Тема",
+    "en": "Theme"
+  },
+  {
+    "id": "feat_set_widget",
+    "uk": "Віджет",
+    "ru": "Виджет",
+    "en": "Widget"
+  },
+  {
+    "id": "feat_set_background",
+    "uk": "Фонова робота",
+    "ru": "Фоновая работа",
+    "en": "Background checks"
+  },
+  {
+    "id": "feat_set_channels",
+    "uk": "Канали стрічки",
+    "ru": "Каналы ленты",
+    "en": "Feed channels"
+  },
+  {
+    "id": "feat_set_auto",
+    "uk": "Підібрано для місця",
+    "ru": "Подобраны для места",
+    "en": "Chosen for the place"
+  },
+  {
+    "id": "feat_set_own",
+    "uk": "Свої",
+    "ru": "Свои",
+    "en": "Your own"
+  },
+  {
+    "id": "feat_set_off",
+    "uk": "Вимкнено",
+    "ru": "Выключено",
+    "en": "Off"
+  },
+  {
+    "id": "feat_set_group",
+    "uk": "Група %s",
+    "ru": "Группа %s",
+    "en": "Group %s"
+  },
+  {
+    "id": "feat_set_none",
+    "uk": "Не обрано",
+    "ru": "Не выбрано",
+    "en": "Not chosen"
+  },
+  {
+    "id": "feat_set_notify",
+    "uk": "Увімкнено: %1$d з %2$d",
+    "ru": "Включено: %1$d из %2$d",
+    "en": "On: %1$d of %2$d"
+  },
+  {
+    "id": "feat_set_blocked",
+    "uk": "Заблоковано в Android",
+    "ru": "Заблокированы в Android",
+    "en": "Blocked in Android"
+  },
+  {
+    "id": "feat_set_every",
+    "uk": "Кожні %s",
+    "ru": "Каждые %s",
+    "en": "Every %s"
+  },
+  {
+    "id": "feat_set_rare",
+    "uk": "Приблизно раз на 15 хв",
+    "ru": "Примерно раз в 15 мин",
+    "en": "About every 15 min"
+  },
+  {
+    "id": "feat_open_state",
+    "uk": "Розгорнуто",
+    "ru": "Развёрнуто",
+    "en": "Expanded"
+  },
+  {
+    "id": "feat_closed_state",
+    "uk": "Згорнуто",
+    "ru": "Свёрнуто",
+    "en": "Collapsed"
+  },
+  {
+    "id": "feat_notify_shelter",
+    "uk": "Укриття",
+    "ru": "Укрытия",
+    "en": "Shelters"
+  },
+  {
+    "id": "feat_hours",
+    "uk": "%d год",
+    "ru": "%d ч",
+    "en": "%d h"
+  },
+  {
+    "id": "feat_feed_before",
+    "uk": "Раніше",
+    "ru": "Раньше",
+    "en": "Earlier"
+  },
+  {
+    "id": "feat_checking",
+    "uk": "Перевіряємо статус…",
+    "ru": "Проверяем статус…",
+    "en": "Checking the status…"
+  },
+  {
+    "id": "feat_feed_filtered",
+    "uk": "За цим фільтром дописів немає",
+    "ru": "В этом фильтре публикаций нет",
+    "en": "No posts match this filter"
+  },
+  {
+    "id": "feat_glance_power",
+    "uk": "Світло",
+    "ru": "Свет",
+    "en": "Power"
+  },
+  {
+    "id": "feat_glance_curfew",
+    "uk": "Комендантська",
+    "ru": "Комендантский час",
+    "en": "Curfew"
+  },
+  {
+    "id": "feat_glance_low",
+    "uk": "Мінімум %s",
+    "ru": "Минимум %s",
+    "en": "Low %s"
+  },
+  {
+    "id": "feat_glance_in",
+    "uk": "Через %s",
+    "ru": "Через %s",
+    "en": "In %s"
+  },
+  {
+    "id": "feat_glance_left",
+    "uk": "Ще %s",
+    "ru": "Ещё %s",
+    "en": "%s left"
+  },
+  {
+    "id": "feat_voice_title",
+    "uk": "Голос",
+    "ru": "Голос",
+    "en": "Voice"
+  },
+  {
+    "id": "feat_voice_on",
+    "uk": "Оголошує тривогу вголос",
+    "ru": "Объявляет тревогу вслух",
+    "en": "Announces alerts aloud"
+  },
+  {
+    "id": "feat_voice_help",
+    "uk": "Телефон скаже вголос про тривогу, балістику й відбій, навіть якщо ці сповіщення вимкнено. Ранні попередження каналів озвучує, якщо їх увімкнено в сповіщеннях.",
+    "ru": "Телефон скажет вслух о тревоге, баллистике и отбое, даже если эти уведомления выключены. Ранние предупреждения каналов озвучивает, если они включены в уведомлениях.",
+    "en": "The phone says alerts, ballistic threats and the all-clear aloud, even if those notifications are off. Early channel warnings are read if they are on in notifications."
+  },
+  {
+    "id": "feat_voice_switch",
+    "uk": "Оголошувати вголос",
+    "ru": "Объявлять вслух",
+    "en": "Announce aloud"
+  },
+  {
+    "id": "feat_voice_loud",
+    "uk": "Навіть у беззвучному режимі",
+    "ru": "Даже в беззвучном режиме",
+    "en": "Even in silent mode"
+  },
+  {
+    "id": "feat_voice_loud_help",
+    "uk": "Гучність як у будильника. Про відбій говорить зі звичайною гучністю сповіщень.",
+    "ru": "Громкость как у будильника. Об отбое говорит с обычной громкостью уведомлений.",
+    "en": "Uses alarm volume. The all-clear uses normal notification volume."
+  },
+  {
+    "id": "feat_voice_clear",
+    "uk": "Казати про відбій",
+    "ru": "Говорить об отбое",
+    "en": "Say the all-clear"
+  },
+  {
+    "id": "feat_voice_try",
+    "uk": "Послухати",
+    "ru": "Послушать",
+    "en": "Listen"
+  },
+  {
+    "id": "feat_voice_try_alert",
+    "uk": "Тривога",
+    "ru": "Тревога",
+    "en": "Alert"
+  },
+  {
+    "id": "feat_voice_try_ballistic",
+    "uk": "Балістична загроза",
+    "ru": "Баллистическая угроза",
+    "en": "Ballistic threat"
+  },
+  {
+    "id": "feat_voice_try_clear",
+    "uk": "Відбій",
+    "ru": "Отбой",
+    "en": "All-clear"
+  },
+  {
+    "id": "feat_voice_checking",
+    "uk": "Шукаємо голос у телефоні…",
+    "ru": "Ищем голос в телефоне…",
+    "en": "Looking for a voice on the phone…"
+  },
+  {
+    "id": "feat_voice_ready",
+    "uk": "Голос є в телефоні",
+    "ru": "Голос есть в телефоне",
+    "en": "The phone has a voice"
+  },
+  {
+    "id": "feat_voice_online",
+    "uk": "Цей голос працює лише з інтернетом. Завантажте його в налаштуваннях мовлення",
+    "ru": "Этот голос работает только с интернетом. Загрузите его в настройках речи",
+    "en": "This voice needs internet. Download it in the speech settings"
+  },
+  {
+    "id": "feat_voice_missing",
+    "uk": "У телефоні немає голосу для мови застосунку, тож він мовчатиме. Завантажте голос у налаштуваннях мовлення",
+    "ru": "В телефоне нет голоса для языка приложения, поэтому он будет молчать. Загрузите голос в настройках речи",
+    "en": "The phone has no voice for the app language, so it will stay silent. Download one in the speech settings"
+  },
+  {
+    "id": "feat_voice_noengine",
+    "uk": "Синтезатор мовлення не відповідає. Увімкніть або встановіть його в налаштуваннях",
+    "ru": "Синтезатор речи не отвечает. Включите или установите его в настройках",
+    "en": "The speech engine does not respond. Turn it on or install one in settings"
+  },
+  {
+    "id": "feat_voice_install",
+    "uk": "Налаштування мовлення",
+    "ru": "Настройки речи",
+    "en": "Speech settings"
+  },
+  {
+    "id": "feat_voice_say_alert",
+    "uk": "%s. Повітряна тривога. Прямуйте в укриття.",
+    "ru": "%s. Воздушная тревога. Идите в укрытие.",
+    "en": "%s. Air raid alert. Go to a shelter."
+  },
+  {
+    "id": "feat_voice_say_ballistic",
+    "uk": "%s. Загроза балістики. Негайно в укриття.",
+    "ru": "%s. Угроза баллистики. Немедленно в укрытие.",
+    "en": "%s. Ballistic threat. Go to a shelter now."
+  },
+  {
+    "id": "feat_voice_say_clear",
+    "uk": "%s. Відбій тривоги.",
+    "ru": "%s. Отбой тревоги.",
+    "en": "%s. All clear."
+  },
+  {
+    "id": "feat_voice_say_early",
+    "uk": "%s. Неофіційно: канали пишуть про ракетну загрозу. Будьте біля укриття.",
+    "ru": "%s. Неофициально: каналы пишут о ракетной угрозе. Будьте рядом с укрытием.",
+    "en": "%s. Unofficial: channels report a missile threat. Stay near a shelter."
+  },
+  {
+    "id": "feat_w_since",
+    "uk": "Триває з %s",
+    "ru": "Длится с %s",
+    "en": "On since %s"
+  },
+  {
+    "id": "feat_w_ago",
+    "uk": "%s тому",
+    "ru": "%s назад",
+    "en": "%s ago"
+  },
+  {
+    "id": "feat_w_range",
+    "uk": "Від %1$s до %2$s",
+    "ru": "От %1$s до %2$s",
+    "en": "%1$s to %2$s"
+  },
+  {
+    "id": "feat_w_was",
+    "uk": "Була тривога %s",
+    "ru": "Была тревога %s",
+    "en": "Was on alert %s"
+  },
+  {
+    "id": "feat_w_unknown",
+    "uk": "Статус тривоги невідомий",
+    "ru": "Статус тревоги неизвестен",
+    "en": "Alert status unknown"
+  },
+  {
+    "id": "feat_w_next_on",
+    "uk": "Увімкнення о %s",
+    "ru": "Включение в %s",
+    "en": "Back on at %s"
+  },
+  {
+    "id": "feat_w_next_off",
+    "uk": "Відключення о %s",
+    "ru": "Отключение в %s",
+    "en": "Off at %s"
+  }
+]

@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'ua.skycalm.app'
+ compileSdk 35
+ defaultConfig { applicationId 'ua.skycalm.app'; minSdk 26; targetSdk 35; versionCode 32; versionName '3.9' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies { implementation files('libs/jsoup-1.18.3.jar') }
+
+
+
+
