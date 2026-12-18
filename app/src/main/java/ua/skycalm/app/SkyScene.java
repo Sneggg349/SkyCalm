@@ -12,15 +12,27 @@ import java.time.ZonedDateTime;
  */
 final class SkyScene extends View {
  static final int UNKNOWN=-1,CALM=0,ALERT=1;
- // Status shared by rebuilt views, so a change crosses over once.
- private static int cur=-9,prev=-9;private static long at;
- static void state(int s){if(s==cur)return;prev=cur==-9?s:cur;cur=s;at=SystemClock.uptimeMillis();}
+ // Status weights shared by rebuilt views, so even rapid changes cross over smoothly.
+ private static int cur=-9;private static long at;
+ private static final float[] fromW=new float[3],toW=new float[3];
+ static void state(int s){
+  if(s==cur)return;int idx=s+1;
+  if(cur==-9||idx<0||idx>2){for(int i=0;i<3;i++)fromW[i]=toW[i]=(i==idx?1f:0f);}
+  else{for(int i=0;i<3;i++){fromW[i]=part(i-1);toW[i]=(i==idx?1f:0f);}}
+  cur=s;at=SystemClock.uptimeMillis();
+ }
  /** How much of the picture belongs to state `s`, 0..1. */
- static float part(int s){float k=Motion.on()?Motion.ease((SystemClock.uptimeMillis()-at)/900f):1;return (cur==s?k:0)+(prev==s?1-k:0);}
+ static float part(int s){
+  int idx=s+1;if(idx<0||idx>2||cur==-9)return 0;
+  float k=Motion.on()?Motion.ease((SystemClock.uptimeMillis()-at)/900f):1;
+  return fromW[idx]+(toW[idx]-fromW[idx])*k;
+ }
  static boolean changing(){return Motion.on()&&SystemClock.uptimeMillis()-at<900;}
 
  final boolean dark;final String region;private Skyline line;final int weather;final double lat,lon;final float d;
  final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.DITHER_FLAG);final Path near=new Path(),beam=new Path();
+ final RectF rectA=new RectF(),rectB=new RectF();
+ private LinearGradient skyGrad,scrimGrad;private int skyH,skyTop,skyMid,skyLow;private float scrimH;
  final float[] win=new float[3*220];int wins;
  final Path round=new Path();final double sun,sunX,moonPhase;final boolean night;
 
@@ -57,10 +69,12 @@ final class SkyScene extends View {
    x+=bw+(rnd(i*7+3)<.3f?5*u:1.5f*u);i++;}
  }
  private static float span(double v,double a,double b){return (float)Math.max(0,Math.min(1,(v-a)/(b-a)));}
- /** Frame delay: only what is really moving is redrawn, and only while it is on screen. */
- private void next(float alert){
+ /** Frame delay: synced to display refresh while moving fast, resting on a clear calm day. */
+ private void next(float alert,float mist){
   if(still!=-9||!Motion.on()||!Motion.seen(this))return;
-  if(changing())postInvalidateOnAnimation();else if(alert>0||weather==4||weather==5||weather==3||weather==6)postInvalidateDelayed(33);else postInvalidateDelayed(66);}
+  if(changing()||alert>0||weather==3||weather==4||weather==5||weather==6)postInvalidateOnAnimation();
+  else if(night||weather>=1||mist>0)postInvalidateDelayed(66);
+ }
 
  /** A still picture for widgets: the state is given, nothing moves. */
  private int still=-9;
@@ -85,17 +99,18 @@ final class SkyScene extends View {
  @Override protected void onDraw(Canvas c){
   int w=getWidth(),h=getHeight()-sheet;if(w==0||h<=0)return;float u=unit(w,h),t=still==-9&&Motion.on()?SystemClock.uptimeMillis()/1000f%86400:40;
   c.save();c.clipPath(round);
-  float alert=share(ALERT),fog=share(UNKNOWN),calm=share(CALM);
+  float alert=share(ALERT),fog=share(UNKNOWN);
   sky();float dayK=span(sun,-2,12),dusk=span(sun,-10,-1)*(1-span(sun,2,14)),nightK=1-span(sun,-10,-1);boolean overcast=weather>=2;int top=colors[0],mid=colors[1],low=colors[2];
   int f1=Motion.mix(0xff171a22,0xff7b8591,dayK),f2=Motion.mix(0xff343a48,0xffa3acb6,dayK);
-  p.setStyle(Paint.Style.FILL);p.setAlpha(255);p.setShader(new LinearGradient(0,0,0,h*.86f,new int[]{top,mid,low},new float[]{0,.55f,1},Shader.TileMode.CLAMP));c.drawRect(0,0,w,h,p);p.setShader(null);
+  if(skyGrad==null||skyH!=h||skyTop!=top||skyMid!=mid||skyLow!=low){skyH=h;skyTop=top;skyMid=mid;skyLow=low;skyGrad=new LinearGradient(0,0,0,h*.86f,new int[]{top,mid,low},new float[]{0,.55f,1},Shader.TileMode.CLAMP);}
+  p.setStyle(Paint.Style.FILL);p.setAlpha(255);p.setShader(skyGrad);c.drawRect(0,0,w,h,p);p.setShader(null);
 
   float clear=(overcast?.18f:1)*(1-fog)*(1-alert*.55f);
   if(nightK>0)for(int i=0;i<54;i++){float tw=i%6==0?.62f+.38f*(float)Math.sin(t*(.7f+rnd(i+900)*.9f)+i):1;float a=(.25f+.65f*rnd(i+300))*tw*nightK*clear;p.setColor(0xffffffff);p.setAlpha(Math.round(255*a));c.drawCircle(rnd(i+100)*w,rnd(i+200)*h*.62f,(.45f+.75f*rnd(i+400)*rnd(i+500))*d,p);}
   float ox=w*(.1f+.8f*(float)Math.max(0,Math.min(1,sunX))),arc=(float)Math.sin(Math.PI*Math.max(0,Math.min(1,sunX))),oy=open?Math.max(h*(.5f-.3f*arc),92*d):h*(.5f-.3f*arc);
-  if(cropWidth>0){float pad=18*u,lo=cropFrom+pad,hi=cropFrom+cropWidth-pad;if(lo<=hi)ox=Math.max(lo,Math.min(hi,ox));else ox=cropFrom+cropWidth*.5f;}
+  if(cropWidth>0){ox=cropFrom+cropWidth*.68f;oy=Math.min(oy,h*.36f);}
   if(night)moon(c,ox,oy,9*u,mid,clear*Math.max(.35f,nightK));
-  else{float a=(overcast?.3f:1)*(1-fog*.8f)*(1-alert);p.setColor(0xfffff3d6);p.setAlpha(Math.round(40*a));c.drawCircle(ox,oy,18*u,p);p.setAlpha(Math.round(235*a));c.drawCircle(ox,oy,9*u,p);}
+  else{float a=(overcast?.3f:1)*(1-fog*.8f)*(1-alert);p.setColor(0xfffff3d6);p.setAlpha(Math.round(22*a));c.drawCircle(ox,oy,26*u,p);p.setAlpha(Math.round(48*a));c.drawCircle(ox,oy,16*u,p);p.setAlpha(Math.round(240*a));c.drawCircle(ox,oy,9*u,p);}
 
   if(alert>0)for(int i=0;i<3;i++){ // searchlights: slow, out of step, from fixed posts behind the far bank
    float bx=w*(.2f+.31f*i),by=h-34*u,ang=(float)Math.toRadians((i==1?12:i==0?22:-20)+24*Math.sin(t*(.23f+.05f*i)+i*2.1f)),len=h*1.5f,ex=bx+(float)Math.sin(ang)*len,ey=by-(float)Math.cos(ang)*len,nx=(float)Math.cos(ang),ny=(float)Math.sin(ang),r=15*u;
@@ -117,15 +132,15 @@ final class SkyScene extends View {
   float mist=Math.max(fog,weather==2?.55f:0);
   if(mist>0)for(int i=0;i<5;i++){float bw=w*(.9f+.3f*rnd(i+11)),x=(i%2==0?-1:1)*(float)Math.sin(t*.07f+i)*w*.12f+w*(rnd(i+21)-.5f)*.5f+w/2,y=h*(.36f+.14f*i),rr=bw/2;int col=Motion.mix(0xff8b94a6,0xffe4e9ee,dayK)&0xffffff;
    c.save();c.translate(x,y);c.scale(1,.16f);p.setColor(0xffffffff);p.setShader(new RadialGradient(0,0,rr,new int[]{(Math.round(120*mist)<<24)|col,col},null,Shader.TileMode.CLAMP));c.drawCircle(0,0,rr,p);p.setShader(null);c.restore();}
-  if(open){float sh=104*d;p.setColor(0xffffffff);p.setAlpha(255);p.setShader(new LinearGradient(0,0,0,sh,0x2e000000,0,Shader.TileMode.CLAMP));c.drawRect(0,0,w,sh,p);p.setShader(null);} // keeps the place name readable
-  c.restore();next(alert);
+  if(open){float sh=104*d;if(scrimGrad==null||scrimH!=sh){scrimH=sh;scrimGrad=new LinearGradient(0,0,0,sh,0x2e000000,0,Shader.TileMode.CLAMP);}p.setColor(0xffffffff);p.setAlpha(255);p.setShader(scrimGrad);c.drawRect(0,0,w,sh,p);p.setShader(null);} // keeps the place name readable
+  c.restore();next(alert,mist);
  }
  /** Long flat layers with a soft top edge: high cloud over a wide river city, not cartoon puffs. */
  private void cloud(Canvas c,float x,float y,float cw,float u,int color,float a){float h=cw*.085f;for(int i=0;i<3;i++){float lw=cw*(i==0?.5f:i==1?1:.66f),lx=x+cw*(i==0?.22f:i==1?0:.26f),ly=y+(i-1)*h;p.setShader(new LinearGradient(lx,0,lx+lw,0,new int[]{color&0xffffff,(Math.round(255*a)<<24)|color&0xffffff,(Math.round(255*a)<<24)|color&0xffffff,color&0xffffff},new float[]{0,.28f,.7f,1},Shader.TileMode.CLAMP));p.setColor(0xffffffff);c.drawRect(lx,ly,lx+lw,ly+h,p);}p.setShader(null);}
- /** Moon disc with today's lit part. */
+ /** Moon disc with today's lit part and a soft atmospheric halo. */
  private void moon(Canvas c,float x,float y,float r,int sky,float a){
-  if(a<=0)return;double ph=moonPhase;p.setColor(0xfff4efdf);p.setAlpha(Math.round(14*a));c.drawCircle(x,y,r,p);
-  boolean wax=ph<.5;float k=(float)Math.cos(2*Math.PI*ph);Path q=beam;q.rewind();RectF o=new RectF(x-r,y-r,x+r,y+r);
-  q.arcTo(o,-90,wax?180:-180,true);float e=Math.abs(k)*r;RectF in=new RectF(x-e,y-r,x+e,y+r);boolean crescent=k>0;
-  q.arcTo(in,90,(wax==crescent)?-180:180,false);q.close();p.setAlpha(Math.round(240*a));c.drawPath(q,p);}
+  if(a<=0)return;double ph=moonPhase;p.setColor(0xfff4efdf);p.setAlpha(Math.round(22*a));c.drawCircle(x,y,r*1.85f,p);p.setAlpha(Math.round(14*a));c.drawCircle(x,y,r,p);
+  boolean wax=ph<.5;float k=(float)Math.cos(2*Math.PI*ph);Path q=beam;q.rewind();rectA.set(x-r,y-r,x+r,y+r);
+  q.arcTo(rectA,-90,wax?180:-180,true);float e=Math.abs(k)*r;rectB.set(x-e,y-r,x+e,y+r);boolean crescent=k>0;
+  q.arcTo(rectB,90,(wax==crescent)?-180:180,false);q.close();p.setAlpha(Math.round(240*a));c.drawPath(q,p);}
 }
