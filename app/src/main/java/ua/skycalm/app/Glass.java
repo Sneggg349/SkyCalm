@@ -80,10 +80,10 @@ final class Glass {
  /** Plain card: one surface step above the page and a hairline. */
  static Drawable surface(Context c){return solid(c,SURFACE,20,light?HAIR:0);}
  static Drawable ripple(Context c,Drawable content,int radiusDp,int rippleColor){GradientDrawable mask=solid(c,0xffffffff,radiusDp,0);return new RippleDrawable(ColorStateList.valueOf(rippleColor),content,mask);}
- /** Secondary button: raised surface, hairline, radius 10. */
- static Drawable pill(Context c,int ignored){return ripple(c,solid(c,RAISED,10,HAIR_STRONG),10,light?0x1f111827:0x1fffffff);}
- /** Primary button: off-white from the ramp with dark text. */
- static Drawable primary(Context c){return ripple(c,solid(c,INK,10,0),10,light?0x33ffffff:0x33000000);}
+ /** Secondary button: raised surface, hairline, radius 12. */
+ static Drawable pill(Context c,int ignored){return ripple(c,solid(c,RAISED,12,HAIR_STRONG),12,light?0x1f111827:0x1fffffff);}
+ /** Primary button: off-white from the ramp with dark text, radius 12. */
+ static Drawable primary(Context c){return ripple(c,solid(c,INK,12,0),12,light?0x33ffffff:0x28000000);}
  /** The page under the open sky: rounded top, the status tint fades into the page colour. */
  static Drawable page(Context c,int tint){
   float r=dp(c,24);float[] top={r,r,r,r,0,0,0,0};GradientDrawable base=new GradientDrawable(),wash=new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,new int[]{tint,tint&0xffffff});
@@ -97,9 +97,15 @@ final class Glass {
   @Override protected void onDraw(Canvas c){
    float cx=getWidth()/2f,cy=getHeight()/2f,r=Math.min(cx,cy),dot=r*0.36f;int rgb=color&0x00ffffff;
    p.setStyle(Paint.Style.FILL);p.setColor(rgb|0x26000000);c.drawCircle(cx,cy,dot*1.9f,p);
-   if(pulse){float k=(SystemClock.uptimeMillis()%1600)/1600f;p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(getContext(),1.5f));p.setColor(rgb|((int)(0x99*(1-k))<<24));c.drawCircle(cx,cy,dot+(r-dot)*k,p);p.setStyle(Paint.Style.FILL);}
+   if(pulse){
+    float k=(SystemClock.uptimeMillis()%1600)/1600f,e=Motion.ease(k);
+    p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(dp(getContext(),1.5f));
+    p.setColor(rgb|((Math.round(0xa6*(1-k)*(1-k*.35f)))<<24));
+    c.drawCircle(cx,cy,dot+(r-dot)*e,p);
+    p.setStyle(Paint.Style.FILL);
+   }
    p.setColor(color);c.drawCircle(cx,cy,dot,p);
-   if(pulse&&Motion.seen(this))postInvalidateDelayed(32);
+   if(pulse&&Motion.seen(this))postInvalidateOnAnimation();
   }
  }
 

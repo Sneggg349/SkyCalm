@@ -115,7 +115,7 @@ final class SkyScene extends View {
   if(alert>0)for(int i=0;i<3;i++){ // searchlights: slow, out of step, from fixed posts behind the far bank
    float bx=w*(.2f+.31f*i),by=h-34*u,ang=(float)Math.toRadians((i==1?12:i==0?22:-20)+24*Math.sin(t*(.23f+.05f*i)+i*2.1f)),len=h*1.5f,ex=bx+(float)Math.sin(ang)*len,ey=by-(float)Math.cos(ang)*len,nx=(float)Math.cos(ang),ny=(float)Math.sin(ang),r=15*u;
    beam.rewind();beam.moveTo(bx-nx*1.2f*u,by-ny*1.2f*u);beam.lineTo(ex-nx*r,ey-ny*r);beam.lineTo(ex+nx*r,ey+ny*r);beam.lineTo(bx+nx*1.2f*u,by+ny*1.2f*u);beam.close();
-   int a=Math.round(96*alert);p.setColor(0xffffffff);p.setShader(new LinearGradient(bx,by,ex,ey,(a<<24)|0xfff0e0,0x00fff0e0,Shader.TileMode.CLAMP));c.drawPath(beam,p);p.setShader(null);}
+   int a=Math.round((cropWidth>0?74:96)*alert);p.setColor(0xffffffff);p.setShader(new LinearGradient(bx,by,ex,ey,(a<<24)|0xfff0e0,0x00fff0e0,Shader.TileMode.CLAMP));c.drawPath(beam,p);p.setShader(null);}
 
   if(weather>=1&&weather!=2){int cloud=Motion.mix(Motion.mix(Motion.mix(mid,0xff5a678a,.38f),0xfff2f6fa,dayK),0xff4d1a26,alert);for(int i=0;i<4;i++){float sp=(2.2f+i)*u,cw=(64+26*i)*u,x=((rnd(i+40)*(w+cw)+t*sp)%(w+cw))-cw;cloud(c,x,h*(.14f+.11f*i),cw,u,cloud,(dayK>.5f?.55f:.8f)*(1-fog));}}
 
