@@ -224,11 +224,18 @@ public class MainActivity extends Activity {
   long now=System.currentTimeMillis();
   List<Engine.Post> pool=new ArrayList<>(recent(s,false));
   if(Repo.airforce!=null&&Repo.airforce.posts!=null)pool.addAll(Repo.airforce.posts);
-  List<Vectors.Item> items=Vectors.parse(pool,now,Vectors.MAX_AGE_MS);
+  List<Vectors.Item> base=Vectors.parse(pool,now,Vectors.MAX_AGE_MS);
+  List<Vectors.Item> ai=GeminiVectors.cached(this,now);
+  boolean hasAi=!ai.isEmpty();
+  Map<String,Vectors.Item> merged=new LinkedHashMap<>();
+  for(Vectors.Item it:ai)merged.put(it.target+"|"+it.to.toLowerCase(Locale.ROOT),it);
+  for(Vectors.Item it:base){String k=it.target+"|"+it.to.toLowerCase(Locale.ROOT);if(!merged.containsKey(k))merged.put(k,it);}
+  List<Vectors.Item> items=new ArrayList<>(merged.values());
   if(items.isEmpty())return;
+  if(items.size()>4)items=items.subList(0,4);
   LinearLayout c=card(CARD);
   tileHead(c,R.drawable.ic_l_navigation,R.string.feat_vec_title);
-  TextView sub=text(L.s(this,R.string.feat_vec_sub),12,FAINT,false);sub.setPadding(0,0,0,dp(8));c.addView(sub);
+  TextView sub=text(L.s(this,hasAi?R.string.feat_vec_sub_ai:R.string.feat_vec_sub),12,FAINT,false);sub.setPadding(0,0,0,dp(8));c.addView(sub);
   for(int i=0;i<items.size();i++){
    Vectors.Item it=items.get(i);
    LinearLayout r=row();r.setGravity(Gravity.TOP);r.setPadding(0,dp(i==0?0:8),0,dp(i==items.size()-1?0:8));
@@ -950,6 +957,8 @@ public class MainActivity extends Activity {
   setting(list,R.string.feat_set_place,place.label(),MUTED,this::pickLocation);
   setting(list,R.string.feat_n_title,mayNotify()?String.format(Locale.ROOT,L.s(this,R.string.feat_set_notify),on,all):L.s(this,R.string.feat_set_blocked),mayNotify()?MUTED:GOLD,this::notificationSettings);
   setting(list,R.string.feat_voice_title,L.s(this,Voice.on(this)?R.string.feat_voice_on:R.string.feat_set_off),MUTED,this::voiceSettings);
+  String aiState=!GeminiVectors.on(this)?L.s(this,R.string.feat_set_off):GeminiVectors.key(this).isEmpty()?L.s(this,R.string.feat_ai_key_need):L.s(this,R.string.feat_ai_on);
+  setting(list,R.string.feat_ai_title,aiState,GeminiVectors.on(this)&&GeminiVectors.key(this).isEmpty()?GOLD:MUTED,this::aiSettings);
   String group=PowerInfo.choice(this);if(PowerInfo.feed(this)!=null)setting(list,R.string.feat_set_power,group.equals("-")?L.s(this,R.string.feat_set_off):group.isEmpty()?L.s(this,R.string.feat_set_none):String.format(Locale.ROOT,L.s(this,R.string.feat_set_group),group),MUTED,this::chooseGroup);
   setting(list,R.string.feat_set_look,themeLabel(),MUTED,this::themeSettings);
   setting(list,R.string.ui_154,new String[]{"Українська","Русский","English"}[L.code(this).equals("ru")?1:L.code(this).equals("en")?2:0],MUTED,this::languageSettings);
@@ -989,6 +998,21 @@ public class MainActivity extends Activity {
   box.addView(link(L.s(this,R.string.feat_voice_install),()->{try{startActivity(new Intent("com.android.settings.TTS_SETTINGS"));}catch(Exception e){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}}));
   Voice.check(this,st->{state.setTextColor(st==Voice.READY?MINT:GOLD);state.setText(L.s(this,st==Voice.READY?R.string.feat_voice_ready:st==Voice.ONLINE?R.string.feat_voice_online:st==Voice.MISSING?R.string.feat_voice_missing:R.string.feat_voice_noengine));});
   AlertDialog d=new AlertDialog.Builder(this).setTitle(L.s(this,R.string.feat_voice_title)).setView(sc).setPositiveButton(android.R.string.ok,null).create();sheet(d);d.show();
+ }
+ void aiSettings(){
+  LinearLayout box=column();box.setPadding(dp(20),dp(8),dp(20),dp(8));ScrollView sc=new ScrollView(this);sc.addView(box);
+  box.addView(text(L.s(this,R.string.feat_ai_help),14,MUTED,false));gap(box,8);
+  Switch on=toggle(L.s(this,R.string.feat_ai_switch),16,INK,GeminiVectors.on(this));box.addView(on,new LinearLayout.LayoutParams(-1,-2));
+  gap(box,8);
+  EditText keyField=new EditText(this);keyField.setSingleLine(true);keyField.setHint(L.s(this,R.string.feat_ai_key));keyField.setHintTextColor(FAINT);
+  keyField.setText(GeminiVectors.key(this));keyField.setTextColor(INK);keyField.setTextSize(15);keyField.setMinHeight(dp(48));
+  keyField.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+  box.addView(keyField,new LinearLayout.LayoutParams(-1,-2));
+  box.addView(link(L.s(this,R.string.feat_ai_clear),()->{keyField.setText("");GeminiVectors.clearCache(this);}));
+  AlertDialog d=new AlertDialog.Builder(this).setTitle(L.s(this,R.string.feat_ai_title)).setView(sc)
+   .setPositiveButton(L.s(this,R.string.ui_092),(x,w)->GeminiVectors.save(this,on.isChecked(),keyField.getText().toString()))
+   .setNegativeButton(L.s(this,R.string.ui_062),null).create();
+  sheet(d);d.show();
  }
  void channelSettings(){
   LinearLayout box=column();box.setPadding(dp(20),dp(8),dp(20),dp(8));box.addView(text(L.s(this,R.string.feat_channels_help),14,MUTED,false));EditText[] fields=new EditText[4];String[] names=Repo.channels(this);

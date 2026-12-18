@@ -639,6 +639,14 @@
   <string name="feat_vec_ballistic">"Баллистика"</string>
   <string name="feat_vec_kab">"КАБ"</string>
   <string name="feat_vec_target">"Цель"</string>
+  <string name="feat_vec_sub_ai">"Из каналов мониторинга · +Gemini · не меняет официальный статус"</string>
+  <string name="feat_ai_title">"Анализ векторов (Gemini)"</string>
+  <string name="feat_ai_help">"Необязательно: если указать свой ключ Gemini API, свежие посты мониторинга (до 15 мин) отправляются напрямую с телефона в Google Gemini. Каждый результат проверяется по цитате и никогда не меняет официальный статус."</string>
+  <string name="feat_ai_switch">"Использовать Gemini API"</string>
+  <string name="feat_ai_key">"Свой ключ Gemini API"</string>
+  <string name="feat_ai_key_need">"Нужен ключ API"</string>
+  <string name="feat_ai_on">"Включено · ключ задан"</string>
+  <string name="feat_ai_clear">"Очистить ключ"</string>
   <string name="feat_banner_slow">"Частые проверки выключены. Уведомления могут опаздывать."</string>
   <string name="feat_turn_on">"Включить"</string>
   <string name="feat_hide">"Скрыть"</string>

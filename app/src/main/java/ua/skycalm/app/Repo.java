@@ -116,7 +116,8 @@ public final class Repo {
     try{extras(c,place);}catch(Exception ignored){}
     power(c);
     List<Source> raw=new ArrayList<>();for(Future<Source> job:jobs){Source x=job.get();raw.add(x);Source y=new Source(x.name);y.error=x.error;y.checked=x.checked;y.lastPost=x.lastPost;y.retryAt=x.retryAt;y.posts=place.feed(c,x.name,x.posts);s.sources.add(y);}
-    try{List<Source> watch=new ArrayList<>(raw);if(af!=null){airforce=af.get();watch.add(airforce);}Alarms.scan(c,watch,s);}catch(Exception ignored){}
+    try{List<Source> watch=new ArrayList<>(raw);if(af!=null){airforce=af.get();watch.add(airforce);}Alarms.scan(c,watch,s);
+     if(GeminiVectors.enabled(c)){List<Engine.Post> allPosts=new ArrayList<>();for(Source x:watch)if(x!=null&&x.posts!=null)allPosts.addAll(x.posts);GeminiVectors.analyzeIfNeeded(c,allPosts);}}catch(Exception ignored){}
     ImpactReports.Batch batch=reports.get();synchronized(Repo.class){if(generation==prefs(c).getLong("placeGeneration",0)&&place.key.equals(Place.current(c).key)){ImpactReports.latest=batch;memory=s;revision++;save(c,s);observe(c,s);}else lastAttempt=0;}
    }catch(Exception ex){s.error="Обновление не завершено";synchronized(Repo.class){if(generation==prefs(c).getLong("placeGeneration",0)){memory=s;revision++;}}}
    finally{busy.set(false);new Handler(Looper.getMainLooper()).post(()->{SkyWidget.render(c);StatusTile.update(c);if(done!=null)done.run();});}

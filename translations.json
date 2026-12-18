@@ -3840,6 +3840,54 @@
     "en": "Target"
   },
   {
+    "id": "feat_vec_sub_ai",
+    "uk": "З каналів моніторингу · +Gemini · не змінює офіційний статус",
+    "ru": "Из каналов мониторинга · +Gemini · не меняет официальный статус",
+    "en": "From monitoring channels · +Gemini · does not change official status"
+  },
+  {
+    "id": "feat_ai_title",
+    "uk": "Аналіз векторів (Gemini)",
+    "ru": "Анализ векторов (Gemini)",
+    "en": "Vector analysis (Gemini)"
+  },
+  {
+    "id": "feat_ai_help",
+    "uk": "Необов'язково: якщо задати власний ключ Gemini API, свіжі дописи моніторингу (до 15 хв) надсилаються напряму з телефона до Google Gemini. Кожен результат перевіряється за цитатою і ніколи не змінює офіційний статус.",
+    "ru": "Необязательно: если указать свой ключ Gemini API, свежие посты мониторинга (до 15 мин) отправляются напрямую с телефона в Google Gemini. Каждый результат проверяется по цитате и никогда не меняет официальный статус.",
+    "en": "Optional: if you add your own Gemini API key, recent monitoring posts (up to 15 min) are sent directly from your phone to Google Gemini. Every result is verified by quote and never changes the official status."
+  },
+  {
+    "id": "feat_ai_switch",
+    "uk": "Використовувати Gemini API",
+    "ru": "Использовать Gemini API",
+    "en": "Use Gemini API"
+  },
+  {
+    "id": "feat_ai_key",
+    "uk": "Власний ключ Gemini API",
+    "ru": "Свой ключ Gemini API",
+    "en": "Your Gemini API key"
+  },
+  {
+    "id": "feat_ai_key_need",
+    "uk": "Потрібен ключ API",
+    "ru": "Нужен ключ API",
+    "en": "API key required"
+  },
+  {
+    "id": "feat_ai_on",
+    "uk": "Увімкнено · ключ задано",
+    "ru": "Включено · ключ задан",
+    "en": "Enabled · key set"
+  },
+  {
+    "id": "feat_ai_clear",
+    "uk": "Очистити ключ",
+    "ru": "Очистить ключ",
+    "en": "Clear key"
+  },
+  {
     "id": "feat_banner_slow",
     "uk": "Часті перевірки вимкнено. Сповіщення можуть запізнюватися.",
     "ru": "Частые проверки выключены. Уведомления могут опаздывать.",
