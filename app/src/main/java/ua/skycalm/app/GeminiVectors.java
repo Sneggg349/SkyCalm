@@ -17,7 +17,7 @@ import org.json.*;
  */
 public final class GeminiVectors {
  private static final String BASE = "https://generativelanguage.googleapis.com/v1beta/models";
- private static final String[] MODELS = {"gemini-flash-latest","gemini-2.5-flash","gemini-3.8-flash","gemini-3.6-flash","gemini-2.5-flash-lite"};
+ private static final String[] MODELS = {"gemini-2.5-flash-lite","gemini-2.5-flash","gemini-flash-latest","gemini-3.8-flash","gemini-3.6-flash"};
  private static final long MIN_INTERVAL_MS = 60_000L;
  private static final long UTIL_INTERVAL_MS = 5 * 60_000L;
  private static final long UTIL_MAX_AGE_MS = 6 * 3600_000L;
@@ -210,7 +210,7 @@ public final class GeminiVectors {
   try{
    body=new JSONObject()
     .put("contents",new JSONArray().put(new JSONObject().put("parts",new JSONArray().put(new JSONObject().put("text",prompt)))))
-    .put("generationConfig",new JSONObject().put("temperature",0).put("responseMimeType","application/json")).toString();
+    .put("generationConfig",new JSONObject().put("temperature",0).put("maxOutputTokens",512).put("responseMimeType","application/json")).toString();
   }catch(Exception ex){outErr[0]=ex.getClass().getSimpleName();return null;}
   for(String model:order){
    String res=callModel(apiKey,model,body,outCode,outErr);
@@ -230,7 +230,7 @@ public final class GeminiVectors {
   HttpURLConnection conn=null;
   try{
    conn=(HttpURLConnection)new URL(BASE+"/"+model+":generateContent").openConnection();
-   conn.setRequestMethod("POST");conn.setConnectTimeout(5000);conn.setReadTimeout(9000);
+   conn.setRequestMethod("POST");conn.setConnectTimeout(10000);conn.setReadTimeout(20000);
    conn.setDoOutput(true);conn.setUseCaches(false);
    conn.setRequestProperty("Content-Type","application/json");
    conn.setRequestProperty("x-goog-api-key",apiKey);
@@ -250,7 +250,7 @@ public final class GeminiVectors {
   HttpURLConnection conn=null;
   try{
    conn=(HttpURLConnection)new URL(BASE).openConnection();
-   conn.setRequestMethod("GET");conn.setConnectTimeout(5000);conn.setReadTimeout(7000);
+   conn.setRequestMethod("GET");conn.setConnectTimeout(10000);conn.setReadTimeout(12000);
    conn.setUseCaches(false);conn.setRequestProperty("x-goog-api-key",apiKey);
    if(conn.getResponseCode()!=200)return null;
    ByteArrayOutputStream bytes=new ByteArrayOutputStream();
