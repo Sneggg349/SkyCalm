@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
  void glass(Button b,int tint){b.setBackground(Glass.pill(this,tint));b.setElevation(0);Motion.press(b);}
  Button primary(Button b){b.setBackground(Glass.primary(this));b.setTextColor(Glass.BG);b.setTypeface(Glass.medium(this));return b;}
  /** Text action in the accent colour: for secondary actions that do not deserve a button. */
- TextView link(String label,Runnable run){TextView t=text(label,14,ACCENT,true);t.setPadding(0,dp(10),dp(16),dp(10));t.setMinHeight(dp(48));t.setGravity(Gravity.CENTER_VERTICAL);t.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x1f8fb4ff),null,null));t.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);run.run();});return t;}
+ TextView link(String label,Runnable run){TextView t=text(label,14,ACCENT,true);t.setPadding(0,dp(10),dp(16),dp(10));t.setMinHeight(dp(48));t.setGravity(Gravity.CENTER_VERTICAL);t.setBackground(new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(Glass.light?0x1f2563eb:0x1f8fb4ff),null,null));t.setOnClickListener(v->{v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);run.run();});return t;}
  /** Line icon in a text role colour. */
  ImageView icon(int res,int color){ImageView v=new ImageView(this);v.setImageResource(res);v.setImageTintList(android.content.res.ColorStateList.valueOf(color));v.setScaleType(ImageView.ScaleType.CENTER_INSIDE);v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);return v;}
  android.graphics.drawable.Drawable touch(int radius){return Glass.ripple(this,null,radius,Glass.light?0x14111827:0x14ffffff);}

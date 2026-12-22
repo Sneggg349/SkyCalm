@@ -14,7 +14,7 @@ import java.util.List;
 final class Glass {
  // Palette: assigned by apply() from the chosen theme. Defaults are the "night" theme.
  static int BG=0xff0b0d14,DEEP=0xff07080d,SURFACE=0xff11141c,RAISED=0xff1a1e28,HAIR=0x14eef0f5,HAIR_STRONG=0x24eef0f5;
- static int INK=0xffeef0f5,MUTED=0xffa3a9b8,FAINT=0xff7a8296;
+ static int INK=0xffeef0f5,MUTED=0xffa3a9b8,FAINT=0xff8790a4;
  static int POS=0xff4cc38a,GOLD=0xfff5b94b,RED=0xfff06a6e,RED_FILL=0xffe5484d,ACCENT=0xff8fb4ff;
  static int MINT=POS,ALERT_SURFACE=0xff2a1418,ON_FILL=0x3d4cc38a,OFF_TEXT=0xff1f1400,MAP_FILL=0x14eef0f5,MAP_LINE=0x33eef0f5;
  static boolean light;
@@ -32,10 +32,10 @@ final class Glass {
  /** Switch the palette to "night", "amoled" or "light" (widgets draw their images in the widget theme). */
  static void applyKey(String t){
   light=t.equals("light");
-  if(light){BG=0xfff5f7fa;DEEP=0xffeceff4;SURFACE=0xffffffff;RAISED=0xffeceff4;HAIR=0x14111827;HAIR_STRONG=0x24111827;INK=0xff111827;MUTED=0xff4b5565;FAINT=0xff6b7487;
+  if(light){BG=0xfff5f7fa;DEEP=0xffeceff4;SURFACE=0xffffffff;RAISED=0xffeceff4;HAIR=0x14111827;HAIR_STRONG=0x24111827;INK=0xff111827;MUTED=0xff4b5565;FAINT=0xff5b6476;
    POS=0xff15803d;GOLD=0xff946200;RED=0xffc0262d;RED_FILL=0xffe5484d;ACCENT=0xff2563eb;ALERT_SURFACE=0xfffdecec;ON_FILL=0x2915803d;OFF_TEXT=0xffffffff;MAP_FILL=0x0f111827;MAP_LINE=0x33111827;
    TINT_ALERT=0x29e5484d;TINT_CALM=0x1f15803d;TINT_WARN=0x29f5b94b;}
-  else{boolean amoled=t.equals("amoled");BG=amoled?0xff000000:0xff0b0d14;DEEP=amoled?0xff000000:0xff07080d;SURFACE=amoled?0xff111216:0xff141823;RAISED=amoled?0xff1d1f25:0xff1f2431;HAIR=0x14eef0f5;HAIR_STRONG=0x24eef0f5;INK=0xffeef0f5;MUTED=0xffa3a9b8;FAINT=0xff7a8296;
+  else{boolean amoled=t.equals("amoled");BG=amoled?0xff000000:0xff0b0d14;DEEP=amoled?0xff000000:0xff07080d;SURFACE=amoled?0xff111216:0xff141823;RAISED=amoled?0xff1d1f25:0xff1f2431;HAIR=0x14eef0f5;HAIR_STRONG=0x24eef0f5;INK=0xffeef0f5;MUTED=0xffa3a9b8;FAINT=0xff8790a4;
    POS=0xff4cc38a;GOLD=0xfff5b94b;RED=0xfff06a6e;RED_FILL=0xffe5484d;ACCENT=0xff8fb4ff;ALERT_SURFACE=amoled?0xff1f0d10:0xff2a1418;ON_FILL=0x3d4cc38a;OFF_TEXT=0xff1f1400;MAP_FILL=0x14eef0f5;MAP_LINE=0x33eef0f5;
    TINT_ALERT=0x33e5484d;TINT_CALM=0x1f4cc38a;TINT_WARN=0x24f5b94b;}
   MINT=POS;TINT_SELECTED=RAISED;TOP=BG;BOTTOM=DEEP;
