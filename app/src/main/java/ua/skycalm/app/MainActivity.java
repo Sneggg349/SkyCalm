@@ -649,7 +649,7 @@ public class MainActivity extends Activity {
  void maps(){
   boolean kyiv=Place.current(this).kyiv();Repo.Overview o=Repo.overview;LinearLayout hero=card(CARD);hero.setPadding(0,dp(12),0,dp(4));
   List<MapVectors.Mark> marks=MapVectors.resolve(vectorItems(Repo.get(this),null));
-  hero.addView(new AlertMap(this,o.ids,Place.current(this).ids,o.valid()).marks(marks).animated(),new LinearLayout.LayoutParams(-1,dp(224)));
+  hero.addView(new AlertMap(this,o.ids,Place.current(this).ids,o.valid()).marks(marks).onMark(this::showMark).animated(),new LinearLayout.LayoutParams(-1,dp(224)));
   if(!marks.isEmpty()){TextView mn=text(L.s(this,R.string.feat_vec_map_note),12,FAINT,false);mn.setPadding(dp(20),dp(4),dp(20),0);hero.addView(mn);}
   if(!o.valid()){TextView old=text(L.s(this,R.string.feat_ukraine_stale),12,GOLD,false);old.setPadding(dp(20),dp(4),dp(20),0);hero.addView(old);}mapRow(hero,Maps.ALERTS);
   LinearLayout c=card(CARD);c.setPadding(0,dp(8),0,dp(8));
@@ -724,7 +724,7 @@ public class MainActivity extends Activity {
   LinearLayout c=card(CARD);LinearLayout head=row();head.addView(text(L.s(this,R.string.feat_ukraine_title),17,INK,true),new LinearLayout.LayoutParams(0,-2,1));
   if(o.checked>0){TextView age=text(L.age(this,o.checked,System.currentTimeMillis()),11,live?MUTED:GOLD,false);head.addView(age);}c.addView(head);
   List<MapVectors.Mark> marks=MapVectors.resolve(vectorItems(Repo.get(this),null));
-  AlertMap map=new AlertMap(this,o.ids,place.ids,live).marks(marks).animated();map.setOnClickListener(v->startActivity(new Intent(this,MapActivity.class)));
+  AlertMap map=new AlertMap(this,o.ids,place.ids,live).marks(marks).onMark(this::showMark).animated();map.setOnClickListener(v->startActivity(new Intent(this,MapActivity.class)));
   LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(-1,dp(192));mp.topMargin=dp(8);mp.bottomMargin=dp(8);c.addView(map,mp);
   if(!marks.isEmpty())c.addView(text(L.s(this,R.string.feat_vec_map_note),12,FAINT,false));
   if(!live){c.addView(text(L.s(this,R.string.feat_ukraine_stale),13,GOLD,false));}
@@ -1015,6 +1015,17 @@ public class MainActivity extends Activity {
   box.addView(link(L.s(this,R.string.feat_voice_install),()->{try{startActivity(new Intent("com.android.settings.TTS_SETTINGS"));}catch(Exception e){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}}));
   Voice.check(this,st->{state.setTextColor(st==Voice.READY?MINT:GOLD);state.setText(L.s(this,st==Voice.READY?R.string.feat_voice_ready:st==Voice.ONLINE?R.string.feat_voice_online:st==Voice.MISSING?R.string.feat_voice_missing:R.string.feat_voice_noengine));});
   AlertDialog d=new AlertDialog.Builder(this).setTitle(L.s(this,R.string.feat_voice_title)).setView(sc).setPositiveButton(android.R.string.ok,null).create();sheet(d);d.show();
+ }
+ void showMark(MapVectors.Mark mk){
+  LinearLayout box=column();box.setPadding(dp(22),dp(10),dp(22),dp(8));
+  String kind=L.s(this,mk.target.equals("ballistic")?R.string.feat_vec_ballistic:mk.target.equals("kab")?R.string.feat_vec_kab:mk.target.equals("drone")?R.string.feat_vec_drone:mk.target.equals("missile")?R.string.feat_vec_missile:R.string.feat_vec_target);
+  String title=mk.to.isEmpty()?kind:kind+" \u2192 "+mk.to;
+  if(mk.near){TextView nr=text(L.s(this,R.string.feat_vec_near),13,Glass.RED,true);nr.setPadding(0,0,0,dp(6));box.addView(nr);}
+  if(!mk.quote.isEmpty()){TextView q=text(mk.quote,15,INK,false);q.setLineSpacing(dp(3),1);box.addView(q);gap(box,8);}
+  box.addView(text("@"+mk.source+" \u00b7 "+L.age(this,mk.time,System.currentTimeMillis()),13,MUTED,false));
+  gap(box,6);box.addView(text(L.s(this,R.string.feat_vec_map_note),12,FAINT,false));
+  AlertDialog d=new AlertDialog.Builder(this).setTitle(title).setView(box).setPositiveButton(android.R.string.ok,null).create();
+  sheet(d);d.show();
  }
  void utilityDigestCard(){
   long now=System.currentTimeMillis();

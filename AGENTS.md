@@ -1,7 +1,8 @@
 # Тихе небо (SkyCalm): guide for AI agents
 
 Read this file first. It holds the rules and the workflow that the project has followed since version 1.0.
-Current version: **3.9 (versionCode 32)**. The change history is in `docs/changelog/CHANGELOG-*.md` (in Ukrainian).
+Current version: **5.3 (versionCode 47)**. The change history is in `docs/changelog/CHANGELOG-*.md` (in Ukrainian).
+GitHub Releases: `https://github.com/Sneggg349/SkyCalm` (public; never commit `keys/`, `outputs/`, `toolchain/`).
 
 ## What the app is
 A personal Android app for Ukraine about air-raid alerts and everyday life during the war. One place for:
@@ -35,7 +36,11 @@ app/src/main/java/ua/skycalm/app/   all code (plain Java 8, views built in code,
   MainActivity    main screen: tabs (overview, feed, home, safety, game, sources, maps), built in code
   Glass           palette and themes (applyKey/apply), cards, PowerBar/PowerGrid, Rail
   SkyScene, Skyline   the live sky over the city (state, weather, time of day, city silhouette); still(state) for widgets
-  Repo            networking, cache, Snapshot (status), sources, overview of Ukraine, weather and rates
+  Repo            networking, cache, Snapshot (status), sources, overview of Ukraine, weather and rates; faster polling/timeouts during active alerts
+  Vectors         deterministic unofficial flight-vector parser from monitoring posts (with quote evidence)
+  MapVectors      resolves vectors to (lat, lon) trajectories across all of Ukraine (cities + regions.bin stems)
+  GeminiVectors   optional user-key Gemini analysis (vectors + `near` flag, utility digest, smart duplicate grouping, auto model discovery, quote verification)
+  Updater, ApkProvider  optional manual GitHub Releases in-app updater (no AndroidX; default `Sneggg349/SkyCalm`)
   Engine, AlertData, MapAlerts, NoticePolicy, MonitorPolicy   parsing and freshness rules (covered by tests/Checks.java)
   Place, GeoIndex, GeoPicker, Regions, City   place, oblasts/hromadas, curfew, rates
   Power, PowerInfo, PowerReminder             outage schedules
@@ -76,13 +81,14 @@ A test needs a fresh `build\` (classes + unsigned.apk), so run `scripts\build.ps
 6. `scripts\release.ps1 -Version X.Y`. It must show `Certificate OK` and the right version.
 7. Commit (`git add -A; git commit`), give the APK to the owner and report briefly in Russian.
 
-## Design (state after 3.8–3.9)
-- Theme: night by default (SURFACE `#141823`, RAISED `#1f2431`), also light and amoled; cards with radius 20 and no outline in dark themes; one accent; Onest font.
-- The memorable element is the live sky with the city silhouette (SkyScene). Red during an alert, fog when there is no data. Everything else is quiet.
+## Design (state after 4.0–5.3)
+- Theme: night by default (SURFACE `#141823`, RAISED `#1f2431`), also light and amoled; cards with radius 20 and no outline in dark themes; unified 12dp controls; one accent; Onest font.
+- The memorable element is the live sky with the city silhouette (`SkyScene`): synced to display refresh during alert/rain/snow/transitions, resting on a calm clear day, soft moon/sun glow, cropped widget sky panels keep moon in open sky.
+- `Glass.Orb` alert ring pulses via `postInvalidateOnAnimation()` with `Motion.ease`.
+- `AlertMap`: live unofficial dashed threat trajectories with contrasting backing and pill badges (`БпЛА`, `Р`, `Б`, `КАБ`) adapted for `night`/`light`/`amoled`, plus interactive tap sheet with source quote.
 - Icons: Lucide, 16–18dp, stroke 1.5, the colour of the text. No emoji in the interface.
-- Widgets (3.9): the sky picture plus a short status, a day line for power, the "Укриття поруч" button during an alert. Bitmaps are kept small (≤1000 px) and cached (`Widgets.sky`).
+- Widgets: the sky picture plus a short status, text shadows over sky, a day line for power, the "Укриття поруч" button during an alert, clean "Немає даних" header when power schedule is unavailable. Bitmaps are kept small (≤1000 px) and cached (`Widgets.sky`).
 
 ## Known limits and ideas
 - Nothing is tested on a real phone automatically; the owner checks by hand.
-- The "Про тривогу телефон не повідомить" banner also shows when voice is on (a small inaccuracy).
-- Ideas offered but not chosen: an alert-readiness check screen, own shelters, several places, monthly statistics, own push server.
+- Ideas offered but not chosen: an alert-readiness check screen, own shelters, several places, monthly statistics, own push server, GPS auto-switch prompt when travelling.

@@ -8,12 +8,12 @@ import java.util.*;
  */
 public final class MapVectors {
  public static final class Mark {
-  public final String target, label, source;
+  public final String target, label, source, to, quote;
   public final double fromLat, fromLon, toLat, toLon;
   public final boolean hasOrigin, near;
   public final long time;
-  Mark(String target,String label,String source,double fromLat,double fromLon,double toLat,double toLon,boolean hasOrigin,boolean near,long time){
-   this.target=target;this.label=label;this.source=source;
+  Mark(String target,String label,String source,String to,String quote,double fromLat,double fromLon,double toLat,double toLon,boolean hasOrigin,boolean near,long time){
+   this.target=target;this.label=label;this.source=source;this.to=to==null?"":to;this.quote=quote==null?"":quote;
    this.fromLat=fromLat;this.fromLon=fromLon;this.toLat=toLat;this.toLon=toLon;
    this.hasOrigin=hasOrigin;this.near=near;this.time=time;
   }
@@ -73,7 +73,7 @@ public final class MapVectors {
     hasOrigin=true;
    }
    String lbl=shortLabel(it.target);
-   out.add(new Mark(it.target,lbl,it.source,fromLat,fromLon,dst[0],dst[1],hasOrigin,it.near,it.time));
+   out.add(new Mark(it.target,lbl,it.source,it.to,it.quote,fromLat,fromLon,dst[0],dst[1],hasOrigin,it.near,it.time));
   }
   return out;
  }

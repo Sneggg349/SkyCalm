@@ -43,12 +43,52 @@ final class AlertMap extends View {
  final Paint fill=new Paint(Paint.ANTI_ALIAS_FLAG),line=new Paint(Paint.ANTI_ALIAS_FLAG),badge=new Paint(Paint.ANTI_ALIAS_FLAG),labelP=new Paint(Paint.ANTI_ALIAS_FLAG);
  private final Map<String,Path> cache=new HashMap<>();private float scale,ox,oy;
  private List<MapVectors.Mark> marks=Collections.emptyList();
+ interface MarkListener { void onMark(MapVectors.Mark mark); }
+ private MarkListener markListener;
+ private float[][] hitBoxes=new float[0][];
  private DashPathEffect dash;private final Path arrow=new Path();private final RectF pill=new RectF();
  AlertMap(Context c,Set<String> alerts,List<String> place,boolean live){super(c);this.alerts=alerts;this.place=place;this.live=live;line.setStyle(Paint.Style.STROKE);line.setStrokeJoin(Paint.Join.ROUND);
   labelP.setTextAlign(Paint.Align.CENTER);labelP.setTypeface(Glass.medium(c));
   if(shapes==null)load(c,this::invalidate);}
  /** Optional unofficial trajectory markers overlaid on the map (widgets never call this). */
- AlertMap marks(List<MapVectors.Mark> list){marks=list==null?Collections.emptyList():list;return this;}
+ AlertMap marks(List<MapVectors.Mark> list){marks=list==null?Collections.emptyList():list;hitBoxes=new float[marks.size()][4];return this;}
+ AlertMap onMark(MarkListener l){markListener=l;return this;}
+ /** Returns the marker closest to (x, y) within a comfortable 28dp touch target, or null. */
+ MapVectors.Mark hitMark(float x,float y){
+  if(marks.isEmpty())return null;
+  float d=getResources().getDisplayMetrics().density,max=28*d;
+  int best=-1;float bestD=max;
+  for(int i=0;i<marks.size();i++){
+   MapVectors.Mark mk=marks.get(i);
+   float tx=mx(mk.toLon),ty=my(mk.toLat);
+   float dt=(float)Math.hypot(x-tx,y-ty);
+   if(dt<bestD){bestD=dt;best=i;}
+   if(mk.hasOrigin){
+    float fx=mx(mk.fromLon),fy=my(mk.fromLat);
+    float ds=distToSeg(x,y,fx,fy,tx,ty);
+    if(ds<bestD){bestD=ds;best=i;}
+   }
+  }
+  return best>=0?marks.get(best):null;
+ }
+ private static float distToSeg(float px,float py,float ax,float ay,float bx,float by){
+  float dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;
+  if(l2<=0.01f)return (float)Math.hypot(px-ax,py-ay);
+  float t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/l2));
+  return (float)Math.hypot(px-(ax+t*dx),py-(ay+t*dy));
+ }
+ @Override public boolean onTouchEvent(android.view.MotionEvent e){
+  if(markListener!=null&&!marks.isEmpty()){
+   if(e.getAction()==android.view.MotionEvent.ACTION_DOWN)return true;
+   if(e.getAction()==android.view.MotionEvent.ACTION_UP){
+    MapVectors.Mark hit=hitMark(e.getX(),e.getY());
+    if(hit!=null){performClick();markListener.onMark(hit);return true;}
+    performClick();return true;
+   }
+  }
+  return super.onTouchEvent(e);
+ }
+ @Override public boolean performClick(){return super.performClick();}
  @Override protected void onSizeChanged(int w,int h,int ow,int oh){cache.clear();float mapW=(40.4f-LON0)*K,mapH=LAT1-44.1f;scale=Math.min(w/mapW,h/mapH);ox=(w-mapW*scale)/2;oy=(h-mapH*scale)/2;}
  private boolean animated;
  /** Alerted territories fade in from west to east when first seen; a new alert fades in when it appears. Widgets stay static. */
@@ -72,43 +112,51 @@ final class AlertMap extends View {
   boolean pulse=animated&&Motion.on();
   float k=pulse?(android.os.SystemClock.uptimeMillis()%1600)/1600f:0.35f;
   labelP.setTextSize(9.5f*d);
+  // Pass 1: trajectories, origin dots, arrowheads and pulsing destination markers.
   for(MapVectors.Mark mk:marks){
    float tx=mx(mk.toLon),ty=my(mk.toLat);
    boolean urgent="ballistic".equals(mk.target)||mk.near;
-   int col=urgent?0xffff6b6e:0xffffc247;
+   int col=Glass.light?(urgent?0xffc0262d:0xffb45309):(urgent?0xffff6b6e:0xffffc247);
+   int backing=Glass.light?0xccffffff:0x990b0d14;
    int rgb=col&0x00ffffff;
    if(mk.hasOrigin){
     float fx=mx(mk.fromLon),fy=my(mk.fromLat);
     float dx=tx-fx,dy=ty-fy,len=(float)Math.hypot(dx,dy);
     if(len>10*d){
-     // Subtle dashed trajectory line with faint dark backing so it pops over red oblasts.
-     line.setPathEffect(dash);line.setStrokeWidth(3.0f*d);line.setColor(0x800b0d14);
+     line.setPathEffect(dash);line.setStrokeWidth(3.2f*d);line.setColor(backing);
      c.drawLine(fx,fy,tx,ty,line);
-     line.setStrokeWidth(1.8f*d);line.setColor(col);
+     line.setStrokeWidth(1.9f*d);line.setColor(col);
      c.drawLine(fx,fy,tx,ty,line);line.setPathEffect(null);
-     // Origin dot.
-     fill.setColor(0xaa0b0d14);c.drawCircle(fx,fy,3.6f*d,fill);
-     fill.setColor(col);c.drawCircle(fx,fy,2.4f*d,fill);
-     // Crisp arrowhead pointing at destination.
+     fill.setColor(backing);c.drawCircle(fx,fy,3.8f*d,fill);
+     fill.setColor(col);c.drawCircle(fx,fy,2.5f*d,fill);
      float ux=dx/len,uy=dy/len,ah=7.5f*d,aw=4.2f*d;
      float bx=tx-ux*ah,by=ty-uy*ah;
      arrow.rewind();arrow.moveTo(tx,ty);arrow.lineTo(bx-uy*aw,by+ux*aw);arrow.lineTo(bx+uy*aw,by-ux*aw);arrow.close();
      fill.setColor(col);c.drawPath(arrow,fill);
-     // Compact badge at midpoint when space allows.
-     if(!mk.label.isEmpty()&&len>18*d){
-      float midX=(fx+tx)/2f,midY=(fy+ty)/2f-9*d;
-      float tw=labelP.measureText(mk.label);
-      pill.set(midX-tw/2-5*d,midY-8*d,midX+tw/2+5*d,midY+4.5f*d);
-      badge.setColor(0xcc0b0d14);c.drawRoundRect(pill,6*d,6*d,badge);
-      badge.setStyle(Paint.Style.STROKE);badge.setStrokeWidth(Math.max(1f,.8f*d));badge.setColor(rgb|0x88000000);c.drawRoundRect(pill,6*d,6*d,badge);badge.setStyle(Paint.Style.FILL);
-      labelP.setColor(col);c.drawText(mk.label,midX,midY+1.5f*d,labelP);
-     }
     }
    }
-   // Pulsing destination marker.
    fill.setColor(rgb|((Math.round(0x88*(1-k)))<<24));
    c.drawCircle(tx,ty,(4+9*Motion.ease(k))*d,fill);
    fill.setColor(col);c.drawCircle(tx,ty,3.2f*d,fill);
+  }
+  // Pass 2: crisp pill badges on top so pulsing rings never cover labels.
+  for(MapVectors.Mark mk:marks){
+   if(mk.label.isEmpty()||!mk.hasOrigin)continue;
+   float tx=mx(mk.toLon),ty=my(mk.toLat),fx=mx(mk.fromLon),fy=my(mk.fromLat);
+   float dx=tx-fx,dy=ty-fy,len=(float)Math.hypot(dx,dy);
+   if(len<=18*d)continue;
+   boolean urgent="ballistic".equals(mk.target)||mk.near;
+   int col=Glass.light?(urgent?0xffc0262d:0xffb45309):(urgent?0xffff6b6e:0xffffc247);
+   int pillBg=Glass.light?0xf2ffffff:0xcc0b0d14;
+   int rgb=col&0x00ffffff;
+   float tw=labelP.measureText(mk.label);
+   boolean vertical=Math.abs(dy)>Math.abs(dx)*1.5f;
+   float midX=(fx+tx)/2f+(vertical?tw/2+11*d:0);
+   float midY=(fy+ty)/2f+(vertical?2*d:-9*d);
+   pill.set(midX-tw/2-5*d,midY-8*d,midX+tw/2+5*d,midY+4.5f*d);
+   badge.setColor(pillBg);c.drawRoundRect(pill,6*d,6*d,badge);
+   badge.setStyle(Paint.Style.STROKE);badge.setStrokeWidth(Math.max(1f,.9f*d));badge.setColor(rgb|0xaa000000);c.drawRoundRect(pill,6*d,6*d,badge);badge.setStyle(Paint.Style.FILL);
+   labelP.setColor(col);c.drawText(mk.label,midX,midY+1.5f*d,labelP);
   }
   if(pulse&&Motion.seen(this))postInvalidateOnAnimation();
  }
