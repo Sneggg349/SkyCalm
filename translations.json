@@ -2328,6 +2328,114 @@
     "en": "New game"
   },
   {
+    "id": "feat_game_rate",
+    "uk": "Темп",
+    "ru": "Темп",
+    "en": "Rate"
+  },
+  {
+    "id": "feat_game_dmg",
+    "uk": "Шкода",
+    "ru": "Урон",
+    "en": "Damage"
+  },
+  {
+    "id": "feat_game_tur",
+    "uk": "Турель",
+    "ru": "Турель",
+    "en": "Turret"
+  },
+  {
+    "id": "feat_game_asam",
+    "uk": "А-ЗРК",
+    "ru": "А-ЗРК",
+    "en": "A-SAM"
+  },
+  {
+    "id": "feat_game_ew_upg",
+    "uk": "РЕБ+",
+    "ru": "РЭБ+",
+    "en": "EW+"
+  },
+  {
+    "id": "feat_game_hp",
+    "uk": "+1 HP",
+    "ru": "+1 HP",
+    "en": "+1 HP"
+  },
+  {
+    "id": "feat_game_max",
+    "uk": "МАКС",
+    "ru": "МАКС",
+    "en": "MAX"
+  },
+  {
+    "id": "feat_game_od",
+    "uk": "ФОРСАЖ",
+    "ru": "ФОРСАЖ",
+    "en": "OD"
+  },
+  {
+    "id": "feat_game_jammed",
+    "uk": "ГЛУШІННЯ",
+    "ru": "ГЛУШЕНИЕ",
+    "en": "JAMMED"
+  },
+  {
+    "id": "feat_game_shield_break",
+    "uk": "ЩИТ ЗБИТО!",
+    "ru": "ЩИТ СБИТ!",
+    "en": "SHIELD BREAK!"
+  },
+  {
+    "id": "feat_game_ew_break",
+    "uk": "РЕБ ПРОБИВ!",
+    "ru": "РЭБ ПРОБИЛ!",
+    "en": "EW BREAK!"
+  },
+  {
+    "id": "feat_game_crit",
+    "uk": "КРИТ ×2",
+    "ru": "КРИТ ×2",
+    "en": "CRIT ×2"
+  },
+  {
+    "id": "feat_game_gold",
+    "uk": "БОНУС",
+    "ru": "БОНУС",
+    "en": "GOLD"
+  },
+  {
+    "id": "feat_game_deploy",
+    "uk": "ДЕСАНТ!",
+    "ru": "ДЕСАНТ!",
+    "en": "DEPLOY!"
+  },
+  {
+    "id": "feat_game_boss",
+    "uk": "БОС",
+    "ru": "БОСС",
+    "en": "BOSS"
+  },
+  {
+    "id": "feat_game_superboss",
+    "uk": "СУПЕРБОС",
+    "ru": "СУПЕРБОСС",
+    "en": "SUPERBOSS"
+  },
+  {
+    "id": "feat_game_rush",
+    "uk": "НАЛЬОТ",
+    "ru": "НАЛЁТ",
+    "en": "RUSH"
+  },
+  {
+    "id": "feat_game_drop",
+    "uk": "ПРИПАСИ",
+    "ru": "ПРИПАСЫ",
+    "en": "SUPPLY"
+  },
+  {
     "id": "feat_curfew_title",
     "uk": "Комендантська година",
     "ru": "Комендантский час",
