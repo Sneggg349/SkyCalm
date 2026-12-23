@@ -32,7 +32,48 @@ public final class Repo {
   public String provider(Context c){return placeKey.equals("31")&&!via.equals("map")?L.s(c,R.string.ui_032):L.s(c,R.string.geo_map_source);} public String shortCause(Context c){return causes.isEmpty()?provider(c):L.causes(c,causes);}
  }
  public static android.content.SharedPreferences prefs(Context c){return c.getSharedPreferences("sky",Context.MODE_PRIVATE);}
- public static String[] channels(Context c){String own=prefs(c).getString("channels","");Place p=Place.current(c);return own.isEmpty()||own.equals(String.join(",",Engine.DEFAULT_CHANNELS))?Local.channels(p.ids,p.stateId):own.split(",");}
+ public static final int MAX_CHANNELS=8;
+ public static String[] baseChannels(Context c){String own=prefs(c).getString("channels","");Place p=Place.current(c);return own.isEmpty()||own.equals(String.join(",",Engine.DEFAULT_CHANNELS))?Local.channels(p.ids,p.stateId):own.split(",");}
+ public static List<String> extraChannels(Context c){
+  String raw=prefs(c).getString("extraChannels:"+Place.current(c).key,"");
+  List<String> out=new ArrayList<>();if(raw.isEmpty())return out;
+  for(String x:raw.split(",")){String t=x.trim();if(!t.isEmpty())out.add(t);}
+  return out;
+ }
+ public static boolean isExtraChannel(Context c,String name){
+  for(String x:extraChannels(c))if(x.equalsIgnoreCase(name))return true;
+  return false;
+ }
+ public static boolean hasCustomChannels(Context c){
+  return !prefs(c).getString("channels","").isEmpty()||!extraChannels(c).isEmpty();
+ }
+ public static String[] channels(Context c){
+  List<String> out=new ArrayList<>();Set<String> seen=new HashSet<>();
+  for(String x:baseChannels(c)){String t=x.trim();if(!t.isEmpty()&&seen.add(t.toLowerCase(Locale.ROOT)))out.add(t);}
+  for(String x:extraChannels(c)){String t=x.trim();if(!t.isEmpty()&&out.size()<MAX_CHANNELS&&seen.add(t.toLowerCase(Locale.ROOT)))out.add(t);}
+  return out.toArray(new String[0]);
+ }
+ public static void addExtraChannel(Context c,String name){
+  List<String> extras=extraChannels(c);
+  for(String cur:channels(c))if(cur.equalsIgnoreCase(name))throw new IllegalArgumentException(L.s(c,R.string.feat_ch_dup));
+  if(channels(c).length>=MAX_CHANNELS)throw new IllegalArgumentException(L.s(c,R.string.feat_ch_limit));
+  extras.add(name);
+  prefs(c).edit().putString("extraChannels:"+Place.current(c).key,String.join(",",extras)).apply();
+ }
+ public static void removeExtraChannel(Context c,String name){
+  List<String> extras=extraChannels(c);
+  extras.removeIf(x->x.equalsIgnoreCase(name));
+  String key="extraChannels:"+Place.current(c).key;
+  if(extras.isEmpty())prefs(c).edit().remove(key).apply();else prefs(c).edit().putString(key,String.join(",",extras)).apply();
+ }
+ public static void resetChannels(Context c){
+  prefs(c).edit().remove("channels").remove("extraChannels:"+Place.current(c).key).apply();
+ }
+ /** Checks whether a public Telegram channel is reachable and contains readable text posts. Returns null on OK. */
+ public static String testChannel(String name){
+  try{Response r=http("https://t.me/s/"+name);List<Engine.Post> pp=Engine.parse(name,r.body);if(pp.isEmpty())return "Нет доступных текстовых постов / канал закрыт";return null;}
+  catch(Exception e){return e.getMessage()==null?e.getClass().getSimpleName():e.getMessage();}
+ }
  public static int interval(Context c){Snapshot s=get(c);boolean kyiv=Place.current(c).kyiv();int want=prefs(c).getInt("interval",30);
   if(prefs(c).getBoolean("turbo",true)&&s.valid()&&s.state==1)want=Math.min(want,s.causes.contains("ballistic")?5:kyiv?10:15);
   // Danger-near-you checks: monitoring channels every 5 s during an alert; with early warning on, at least every 10 s in Kyiv.

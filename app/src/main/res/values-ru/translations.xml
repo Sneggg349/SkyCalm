@@ -405,6 +405,17 @@
   <string name="feat_game_superboss">"СУПЕРБОСС"</string>
   <string name="feat_game_rush">"НАЛЁТ"</string>
   <string name="feat_game_drop">"ПРИПАСЫ"</string>
+  <string name="feat_ch_add">"Добавить канал"</string>
+  <string name="feat_ch_add_help">"Публичный Telegram-канал (@name или ссылка t.me/name). Добавляется для текущего места только как мониторинг и не меняет официальный статус тревоги."</string>
+  <string name="feat_ch_check_add">"Проверить и добавить"</string>
+  <string name="feat_ch_checking">"Проверяю канал…"</string>
+  <string name="feat_ch_added">"Канал добавлен"</string>
+  <string name="feat_ch_remove">"Удалить"</string>
+  <string name="feat_ch_reset">"Сбросить к авто"</string>
+  <string name="feat_ch_custom">"Добавлено вами"</string>
+  <string name="feat_ch_dup">"Этот канал уже есть в списке"</string>
+  <string name="feat_ch_limit">"Максимум 8 каналов для одного места"</string>
+  <string name="feat_ch_hint">"@канал или https://t.me/канал"</string>
   <string name="feat_curfew_title">"Комендантский час"</string>
   <string name="feat_curfew_until">"Начнётся через %1$s"</string>
   <string name="feat_curfew_on">"Идёт, закончится через %1$s"</string>

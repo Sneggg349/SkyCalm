@@ -2436,6 +2436,72 @@
     "en": "SUPPLY"
   },
   {
+    "id": "feat_ch_add",
+    "uk": "Додати канал",
+    "ru": "Добавить канал",
+    "en": "Add channel"
+  },
+  {
+    "id": "feat_ch_add_help",
+    "uk": "Публічний Telegram-канал (@name або посилання t.me/name). Додається для поточного місця лише як моніторинг і не змінює офіційний статус тривоги.",
+    "ru": "Публичный Telegram-канал (@name или ссылка t.me/name). Добавляется для текущего места только как мониторинг и не меняет официальный статус тревоги.",
+    "en": "Public Telegram channel (@name or t.me/name link). Added for the current place as monitoring only and never changes the official alert status."
+  },
+  {
+    "id": "feat_ch_check_add",
+    "uk": "Перевірити й додати",
+    "ru": "Проверить и добавить",
+    "en": "Check & add"
+  },
+  {
+    "id": "feat_ch_checking",
+    "uk": "Перевіряю канал…",
+    "ru": "Проверяю канал…",
+    "en": "Checking channel…"
+  },
+  {
+    "id": "feat_ch_added",
+    "uk": "Канал додано",
+    "ru": "Канал добавлен",
+    "en": "Channel added"
+  },
+  {
+    "id": "feat_ch_remove",
+    "uk": "Видалити",
+    "ru": "Удалить",
+    "en": "Remove"
+  },
+  {
+    "id": "feat_ch_reset",
+    "uk": "Скинути до авто",
+    "ru": "Сбросить к авто",
+    "en": "Reset to auto"
+  },
+  {
+    "id": "feat_ch_custom",
+    "uk": "Додано вами",
+    "ru": "Добавлено вами",
+    "en": "Added by you"
+  },
+  {
+    "id": "feat_ch_dup",
+    "uk": "Цей канал уже є у списку",
+    "ru": "Этот канал уже есть в списке",
+    "en": "This channel is already in the list"
+  },
+  {
+    "id": "feat_ch_limit",
+    "uk": "Максимум 8 каналів для одного місця",
+    "ru": "Максимум 8 каналов для одного места",
+    "en": "Maximum 8 channels per place"
+  },
+  {
+    "id": "feat_ch_hint",
+    "uk": "@канал або https://t.me/канал",
+    "ru": "@канал или https://t.me/канал",
+    "en": "@channel or https://t.me/channel"
+  },
+  {
     "id": "feat_curfew_title",
     "uk": "Комендантська година",
     "ru": "Комендантский час",

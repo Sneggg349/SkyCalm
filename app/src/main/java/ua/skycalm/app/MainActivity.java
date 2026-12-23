@@ -794,13 +794,18 @@ public class MainActivity extends Activity {
  Repo.Source findSource(Repo.Snapshot s,String name){for(Repo.Source a:s.sources)if(a.name.equals(name))return a;return null;}
  void sources(Repo.Snapshot s){
   LinearLayout official=card(CARD);official.addView(text(s.provider(this),21,INK,true));official.addView(text(Place.current(this).area(),13,MUTED,false));official.addView(text(s.title(MainActivity.this)+L.s(MainActivity.this,R.string.ui_009)+L.clock(MainActivity.this,s.checked),14,s.valid()?MINT:GOLD,false));official.addView(link(L.s(MainActivity.this,R.string.ui_020),()->open(Place.current(this).kyiv()?"https://kyiv.digital/open-api/docs/air-alert.html":"https://map.ukrainealarm.com/")));
-  for(String name:Repo.channels(this)){Repo.Source src=findSource(s,name);LinearLayout c=card(CARD);c.addView(text("@"+name,18,INK,true));c.addView(text(L.s(MainActivity.this,kind(name)),11,MUTED,false));
+  for(String name:Repo.channels(this)){Repo.Source src=findSource(s,name);boolean extra=Repo.isExtraChannel(this,name);LinearLayout c=card(CARD);c.addView(text("@"+name,18,INK,true));c.addView(text(L.s(MainActivity.this,kind(name))+(extra?" \u00b7 "+L.s(MainActivity.this,R.string.feat_ch_custom):""),11,extra?MINT:MUTED,false));
    if(src==null)c.addView(text(L.s(MainActivity.this,R.string.ui_021),13,GOLD,false));else{
     c.addView(text(src.error.isEmpty()?L.s(MainActivity.this,R.string.ui_096)+L.clock(MainActivity.this,src.checked):L.error(this,src.error),12,src.error.isEmpty()?MUTED:GOLD,false));
     c.addView(text(L.s(MainActivity.this,R.string.ui_071)+L.clock(MainActivity.this,src.lastPost),12,MUTED,false));
     c.addView(text(L.age(MainActivity.this,src.lastPost,System.currentTimeMillis()),12,MUTED,false));
-   }c.addView(link(L.s(MainActivity.this,R.string.ui_060),()->open("https://t.me/"+name)));
+   }
+   ViewGroup row=links();row.addView(link(L.s(MainActivity.this,R.string.ui_060),()->open("https://t.me/"+name)));
+   if(extra)row.addView(link(L.s(MainActivity.this,R.string.feat_ch_remove),()->{Repo.removeExtraChannel(this,name);Repo.refresh(this,()->{if(visible)render();});}));
+   c.addView(row);
   }
+  LinearLayout addCard=card(CARD);addCard.addView(button("+ "+L.s(this,R.string.feat_ch_add),this::addChannelDialog));
+  if(Repo.hasCustomChannels(this))addCard.addView(link(L.s(this,R.string.feat_ch_reset),()->{Repo.resetChannels(this);Repo.refresh(this,()->{if(visible)render();});}));
   LinearLayout google=card(CARD);google.addView(text(L.s(MainActivity.this,R.string.ui_053),18,INK,true));google.addView(text(L.s(MainActivity.this,R.string.ui_079),13,MUTED,false));google.addView(button(L.s(MainActivity.this,R.string.ui_037),()->{try{startActivity(new Intent("android.settings.SAFETY_EMERGENCY_SETTINGS"));}catch(Exception e){startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));}}));
   google.addView(link(L.s(MainActivity.this,R.string.ui_047),()->open("https://blog.google/company-news/inside-google/company-announcements/helping-ukraine/")));
   LinearLayout note=card(CARD);note.addView(text(L.s(this,R.string.ui_095),16,INK,true));note.addView(text(L.s(this,R.string.ui_072),14,MUTED,false));note.addView(text(L.s(this,R.string.ui_017),14,MUTED,false));
@@ -981,7 +986,7 @@ public class MainActivity extends Activity {
   setting(list,R.string.ui_154,new String[]{"Українська","Русский","English"}[L.code(this).equals("ru")?1:L.code(this).equals("en")?2:0],MUTED,this::languageSettings);
   setting(list,R.string.feat_set_widget,L.s(this,R.string.ui_066),MUTED,this::widgetSettings);
   setting(list,R.string.feat_set_background,monitored()?String.format(Locale.ROOT,L.s(this,R.string.feat_set_every),every(Repo.prefs(this).getInt("interval",30))):MonitorService.enabled(this)?MonitorService.mode(this):L.s(this,R.string.feat_set_rare),monitored()?MUTED:GOLD,this::backgroundSettings);
-  setting(list,R.string.feat_set_channels,L.s(this,Repo.prefs(this).getString("channels","").isEmpty()?R.string.feat_set_auto:R.string.feat_set_own),MUTED,this::channelSettings);
+  setting(list,R.string.feat_set_channels,L.s(this,Repo.hasCustomChannels(this)?R.string.feat_set_own:R.string.feat_set_auto),MUTED,this::channelSettings);
   setting(list,R.string.feat_sources_open,L.s(this,R.string.feat_sources_state),MUTED,()->{tab=5;d.dismiss();});
  }
  String every(int sec){return sec==60?L.s(this,R.string.ui_011):sec+L.s(this,R.string.ui_006);}
@@ -1123,11 +1128,45 @@ public class MainActivity extends Activity {
    .setNegativeButton(L.s(this,R.string.ui_062),null).create();
   sheet(d);d.show();
  }
+ void addChannelDialog(){
+  LinearLayout box=column();box.setPadding(dp(20),dp(8),dp(20),dp(8));
+  box.addView(text(L.s(this,R.string.feat_ch_add_help),13,MUTED,false));
+  EditText input=new EditText(this);input.setSingleLine(true);input.setHint(L.s(this,R.string.feat_ch_hint));
+  input.setTextColor(INK);input.setHintTextColor(FAINT);input.setTextSize(15);input.setMinHeight(dp(48));
+  input.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+  box.addView(input);
+  TextView status=text("",12,MUTED,false);box.addView(status);
+  AlertDialog dialog=new AlertDialog.Builder(this).setTitle(L.s(this,R.string.feat_ch_add)).setView(box).setPositiveButton(L.s(this,R.string.feat_ch_check_add),null).setNegativeButton(L.s(this,R.string.ui_062),null).create();
+  dialog.setOnShowListener(d->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+   final String name;
+   try{name=Engine.channel(input.getText().toString());
+    for(String cur:Repo.channels(this))if(cur.equalsIgnoreCase(name))throw new IllegalArgumentException(L.s(this,R.string.feat_ch_dup));
+    if(Repo.channels(this).length>=Repo.MAX_CHANNELS)throw new IllegalArgumentException(L.s(this,R.string.feat_ch_limit));
+   }catch(Exception e){status.setTextColor(GOLD);status.setText(L.error(this,e.getMessage()));return;}
+   v.setEnabled(false);status.setTextColor(MUTED);status.setText(L.s(this,R.string.feat_ch_checking));
+   new Thread(()->{
+    String err=Repo.testChannel(name);
+    runOnUiThread(()->{
+     if(isFinishing()||!dialog.isShowing())return;
+     v.setEnabled(true);
+     if(err!=null){status.setTextColor(GOLD);status.setText(L.error(this,err));return;}
+     try{Repo.addExtraChannel(this,name);Toast.makeText(this,L.s(this,R.string.feat_ch_added)+": @"+name,Toast.LENGTH_SHORT).show();dialog.dismiss();Repo.refresh(this,()->{if(visible)render();});}
+     catch(Exception e){status.setTextColor(GOLD);status.setText(L.error(this,e.getMessage()));}
+    });
+   }).start();
+  }));
+  sheet(dialog);dialog.show();
+ }
  void channelSettings(){
-  LinearLayout box=column();box.setPadding(dp(20),dp(8),dp(20),dp(8));box.addView(text(L.s(this,R.string.feat_channels_help),14,MUTED,false));EditText[] fields=new EditText[4];String[] names=Repo.channels(this);
+  LinearLayout box=column();box.setPadding(dp(20),dp(8),dp(20),dp(8));box.addView(text(L.s(this,R.string.feat_channels_help),14,MUTED,false));EditText[] fields=new EditText[4];String[] names=Repo.baseChannels(this);
   for(int i=0;i<4;i++){fields[i]=new EditText(this);fields[i].setSingleLine(true);fields[i].setText(i<names.length?names[i]:"");fields[i].setTextColor(INK);fields[i].setTextSize(15);fields[i].setMinHeight(dp(48));fields[i].setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);box.addView(fields[i]);}
+  List<String> extras=Repo.extraChannels(this);
+  if(!extras.isEmpty()){
+   box.addView(text(L.s(this,R.string.feat_ch_custom)+": @"+String.join(", @",extras),12,MINT,false));
+  }
+  box.addView(button("+ "+L.s(this,R.string.feat_ch_add),this::addChannelDialog));
   ScrollView sc=new ScrollView(this);sc.addView(box);
-  AlertDialog dialog=new AlertDialog.Builder(this).setTitle(L.s(this,R.string.feat_set_channels)).setView(sc).setPositiveButton(L.s(this,R.string.ui_092),null).setNegativeButton(L.s(this,R.string.ui_062),null).create();
+  AlertDialog dialog=new AlertDialog.Builder(this).setTitle(L.s(this,R.string.feat_set_channels)).setView(sc).setPositiveButton(L.s(this,R.string.ui_092),null).setNeutralButton(L.s(this,R.string.feat_ch_reset),(d,w)->{Repo.resetChannels(this);Repo.refresh(this,()->{if(visible)render();});}).setNegativeButton(L.s(this,R.string.ui_062),null).create();
   dialog.setOnShowListener(d->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{try{
    List<String> updated=new ArrayList<>();Set<String> unique=new HashSet<>();for(int i=0;i<4;i++){if(fields[i].getText().toString().trim().isEmpty())continue;updated.add(Engine.channel(fields[i].getText().toString()));if(!unique.add(updated.get(updated.size()-1).toLowerCase(Locale.ROOT)))throw new IllegalArgumentException(L.s(this,R.string.ui_110));}
    Repo.prefs(this).edit().putString("channels",updated.equals(Arrays.asList(Local.channels(Place.current(this).ids,Place.current(this).stateId)))?"":String.join(",",updated)).apply();
