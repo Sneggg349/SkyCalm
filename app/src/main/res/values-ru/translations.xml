@@ -386,6 +386,7 @@
   <string name="feat_bag_mark">"Проверено сегодня"</string>
   <string name="feat_game_ew">"РЭБ"</string>
   <string name="feat_game_sam">"ЗРК"</string>
+  <string name="feat_game_restart">"Новая игра"</string>
   <string name="feat_curfew_title">"Комендантский час"</string>
   <string name="feat_curfew_until">"Начнётся через %1$s"</string>
   <string name="feat_curfew_on">"Идёт, закончится через %1$s"</string>

@@ -28,7 +28,7 @@ final class Ppo extends View {
  static final class Smoke {float x,y,r,vx,vy,life,max;}
  static final class Popup {float x,y,life,max;String text;int color;}
 
- final Host host;final String[] txt; // title, hint, gameOver, score, best, wave, overheat, alertTitle, alertBody, shelter, resume, pausedHint, ew, sam
+ final Host host;final String[] txt; // title, hint, gameOver, score, best, wave, overheat, alertTitle, alertBody, shelter, resume, pausedHint, ew, sam, restart
  final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG),t=new Paint(Paint.ANTI_ALIAS_FLAG);
  final Random rnd=new Random();
  final List<Drone> drones=new ArrayList<>();final List<Bullet> bullets=new ArrayList<>();final List<Spark> sparks=new ArrayList<>();
@@ -41,10 +41,10 @@ final class Ppo extends View {
  float ew,samCharge,odCharge,overdrive,beam=-1.2f;
  float skyTopR=6,skyTopG=8,skyTopB=18,skyBotR=23,skyBotG=34,skyBotB=56,nightAmt=1f;
  boolean firing,cooling,bossWave,rushWave,jammedByEnemy;long last;
- final float d;RectF btnShelter=new RectF(),btnResume=new RectF();
+ final float d;RectF btnShelter=new RectF(),btnResume=new RectF(),btnRestart=new RectF();
  final android.content.SharedPreferences prefs;
  Sfx sfx;boolean sound;int ewCharges=1,combo;final List<Sam> sams=new ArrayList<>();
- final RectF btnEw=new RectF(),btnSam=new RectF(),btnOd=new RectF(),btnSound=new RectF();
+ final RectF btnEw=new RectF(),btnSam=new RectF(),btnOd=new RectF(),btnSound=new RectF(),btnPause=new RectF();
  final RectF btnRate=new RectF(),btnDmg=new RectF(),btnAuto=new RectF(),btnAutoSam=new RectF(),btnEwUpg=new RectF(),btnRepair=new RectF();
 
  // Sky palettes: 0 night, 1 dawn, 2 day, 3 dusk
@@ -432,7 +432,7 @@ final class Ppo extends View {
  }
  void drawButtons(Canvas c,float w,float h){
   float bw=70*d,bh=36*d,y=h-road()-bh-46*d;
-  btnEw.set(12*d,y,12*d+bw,y+bh);btnSam.set(w-12*d-bw,y,w-12*d,y+bh);btnSound.set(w/2-18*d,12*d,w/2+18*d,38*d);
+  btnEw.set(12*d,y,12*d+bw,y+bh);btnSam.set(w-12*d-bw,y,w-12*d,y+bh);btnSound.set(w/2-38*d,12*d,w/2-2*d,38*d);btnPause.set(w/2+2*d,12*d,w/2+38*d,38*d);
   btnOd.set(w/2-40*d,42*d,w/2+40*d,66*d);
   boolean ewOk=ewCharges>0&&ew<=0;p.setColor(ewOk?0xe61a1e28:0x991a1e28);c.drawRoundRect(btnEw,12*d,12*d,p);
   p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1.5f*d);p.setColor(ewOk?0xff56b4ff:0x33eef0f5);c.drawRoundRect(btnEw,12*d,12*d,p);p.setStyle(Paint.Style.FILL);
@@ -465,6 +465,10 @@ final class Ppo extends View {
   // speaker glyph
   float sxI=btnSound.centerX()-6*d,syI=btnSound.centerY();p.setColor(sound?0xffeef0f5:0xff6b7487);c.drawPath(poly(1,sxI-4*d,syI-3*d,sxI,syI-3*d,sxI+5*d,syI-7*d,sxI+5*d,syI+7*d,sxI,syI+3*d,sxI-4*d,syI+3*d),p);
   p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1.6f*d);if(sound){c.drawArc(sxI+3*d,syI-6*d,sxI+11*d,syI+6*d,-50,100,false,p);}else{c.drawLine(sxI+8*d,syI-4*d,sxI+15*d,syI+4*d,p);c.drawLine(sxI+15*d,syI-4*d,sxI+8*d,syI+4*d,p);}p.setStyle(Paint.Style.FILL);
+  // pause glyph
+  float pxI=btnPause.centerX(),pyI=btnPause.centerY();p.setColor(0xffeef0f5);
+  c.drawRoundRect(pxI-5*d,pyI-6*d,pxI-1.6f*d,pyI+6*d,1*d,1*d,p);
+  c.drawRoundRect(pxI+1.6f*d,pyI-6*d,pxI+5*d,pyI+6*d,1*d,1*d,p);
  }
  void drawUpg(Canvas c,RectF r,String label,int cost){
   boolean can=cost>0&&coins>=cost;
@@ -706,10 +710,23 @@ final class Ppo extends View {
    float bw=Math.min(150*d,w*0.4f),bh=44*d,gap=12*d;btnShelter.set(w/2-bw-gap/2,cy+52*d,w/2-gap/2,cy+52*d+bh);btnResume.set(w/2+gap/2,cy+52*d,w/2+bw+gap/2,cy+52*d+bh);
    p.setColor(0xffeef0f5);c.drawRoundRect(btnShelter,12*d,12*d,p);p.setColor(0xff1a1e28);c.drawRoundRect(btnResume,12*d,12*d,p);
    t.setTextSize(14*d);t.setColor(0xff0b0d14);c.drawText(txt[9],btnShelter.centerX(),btnShelter.centerY()+5*d,t);t.setColor(0xffeef0f5);c.drawText(txt[10],btnResume.centerX(),btnResume.centerY()+5*d,t);return;}
+  if(state==PAUSED){
+   t.setTextSize(26*d);t.setColor(0xffeef0f5);c.drawText(txt[0],w/2,cy-10*d,t);
+   t.setTextSize(14*d);t.setColor(0xfff5b94b);c.drawText(txt[3]+" "+score+"   "+txt[5]+" "+Math.max(1,wave)+"   \u25c6 "+coins,w/2,cy+22*d,t);
+   float bw=Math.min(150*d,w*0.4f),bh=44*d,gap=12*d;
+   btnResume.set(w/2-bw-gap/2,cy+46*d,w/2-gap/2,cy+46*d+bh);
+   btnRestart.set(w/2+gap/2,cy+46*d,w/2+bw+gap/2,cy+46*d+bh);
+   p.setColor(0xffeef0f5);c.drawRoundRect(btnResume,12*d,12*d,p);
+   p.setColor(0xff1a1e28);c.drawRoundRect(btnRestart,12*d,12*d,p);
+   p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(1.2f*d);p.setColor(0x44eef0f5);c.drawRoundRect(btnRestart,12*d,12*d,p);p.setStyle(Paint.Style.FILL);
+   t.setTextSize(14*d);t.setColor(0xff0b0d14);c.drawText(txt[10],btnResume.centerX(),btnResume.centerY()+5*d,t);
+   t.setColor(0xffeef0f5);c.drawText(txt.length>14?txt[14]:"NEW",btnRestart.centerX(),btnRestart.centerY()+5*d,t);
+   return;
+  }
   t.setTextSize(26*d);t.setColor(0xffeef0f5);c.drawText(state==OVER?txt[2]:txt[0],w/2,cy,t);
   t.setTextSize(14*d);t.setColor(0xffa3a9b8);
   if(state==OVER){t.setColor(0xfff5b94b);c.drawText(txt[3]+" "+score+"   "+txt[4]+" "+best+"   \u25c6 "+coins,w/2,cy+30*d,t);t.setColor(0xffa3a9b8);fit(c,txt[1],cy+56*d);}
-  else fit(c,state==PAUSED?txt[11]:txt[1],cy+30*d);
+  else fit(c,txt[1],cy+30*d);
  }
  @Override public boolean onTouchEvent(MotionEvent e){
   float x=e.getX(),y=e.getY();
@@ -718,7 +735,12 @@ final class Ppo extends View {
     if(state==ALERT){if(btnShelter.contains(x,y)){host.shelter();}else if(btnResume.contains(x,y)){if(wave==0)start();else{state=PLAY;if(sfx!=null)sfx.resume();last=System.nanoTime();invalidate();}}return true;}
     if(state==READY||state==OVER){start();return true;}
     if(btnSound.contains(x,y)){sound=!sound;prefs.edit().putBoolean("ppoSound",sound).apply();if(!sound&&sfx!=null)sfx.buzz(0);invalidate();return true;}
-    if(state==PAUSED){state=PLAY;if(sfx!=null)sfx.resume();last=System.nanoTime();invalidate();return true;}
+    if(state==PAUSED){
+     if(btnResume.contains(x,y)){state=PLAY;if(sfx!=null)sfx.resume();last=System.nanoTime();invalidate();}
+     else if(btnRestart.contains(x,y)){start();}
+     return true;
+    }
+    if(btnPause.contains(x,y)){pause();return true;}
     if(btnOd.contains(x,y)){startOverdrive();return true;}
     if(btnRate.contains(x,y)){tryBuy(0);return true;}
     if(btnDmg.contains(x,y)){tryBuy(1);return true;}
