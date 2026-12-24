@@ -4039,9 +4039,9 @@
   },
   {
     "id": "feat_ai_help",
-    "uk": "Необов'язково: якщо задати власний ключ Gemini API, свіжі дописи моніторингу (до 15 хв) надсилаються напряму з телефона до Google Gemini. Кожен результат перевіряється за цитатою і ніколи не змінює офіційний статус.",
-    "ru": "Необязательно: если указать свой ключ Gemini API, свежие посты мониторинга (до 15 мин) отправляются напрямую с телефона в Google Gemini. Каждый результат проверяется по цитате и никогда не меняет официальный статус.",
-    "en": "Optional: if you add your own Gemini API key, recent monitoring posts (up to 15 min) are sent directly from your phone to Google Gemini. Every result is verified by quote and never changes the official status."
+    "uk": "Необов'язково: якщо задати власний ключ Gemini API, свіжі дописи моніторингу (до 15 хв) і назва вашого міста чи громади надсилаються напряму з телефона до Google Gemini. Кожен результат перевіряється за цитатою і ніколи не змінює офіційний статус.",
+    "ru": "Необязательно: если указать свой ключ Gemini API, свежие посты мониторинга (до 15 мин) и название вашего города или громады отправляются напрямую с телефона в Google Gemini. Каждый результат проверяется по цитате и никогда не меняет официальный статус.",
+    "en": "Optional: with your own Gemini API key, fresh monitoring posts (up to 15 min) and the name of your city or community are sent directly from the phone to Google Gemini. Every result is checked against its quote and never changes the official status."
   },
   {
     "id": "feat_ai_switch",
@@ -4804,5 +4804,17 @@
     "uk": "Погодинного графіка для цієї області немає. Стежте за своїм обленерго",
     "ru": "Почасового графика для этой области нет. Следите за своим облэнерго",
     "en": "No hourly schedule for this oblast. Follow your power supplier"
+  },
+  {
+    "id": "feat_ai_steps",
+    "uk": "Де взяти ключ\n1. Натисніть «Отримати ключ» і увійдіть в акаунт Google.\n2. Натисніть «Create API key» і скопіюйте ключ.\n3. Вставте його нижче й натисніть «Перевірити ключ». Новий ключ може запрацювати за хвилину.\n4. Увімкніть перемикач і натисніть «Зберегти».\nНікому не показуйте свій ключ.",
+    "ru": "Где взять ключ\n1. Нажмите «Получить ключ» и войдите в аккаунт Google.\n2. Нажмите «Create API key» и скопируйте ключ.\n3. Вставьте его ниже и нажмите «Проверить ключ». Новый ключ может заработать через минуту.\n4. Включите переключатель и нажмите «Сохранить».\nНикому не показывайте свой ключ.",
+    "en": "Where to get a key\n1. Tap “Get a key” and sign in to your Google account.\n2. Tap “Create API key” and copy the key.\n3. Paste it below and tap “Test key”. A new key can take a minute to start working.\n4. Turn the switch on and tap “Save”.\nDo not show your key to anyone."
+  },
+  {
+    "id": "feat_ai_get",
+    "uk": "Отримати ключ",
+    "ru": "Получить ключ",
+    "en": "Get a key"
   }
 ]

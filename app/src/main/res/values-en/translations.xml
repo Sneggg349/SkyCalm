@@ -672,7 +672,7 @@
   <string name="feat_vec_sub_ai">"From monitoring channels · +Gemini · does not change official status"</string>
   <string name="feat_vec_map_note">"Map arrows are approximate and unofficial, from channel posts (up to 15 min)."</string>
   <string name="feat_ai_title">"Vector analysis (Gemini)"</string>
-  <string name="feat_ai_help">"Optional: if you add your own Gemini API key, recent monitoring posts (up to 15 min) are sent directly from your phone to Google Gemini. Every result is verified by quote and never changes the official status."</string>
+  <string name="feat_ai_help">"Optional: with your own Gemini API key, fresh monitoring posts (up to 15 min) and the name of your city or community are sent directly from the phone to Google Gemini. Every result is checked against its quote and never changes the official status."</string>
   <string name="feat_ai_switch">"Use Gemini API"</string>
   <string name="feat_ai_key">"Your Gemini API key"</string>
   <string name="feat_ai_key_need">"API key required"</string>
@@ -800,4 +800,6 @@
   <string name="feat_near_failed">"The shelter register is not responding. Last attempt: %s. Use maps for now."</string>
   <string name="feat_near_retry">"Try again"</string>
   <string name="feat_power_nofeed_tile">"No hourly schedule for this oblast. Follow your power supplier"</string>
+  <string name="feat_ai_steps">"Where to get a key\n1. Tap “Get a key” and sign in to your Google account.\n2. Tap “Create API key” and copy the key.\n3. Paste it below and tap “Test key”. A new key can take a minute to start working.\n4. Turn the switch on and tap “Save”.\nDo not show your key to anyone."</string>
+  <string name="feat_ai_get">"Get a key"</string>
 </resources>

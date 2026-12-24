@@ -1158,6 +1158,9 @@ public class MainActivity extends Activity {
   box.addView(text(L.s(this,R.string.feat_ai_help),14,MUTED,false));gap(box,8);
   Switch on=toggle(L.s(this,R.string.feat_ai_switch),16,INK,GeminiVectors.on(this));box.addView(on,new LinearLayout.LayoutParams(-1,-2));
   gap(box,8);
+  // The steps matter only until a key is entered; the link stays for replacing it.
+  if(GeminiVectors.key(this).isEmpty())box.addView(text(L.s(this,R.string.feat_ai_steps),14,INK,false));
+  box.addView(link(L.s(this,R.string.feat_ai_get),()->open("https://aistudio.google.com/apikey")));
   EditText keyField=new EditText(this);keyField.setSingleLine(true);keyField.setHint(L.s(this,R.string.feat_ai_key));keyField.setHintTextColor(FAINT);
   keyField.setText(GeminiVectors.key(this));keyField.setTextColor(INK);keyField.setTextSize(15);keyField.setMinHeight(dp(48));
   keyField.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
