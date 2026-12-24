@@ -5,11 +5,17 @@ keys/
 *.jks
 outputs/
 build/
+build-aab/
 app/build/
 .gradle/
 local.properties
 *.idsig
 *.apk
+*.aab
+.env
+*.pem
+*.p12
+*.key
 tests/work/
 tests/ui/lib/
 tests/ui/cls/
