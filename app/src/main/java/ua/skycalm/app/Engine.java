@@ -6,6 +6,8 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.*;
 public final class Engine {
  public static final long RECENT=15*60_000L, STATUS_TTL=120_000L;
+ /** Lines of a post that only advertise the channel. */
+ static final String PROMO=".*(підпис(атис|уйт)|подпис(ать|ыв)|надіслати новин|прислать новост|наш канал|youtube|instagram|insta\\b|tiktok|t\\.me/).*";
  public static final String[] DEFAULT_CHANNELS={"AerisRimor","kyiv_nebo","SK_DM_SK"};
  public static final class Post {
   public String source,id,text,url; public long time;

@@ -63,13 +63,15 @@ public class MapActivity extends Activity {
     @Override public void onPageFinished(WebView v,String url){if(!failed)state.setText((Maps.local(map)?counts:map==Maps.ALERTS?L.s(MapActivity.this,R.string.ui_163):String.format(java.util.Locale.ROOT,L.s(MapActivity.this,R.string.feat_map_loaded),map.host)));}
     @Override public void onReceivedError(WebView v,WebResourceRequest r,WebResourceError e){if(r.isForMainFrame())error();}
     @Override public void onReceivedHttpError(WebView v,WebResourceRequest r,WebResourceResponse response){if(r.isForMainFrame()&&response.getStatusCode()>=400)error();}
+    // On a phone short of memory Android may kill the page; without this it would take the alert checks down too.
+    @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail d){if(v.getParent() instanceof android.view.ViewGroup)((android.view.ViewGroup)v.getParent()).removeView(v);v.destroy();web=null;error();return true;}
     @Override public void onReceivedSslError(WebView v,SslErrorHandler handler,android.net.http.SslError e){handler.cancel();error();}
    });
    root.addView(web,new LinearLayout.LayoutParams(-1,0,1));load();
   }catch(Exception e){state.setText(L.s(MapActivity.this,R.string.ui_166));}
  }
- @Override protected void onResume(){super.onResume();MonitorService.ensure(this);if(web!=null){web.onResume();web.resumeTimers();}clock.removeCallbacks(poll);clock.post(poll);}
- @Override protected void onPause(){clock.removeCallbacks(poll);if(web!=null){web.onPause();web.pauseTimers();}super.onPause();}
+ @Override protected void onResume(){super.onResume();MonitorService.ensure(this);if(web!=null){web.onResume();}clock.removeCallbacks(poll);clock.post(poll);}
+ @Override protected void onPause(){clock.removeCallbacks(poll);if(web!=null){web.onPause();}super.onPause();}
  @Override protected void onDestroy(){if(web!=null){web.stopLoading();if(web.getParent() instanceof android.view.ViewGroup)((android.view.ViewGroup)web.getParent()).removeView(web);web.destroy();web=null;}super.onDestroy();}
 }
 

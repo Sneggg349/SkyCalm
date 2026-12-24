@@ -47,7 +47,7 @@ public final class Widgets {
  /** Today's outages as one thin day line, or null when there is no schedule to draw. Call with the widget palette applied. */
  static Bitmap bar(Context c,int width){
   java.time.ZonedDateTime k=PowerInfo.now();Power.Day d=Power.forDate(PowerInfo.plan(c),k.toLocalDate().toString());if(d==null||!d.applies())return null;
-  return draw(new Glass.PowerBar(c,d.off,k.getHour()*60+k.getMinute(),Glass.GOLD),width,Math.round(10*c.getResources().getDisplayMetrics().density));
+  return draw(new Glass.PowerBar(c,d.off,k.getHour()*60+k.getMinute(),Glass.GOLD_FILL),width,Math.round(10*c.getResources().getDisplayMetrics().density));
  }
  /** The day line with hour marks below. */
  static Bitmap hours(Context c,List<int[]> off,int minute,int width){
@@ -99,10 +99,12 @@ public final class Widgets {
   if(MainActivity.lost(s))return String.format(Locale.ROOT,L.s(lc,brief?R.string.feat_w_was:R.string.feat_lost_alert),Engine.clock(s.checked).substring(6,11));
   return L.s(lc,R.string.ui_078);
  }
- static int accent(Repo.Snapshot s,boolean light){return s.valid()&&s.state==1||MainActivity.lost(s)?(light?0xffc0262d:0xfff06a6e):s.valid()?(light?0xff15803d:0xff4cc38a):gold(light);}
+ static int accent(Repo.Snapshot s,boolean light){return s.valid()&&s.state==1||MainActivity.lost(s)?(light?0xffc0262d:0xfff06a6e):s.valid()&&!s.caution()?(light?0xff15803d:0xff4cc38a):gold(light);}
+ /** The dot is amber while the source is silent, as in the app; the text says what was last known. */
+ static int dot(Repo.Snapshot s,boolean light){return MainActivity.lost(s)?gold(light):accent(s,light);}
  static PendingIntent shelter(Context c){return PendingIntent.getActivity(c,66,new Intent(c,MainActivity.class).setAction("ua.skycalm.app.SHELTER"),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
  static void age(Context lc,RemoteViews v,int id,Repo.Snapshot s,long now,int color){
-  boolean age=s.checked>0&&now>=s.checked;v.setViewVisibility(id,age?View.VISIBLE:View.GONE);v.setTextColor(id,color);if(age)v.setChronometer(id,SystemClock.elapsedRealtime()-(now-s.checked),L.s(lc,R.string.feat_w_ago),true);}
+  boolean age=s.checked>0&&now>=s.checked;v.setViewVisibility(id,age?View.VISIBLE:View.GONE);v.setTextColor(id,color);if(age){v.setChronometer(id,SystemClock.elapsedRealtime(),null,false);v.setTextViewText(id,String.format(Locale.ROOT,L.s(lc,R.string.feat_w_at),Engine.clock(s.checked).substring(6,11)));}}
  static int ink(boolean light){return light?0xff111827:0xffeef0f5;}
  static int muted(boolean light){return light?0xff4b5565:0xffa3a9b8;}
  static int gold(boolean light){return light?0xff8a5a00:0xfff5b94b;}
@@ -132,7 +134,7 @@ public final class Widgets {
   RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget_combo);boolean valid=s.valid(),alert=valid&&s.state==1,urgent=alert||MainActivity.lost(s);int w=widthDp(m,id,250),h=heightDp(m,id,160),accent=accent(s,light);boolean panel=w>=230;
   v.setInt(R.id.cw_root,"setBackgroundResource",SkyWidget.background(c,alert,light));v.setOnClickPendingIntent(R.id.cw_root,open(c,62));
   v.setViewVisibility(R.id.cw_panel,panel?View.VISIBLE:View.GONE);if(panel)v.setImageViewBitmap(R.id.cw_sky,sky(c,skyState(s),104,h,2,true));
-  String place=Place.current(c).label();v.setTextViewText(R.id.cw_place,place);v.setInt(R.id.cw_dot,"setColorFilter",accent);v.setTextColor(R.id.cw_status,ink(light));v.setTextColor(R.id.cw_sub,urgent?accent:muted(light));
+  String place=Place.current(c).label();v.setTextViewText(R.id.cw_place,place);v.setInt(R.id.cw_dot,"setColorFilter",dot(s,light));v.setTextColor(R.id.cw_status,ink(light));v.setTextColor(R.id.cw_sub,urgent?accent:muted(light));
   v.setTextViewText(R.id.cw_status,SkyWidget.word(lc,s,now));v.setTextViewText(R.id.cw_sub,(panel||MainActivity.lost(s)?"":place+" · ")+under(lc,c,s,!panel));age(lc,v,R.id.cw_age,s,now,muted(light));
   v.setViewVisibility(R.id.cw_shelter,urgent&&h>=130?View.VISIBLE:View.GONE);SkyWidget.shelter(lc,c,v,R.id.cw_shelter,light);
   PowerInfo.Info info=PowerInfo.get(c);String line=urgent?null:PowerInfo.line(lc,info);v.setViewVisibility(R.id.cw_power,line==null?View.GONE:View.VISIBLE);
@@ -155,7 +157,7 @@ public final class Widgets {
   PowerInfo.Info pi=null;try{pi=PowerInfo.get(c);}catch(Exception ignored){}String pl=PowerInfo.line(lc,pi);
   v.setViewVisibility(R.id.hw_r_power,pl==null?View.GONE:View.VISIBLE);if(pl!=null){v.setTextViewText(R.id.hw_power,pl);v.setTextColor(R.id.hw_power,pi.off||pi.emergency?gold(light):ink(light));}
   City.Curfew cf=City.curfew(place.stateId,place.ids,place.names);int[] rule=cf==null?null:cf.rule;v.setViewVisibility(R.id.hw_r_curfew,rule==null?View.GONE:View.VISIBLE);
-  if(rule!=null){java.time.ZonedDateTime k=PowerInfo.now();int in=City.curfewIn(rule,k.getHour()*60+k.getMinute());v.setTextViewText(R.id.hw_curfew,L.s(lc,R.string.feat_glance_curfew)+" "+Power.hm(rule[0])+"–"+Power.hm(rule[1])+(in<0?" · "+L.s(lc,R.string.feat_w_curfew_now):""));if(in<0)v.setTextColor(R.id.hw_curfew,gold(light));}
+  if(rule!=null){java.time.ZonedDateTime k=PowerInfo.now();int in=City.curfewIn(rule,k.getHour()*60+k.getMinute());v.setTextViewText(R.id.hw_curfew,L.s(lc,R.string.feat_glance_curfew)+" "+Power.hm(rule[0])+"–"+Power.hm(rule[1])+(cf.varies?" · "+L.s(lc,R.string.feat_curfew_check):in<0?" · "+L.s(lc,R.string.feat_w_curfew_now):""));if(in<0)v.setTextColor(R.id.hw_curfew,gold(light));}
   String rate="";try{String b=p.getString("ratesBody","");if(!b.isEmpty()){Map<String,City.Rate> r=City.nbu(b,null);rate="$ "+City.money(r.get("USD").official)+"   € "+City.money(r.get("EUR").official);}}catch(Exception ignored){}
   v.setTextViewText(R.id.hw_rate,rate);v.setViewVisibility(R.id.hw_r_rate,rate.isEmpty()?View.GONE:View.VISIBLE);
   return v;

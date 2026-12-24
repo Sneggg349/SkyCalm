@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
   View f=scroll==null?null:scroll.findFocus();if(f instanceof TextView&&((TextView)f).hasSelection())return true;
   android.view.accessibility.AccessibilityManager am=getSystemService(android.view.accessibility.AccessibilityManager.class);return am!=null&&am.isTouchExplorationEnabled()&&now-lastPaint<60_000;
  }
- static int stateKey(Repo.Snapshot s){return lost(s)?3:!s.valid()?-1:StatusNotifications.ballistic(s)?2:s.state;}
+ static int stateKey(Repo.Snapshot s){return lost(s)?3:!s.valid()?-1:StatusNotifications.ballistic(s)?2:s.caution()?4:s.state;}
  static boolean urgent(Repo.Snapshot s){return lost(s)||(s.valid()&&s.state==1);}
  /** The state in one line, for other tabs, sharing and screen readers. */
  String headline(Repo.Snapshot s){return StatusNotifications.ballistic(s)?L.s(this,R.string.feat_ballistic_title):lost(s)?String.format(Locale.ROOT,L.s(this,R.string.feat_lost_alert),moment(s.checked)):s.title(this);}
@@ -41,18 +41,21 @@ public class MainActivity extends Activity {
  void clocks(){
   Repo.Snapshot s=Repo.get(this);
   if(stamp!=null)stamp.setText(stampText(s));
-  if(liveClock!=null&&tab==0&&lifted<.6f){liveClock.setText(skyText);liveClock.setTextColor(0xe6ffffff);}
-  else if(liveClock!=null){liveClock.setText(headline(s)+(s.valid()?" · "+L.age(this,s.checked,System.currentTimeMillis()):""));liveClock.setTextColor(lost(s)?RED:!s.valid()?GOLD:s.state==1?RED:MINT);}
+  if(liveClock!=null&&tab==0&&lifted<.6f){String over=urgent(s)&&s.checked>0?L.age(this,s.checked,System.currentTimeMillis()):skyText;liveClock.setVisibility(over.isEmpty()?View.GONE:View.VISIBLE);liveClock.setText(over);liveClock.setTextColor(0xe6ffffff);}
+  else if(liveClock!=null){liveClock.setVisibility(View.VISIBLE);liveClock.setText(headline(s)+(s.valid()?" · "+L.age(this,s.checked,System.currentTimeMillis()):""));liveClock.setTextColor(strip?(urgent(s)?0xffffffff:!s.valid()||s.caution()?0xfff5b94b:0xff4cc38a):lost(s)?RED:!s.valid()||s.caution()?GOLD:s.state==1?RED:MINT);}
  }
  /** Where the status comes from and how old it is. A failed check never looks like a fresh one. */
  String stampText(Repo.Snapshot s){
   String who=s.provider(this)+" · "+L.s(this,R.string.feat_official_word);if(s.checked<=0)return who;
-  return who+" · "+(s.valid()?L.age(this,s.checked,System.currentTimeMillis()):String.format(Locale.ROOT,L.s(this,R.string.feat_last_ok),moment(s.checked)));
+  return who+" · "+(s.valid()?L.age(this,s.checked,System.currentTimeMillis()).replace(' ','\u00a0'):String.format(Locale.ROOT,L.s(this,R.string.feat_last_ok),moment(s.checked)));
  }
  /** Time today, date and time otherwise. */
  String moment(long t){return Engine.clock(t).substring(0,5).equals(Engine.clock(System.currentTimeMillis()).substring(0,5))?hhmm(t):Engine.clock(t).substring(0,11);}
  @Override public void onBackPressed(){if(tab!=0&&!Place.current(this).initial){tab=0;render();}else super.onBackPressed();}
- @Override public void onCreate(Bundle b){Glass.apply(this);palette();setTheme(Glass.style(this));super.onCreate(b);Glass.bars(this);RefreshJob.schedule(this);AlertMap.load(this,()->{if(visible&&(tab==0||tab==6))render();});new Thread(()->Repo.spotsLocal(getApplicationContext())).start();render();if(reopenSettings){reopenSettings=false;h.post(this::settings);}}
+ @Override public void onCreate(Bundle b){Glass.apply(this);palette();setTheme(Glass.style(this));super.onCreate(b);if(b!=null)tab=b.getInt("tab",0);Notify.init(this);Glass.bars(this);RefreshJob.schedule(this);AlertMap.load(this,()->{if(visible&&(tab==0||tab==6))render();});new Thread(()->Repo.spotsLocal(getApplicationContext())).start();render();if(reopenSettings){reopenSettings=false;h.post(this::settings);}}
+ @Override protected void onSaveInstanceState(Bundle b){super.onSaveInstanceState(b);b.putInt("tab",tab);}
+ /** Rotation keeps the tab, the open dialogs and a running game; only the layout is rebuilt. */
+ @Override public void onConfigurationChanged(android.content.res.Configuration n){super.onConfigurationChanged(n);if(frame!=null)render();}
  @Override public void onResume(){super.onResume();visible=true;Repo.uiVisible=true;MonitorService.ensure(this);if(MonitorService.enabled(this)&&Build.VERSION.SDK_INT>=33&&checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED&&!Repo.prefs(this).getBoolean("autoAskedNotifications",false)){Repo.prefs(this).edit().putBoolean("autoAskedNotifications",true).apply();requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},8);}if(notifyBox!=null)fillNotifications(notifyBox);if(getIntent().getBooleanExtra("refresh",false)){getIntent().removeExtra("refresh");if(tab!=0){tab=0;render();}Repo.refresh(this,null);}handleAction(getIntent());try{PowerInfo.schedule(this);Digest.schedule(this);}catch(Exception ignored){}h.removeCallbacks(ticker);h.post(ticker);}
  @Override public void onPause(){super.onPause();stopLocating();if(game!=null)game.pause();visible=false;Repo.uiVisible=false;h.removeCallbacks(ticker);}
  int dp(float x){return Math.round(x*getResources().getDisplayMetrics().density);}
@@ -71,6 +74,8 @@ public class MainActivity extends Activity {
  android.graphics.drawable.Drawable touch(int radius){return Glass.ripple(this,null,radius,Glass.light?0x14111827:0x14ffffff);}
  ImageView iconButton(int res,int label,Runnable run){ImageView v=icon(res,INK);v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);v.setContentDescription(L.s(this,label));if(Build.VERSION.SDK_INT>=26)v.setTooltipText(L.s(this,label));v.setPadding(dp(12),dp(12),dp(12),dp(12));v.setBackground(touch(12));v.setOnClickListener(x->{x.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);run.run();});Motion.press(v);return v;}
  void line(LinearLayout box){View line=new View(this);line.setBackgroundColor(Glass.HAIR);box.addView(line,new LinearLayout.LayoutParams(-1,Math.max(1,dp(1)/2+1)));}
+ /** A text action already carries 48dp of touch height, so a card that ends with one needs less padding below it. */
+ void trim(LinearLayout c){int n=c.getChildCount();if(n==0||c.getPaddingBottom()!=dp(16))return;View v=c.getChildAt(n-1);if(v instanceof Glass.Flow||(v instanceof TextView&&!(v instanceof Button)&&v.isClickable()&&((TextView)v).getMinHeight()==dp(48)))c.setPadding(c.getPaddingLeft(),c.getPaddingTop(),c.getPaddingRight(),dp(4));}
  ViewGroup links(){return new Glass.Flow(this);}
  /** Rows of weighted buttons have 4dp side margins; this pulls the row out so the buttons align with the card text. */
  LinearLayout.LayoutParams bleed(int top){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.setMargins(-dp(4),dp(top),-dp(4),0);return p;}
@@ -89,11 +94,13 @@ public class MainActivity extends Activity {
   Motion.check(this);SkyScene.state(sky(s));backdrop.invalidate();boolean switched=lastTab!=tab;if(switched)Motion.reset();
   if(Place.current(this).initial){welcome();return;}
   root=column();frame.addView(root,new FrameLayout.LayoutParams(-1,-1));
-  Place place=Place.current(this);boolean open=tab==0;backdrop.plain=open;LinearLayout header=row();header.setPadding(dp(20),dp(8),dp(8),dp(8));
+  Place place=Place.current(this);boolean open=tab==0;strip=!open;backdrop.plain=open;LinearLayout header=row();header.setPadding(dp(20),dp(8),dp(8),dp(8));
   LinearLayout who=column();TextView name=text(place.label(),24,INK,true);name.setPadding(0,0,0,0);who.addView(name);
   if(place.names.size()>1)who.addView(text(String.join(" · ",place.names.subList(0,place.names.size()-1)),12,MUTED,false));
-  stamp=null;skyView=null;skyText=skyLine();lifted=open?0:1;liveClock=text("",14,MUTED,true);liveClock.setFontFeatureSettings("tnum");liveClock.setSingleLine(true);liveClock.setEllipsize(android.text.TextUtils.TruncateAt.END);liveClock.setPadding(0,0,0,0);if(!open){liveClock.setSingleLine(false);liveClock.setMaxLines(2);}if(!open)liveClock.setOnClickListener(v->{tab=0;render();});who.addView(liveClock,new LinearLayout.LayoutParams(-1,-2));
-  header.addView(who,new LinearLayout.LayoutParams(0,-2,1));ImageView pin=iconButton(R.drawable.ic_l_locate_fixed,R.string.geo_button,this::pickLocation),gear=iconButton(R.drawable.ic_l_settings,R.string.ui_038,this::settings);header.addView(pin,new LinearLayout.LayoutParams(dp(48),dp(48)));header.addView(gear,new LinearLayout.LayoutParams(dp(48),dp(48)));head=header;headName=name;headIcons=new ImageView[]{pin,gear};if(!open){root.addView(header);gap(root,4);Glass.bars(this);}clocks();
+  stamp=null;skyView=null;skyText=skyLine();lifted=open?0:1;liveClock=text("",14,MUTED,true);liveClock.setSingleLine(true);liveClock.setEllipsize(android.text.TextUtils.TruncateAt.END);liveClock.setPadding(0,0,0,0);if(!open||getResources().getConfiguration().fontScale>1.15f){liveClock.setSingleLine(false);liveClock.setMaxLines(2);}if(!open)liveClock.setOnClickListener(v->{tab=0;render();});who.addView(liveClock,new LinearLayout.LayoutParams(-1,-2));
+  header.addView(who,new LinearLayout.LayoutParams(0,-2,1));ImageView pin=iconButton(R.drawable.ic_l_locate_fixed,R.string.geo_button,this::pickLocation),gear=iconButton(R.drawable.ic_l_settings,R.string.ui_038,this::settings);header.addView(pin,new LinearLayout.LayoutParams(dp(48),dp(48)));header.addView(gear,new LinearLayout.LayoutParams(dp(48),dp(48)));head=header;headName=name;headIcons=new ImageView[]{pin,gear};if(!open){ // the same sky over the same city, as a quiet strip behind the header
+   SkyScene sky=SkyScene.now(this).strip();header.setPadding(dp(20),dp(8),dp(8),dp(36));name.setTextColor(0xffffffff);for(int i=1;i<who.getChildCount()-1;i++)((TextView)who.getChildAt(i)).setTextColor(0xccffffff);for(ImageView i:headIcons)i.setImageTintList(android.content.res.ColorStateList.valueOf(0xffffffff));
+   Glass.Strip band=new Glass.Strip(this);band.addView(sky);band.addView(header);root.addView(band,new LinearLayout.LayoutParams(-1,-2));gap(root,12);Glass.bars(this,sky.top(),0);}clocks();
   FrameLayout content=new FrameLayout(this);root.addView(content,new LinearLayout.LayoutParams(-1,0,1));root.addView(tabBar(),new LinearLayout.LayoutParams(-1,dp(64)));
   if(tab==4){ // the game view is kept between renders so a running game is never reset by a periodic refresh
    if(game==null){game=new Ppo(this,this::toShelter,new String[]{L.s(this,R.string.feat_game_title),L.s(this,R.string.feat_game_hint),L.s(this,R.string.feat_game_over),L.s(this,R.string.feat_game_score),L.s(this,R.string.feat_game_best),L.s(this,R.string.feat_game_wave),L.s(this,R.string.feat_game_overheat),L.s(this,R.string.feat_game_alert_title),L.s(this,R.string.feat_game_alert_body),L.s(this,R.string.feat_shelter),L.s(this,R.string.feat_game_resume),L.s(this,R.string.feat_game_paused),L.s(this,R.string.feat_game_ew),L.s(this,R.string.feat_game_sam),L.s(this,R.string.feat_game_restart),L.s(this,R.string.feat_game_rate),L.s(this,R.string.feat_game_dmg),L.s(this,R.string.feat_game_tur),L.s(this,R.string.feat_game_asam),L.s(this,R.string.feat_game_ew_upg),L.s(this,R.string.feat_game_hp),L.s(this,R.string.feat_game_max),L.s(this,R.string.feat_game_od),L.s(this,R.string.feat_game_jammed),L.s(this,R.string.feat_game_shield_break),L.s(this,R.string.feat_game_ew_break),L.s(this,R.string.feat_game_crit),L.s(this,R.string.feat_game_gold),L.s(this,R.string.feat_game_deploy),L.s(this,R.string.feat_game_boss),L.s(this,R.string.feat_game_superboss),L.s(this,R.string.feat_game_rush),L.s(this,R.string.feat_game_drop)});
@@ -105,6 +112,7 @@ public class MainActivity extends Activity {
   scroll=new ScrollView(this);scroll.setFillViewport(true);scroll.setVerticalScrollBarEnabled(false);body=column();body.setPadding(dp(16),0,dp(16),dp(12));body.setClipToPadding(false);scroll.addView(body);content.addView(scroll,new FrameLayout.LayoutParams(-1,-1));
   if(open){content.addView(header,new FrameLayout.LayoutParams(-1,-2));scroll.setOnScrollChangeListener((v,x,y,ox,oy)->lift(y));}
   if(tab==0)overview(s);else if(tab==1)feed(s);else if(tab==2)homeTab();else if(tab==3){safety(s);if(urgent(s)){reports();bag();}else{bag();reports();}}else if(tab==6)maps();else sources(s);
+  for(int i=0;i<body.getChildCount();i++)if(body.getChildAt(i) instanceof LinearLayout)trim((LinearLayout)body.getChildAt(i));
   lastTab=tab;
   // When the official state flips (alert starts or ends) the order of cards changes, so show the top instead of an old scroll position.
   int stateKey=stateKey(s);boolean flipped=shownState!=-2&&shownState!=stateKey;shownState=stateKey;
@@ -123,7 +131,7 @@ public class MainActivity extends Activity {
  }
  long enterAt;int enterFrom;
  static final int CALM_SKY=284,URGENT_SKY=196;
- SkyScene skyView;LinearLayout head;TextView headName;ImageView[] headIcons;float lifted=1;String skyText="";
+ SkyScene skyView;boolean strip;LinearLayout head;TextView headName;ImageView[] headIcons;float lifted=1;String skyText="";
  /** The place name floats over the sky; once the page is scrolled under it, it gets the page colour and shows the status. */
  void lift(int y){
   if(tab!=0||skyView==null||head==null)return;float edge=skyView.getLayoutParams().height-dp(24)-dp(72),was=lifted;
@@ -131,11 +139,11 @@ public class MainActivity extends Activity {
   head.setBackgroundColor(Motion.mix(Glass.BG&0xffffff,Glass.BG,lifted));head.setClickable(lifted>0);headName.setTextColor(ink);for(ImageView i:headIcons)i.setImageTintList(android.content.res.ColorStateList.valueOf(ink));
   if(Motion.on())skyView.setTranslationY(y*.3f);Glass.bars(this,skyView.top(),lifted);if((was<.6f)!=(lifted<.6f))clocks();
  }
- /** One line about the weather for the open sky; the app's name when there is no fresh data. */
+ /** One line about the weather for the open sky; nothing when there is no fresh data. */
  String skyLine(){
   android.content.SharedPreferences p=Repo.prefs(this);
   try{String b=p.getString("weatherBody","");if(!b.isEmpty()&&Place.current(this).key.equals(p.getString("weatherKey",""))&&System.currentTimeMillis()-p.getLong("weatherFetched",0)<3*3600_000L){Weather.Data w=Weather.parse(b);int sky=w.code>=0?City.sky(w.code):-1;return Weather.deg(w.now)+(sky>=0?", "+L.s(this,SKY[sky]):"");}}catch(Exception ignored){}
-  return L.s(this,R.string.ui_010);
+  return "";
  }
  /** The dot itself lines up with the text below it; its halo may hang outside. */
  LinearLayout.LayoutParams powerDot(){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(dp(32),dp(32));p.leftMargin=-dp(5);return p;}
@@ -153,39 +161,50 @@ public class MainActivity extends Activity {
  static boolean lost(Repo.Snapshot s){return !s.valid()&&s.state==1&&s.checked>0&&System.currentTimeMillis()-s.checked<12*3600_000L;}
  void overview(Repo.Snapshot s){
   boolean alert=s.valid()&&s.state==1,lost=lost(s),urgent=alert||lost,ballistic=StatusNotifications.ballistic(s);long now=System.currentTimeMillis();
-  int accent=s.valid()?(alert?RED:MINT):GOLD;Runnable refresh=()->Repo.refresh(this,()->{if(visible)render();});
+  boolean caution=s.caution();int accent=s.valid()&&!caution?(alert?RED:MINT):GOLD;Runnable refresh=()->Repo.refresh(this,()->{if(visible)render();});
   skyView=SkyScene.now(this).open(dp(24));LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,dp(urgent?URGENT_SKY:CALM_SKY));sp.setMargins(-dp(16),0,-dp(16),0);body.addView(skyView,sp);
-  LinearLayout c=column();c.setPadding(dp(20),dp(20),dp(20),dp(12));c.setClipToPadding(false);c.setClipChildren(false);c.setBackground(Glass.page(this,s.valid()?(alert?Glass.TINT_ALERT:Glass.TINT_CALM):Glass.TINT_WARN));
+  LinearLayout c=column();c.setPadding(dp(20),dp(20),dp(20),dp(12));c.setClipToPadding(false);c.setClipChildren(false);c.setBackground(Glass.page(this,s.valid()?(alert?Glass.TINT_ALERT:caution?Glass.TINT_WARN:Glass.TINT_CALM):Glass.TINT_WARN));
   LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,-2);cp.setMargins(-dp(16),-dp(24),-dp(16),dp(4));body.addView(c,cp);
   LinearLayout hero=row();hero.setClipChildren(false);hero.addView(new Glass.Orb(this,accent,alert),heroDot());
   TextView title=text(ballistic?L.s(this,R.string.feat_ballistic_title):!s.valid()&&s.error.isEmpty()&&Repo.busy.get()?L.s(this,R.string.feat_checking):lost?L.s(this,R.string.feat_lost_title):s.title(this),32,INK,true);title.setTextSize(alert?28:26);title.setPadding(dp(4),0,0,0);hero.addView(title,new LinearLayout.LayoutParams(0,-2,1));c.addView(hero);
   if(alert){
    boolean[] official={false};long start=StatusNotifications.start(this,s,official);
-   TextView lasts=text(String.format(Locale.ROOT,L.s(this,official[0]?R.string.feat_lasts:R.string.feat_lasts_seen),duration(now-start),hhmm(start)),17,accent,true);lasts.setFontFeatureSettings("tnum");c.addView(lasts);
+   TextView lasts=text(String.format(Locale.ROOT,L.s(this,official[0]?R.string.feat_lasts:R.string.feat_lasts_seen),duration(now-start),hhmm(start)),17,accent,true);c.addView(lasts);
    c.addView(text(L.s(this,ballistic?R.string.feat_go_now:R.string.feat_go),15,INK,false));
    if(!ballistic&&!s.causes.isEmpty())c.addView(text(s.shortCause(this),15,INK,true));
+   if(!s.threats.isEmpty())c.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_caut_also),L.s(this,s.cautionTitle()).toLowerCase(Locale.ROOT)),15,INK,false));
   }else if(lost){c.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_lost_alert),moment(s.checked)),17,RED,true));c.addView(text(L.s(this,R.string.feat_lost_help),15,INK,false));}
-  else c.addView(text(L.s(this,s.valid()?R.string.feat_not_guarantee:R.string.ui_077),15,s.valid()?MUTED:INK,false));
+  else if(caution){
+   if(!s.threats.isEmpty())c.addView(text(L.s(this,R.string.feat_caut_help),15,INK,false));
+   else{List<String> names=new ArrayList<>();for(String id:s.parts.split(",")){String n=Place.towns(this).name(id);if(n!=null)names.add(n);}int more=names.size()-4;c.addView(text(String.join(", ",more>0?names.subList(0,4):names)+(more>0?" "+String.format(Locale.ROOT,L.s(this,R.string.feat_caut_more),more):""),17,GOLD,true));
+    c.addView(text(L.s(this,R.string.feat_caut_choose),15,INK,false));c.addView(link(L.s(this,R.string.feat_caut_pick),this::findPlace));}
+  }else c.addView(text(L.s(this,s.valid()?R.string.feat_not_guarantee:R.string.ui_077),15,s.valid()?MUTED:INK,false));
   gap(c,12);
-  if(urgent){Button go=primary(button(L.s(this,R.string.feat_shelter),this::toShelter));go.setTextSize(17);go.setMinHeight(dp(56));go.setMinimumHeight(dp(56));c.addView(go,new LinearLayout.LayoutParams(-1,-2));closest(c);
-   ViewGroup l=links();l.addView(link(L.s(this,R.string.ui_049),refresh));l.addView(link(L.s(this,R.string.feat_share),()->share(s)));c.addView(l);}
+  if(urgent){boolean near=closest(c);if(!near){Button go=primary(button(L.s(this,R.string.feat_shelter),this::toShelter));go.setTextSize(17);go.setMinHeight(dp(56));go.setMinimumHeight(dp(56));c.addView(go,new LinearLayout.LayoutParams(-1,-2));}
+   ViewGroup l=links();if(near)l.addView(link(L.s(this,R.string.feat_shelter_all),this::toShelter));l.addView(link(L.s(this,R.string.ui_049),refresh));l.addView(link(L.s(this,R.string.feat_share),()->share(s)));c.addView(l);}
   else{LinearLayout quick=row();Button a=button(L.s(this,R.string.feat_shelter),this::toShelter),b=s.valid()?button(L.s(this,R.string.feat_share),()->share(s)):primary(button(L.s(this,R.string.ui_049),refresh));
-   addWeighted(quick,s.valid()?a:b);addWeighted(quick,s.valid()?b:a);for(int i=0;i<2;i++)quick.getChildAt(i).setPadding(dp(8),0,dp(8),0);c.addView(quick,bleed(0));
+   addWeighted(quick,s.valid()?a:b);addWeighted(quick,s.valid()?b:a);for(int i=0;i<2;i++)quick.getChildAt(i).setPadding(dp(8),0,dp(8),0);
+   a.setText(iconLabel(R.drawable.ic_l_warehouse,L.s(this,R.string.feat_shelter)));a.setContentDescription(L.s(this,R.string.feat_shelter));((LinearLayout.LayoutParams)quick.getChildAt(0).getLayoutParams()).weight=1.4f;c.addView(quick,bleed(0));
    if(!s.valid())gap(c,8);}
-  stamp=text(stampText(s),12,MUTED,false);stamp.setFontFeatureSettings("tnum");
-  if(!urgent&&s.valid()){gap(c,4);LinearLayout foot=row();foot.addView(stamp,new LinearLayout.LayoutParams(0,-2,1));TextView again=link(L.s(this,R.string.ui_049),refresh);again.setPadding(dp(12),dp(10),0,dp(10));foot.addView(again);c.addView(foot);}else c.addView(stamp);
+  stamp=text(stampText(s),12,MUTED,false);
+  if(!urgent&&s.valid()){gap(c,4);LinearLayout foot=row();foot.addView(stamp,new LinearLayout.LayoutParams(0,-2,1));TextView again=link(L.s(this,R.string.feat_refresh),refresh);again.setPadding(dp(12),dp(10),0,dp(10));foot.addView(again);c.addView(foot);}else c.addView(stamp);
   if(s.placeKey.equals("31")&&s.via.equals("map"))c.addView(text(L.s(this,R.string.feat_kyiv_fallback),12,GOLD,false));
   if(!s.error.isEmpty())c.addView(text(L.error(this,s.error),12,GOLD,false));
+  if(Repo.skew!=0)c.addView(text(L.s(this,R.string.feat_clock_wrong),14,GOLD,false));
   gap(c,4);banner();
   // During an official alert the screen is about the alert: where it is flying (monitoring posts), what the region says,
   // the national map and the history. Power and statistics move down. When calm or unknown, the everyday order stays.
   if(urgent){vectorsCard(s);airforce(true);brief(s,5);official();ukraine();history();glance();}
   else{over(s);vectorsCard(s);airforce(false);glance();ukraine();history();official();brief(s,3);}
  }
+ /** A button label with a line icon in front, centred together with the text. */
+ CharSequence iconLabel(int icon,String label){android.text.SpannableString t=new android.text.SpannableString("\u00a0 \u00a0"+label);android.graphics.drawable.Drawable d=getDrawable(icon).mutate();d.setTint(INK);d.setBounds(0,0,dp(18),dp(18));
+  t.setSpan(new android.text.style.ImageSpan(d,android.text.style.ImageSpan.ALIGN_BOTTOM){@Override public int getSize(android.graphics.Paint p,CharSequence x,int a,int b,android.graphics.Paint.FontMetricsInt f){return dp(18);}
+   @Override public void draw(android.graphics.Canvas c,CharSequence x,int a,int b,float left,int top,int y,int bottom,android.graphics.Paint p){android.graphics.Paint.FontMetricsInt f=p.getFontMetricsInt();c.save();c.translate(left,y+(f.ascent+f.descent)/2f-dp(9));getDrawable().draw(c);c.restore();}},0,1,0);return t;}
  LinearLayout tile(){LinearLayout t=column();t.setPadding(dp(16),dp(12),dp(16),dp(16));t.setBackground(Glass.ripple(this,Glass.surface(this),20,Glass.light?0x14111827:0x14ffffff));Motion.press(t);return t;}
  void toHome(View v){v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);tab=2;render();}
  LinearLayout tileHead(LinearLayout t,int icon,int label){LinearLayout r=row();LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(dp(18),dp(18));ip.rightMargin=dp(8);r.addView(icon(icon,MUTED),ip);r.addView(text(L.s(this,label),14,MUTED,false),new LinearLayout.LayoutParams(0,-2,1));t.addView(r);gap(t,4);return r;}
- TextView figure(String s,int color){TextView t=text(s,17,color,true);t.setTextSize(20);t.setFontFeatureSettings("tnum");return t;}
+ TextView figure(String s,int color){TextView t=text(s,17,color,true);t.setTextSize(20);return t;}
  /** The day in three tiles; details live on the Home tab. */
  void glance(){
   java.time.ZonedDateTime kyiv=java.time.ZonedDateTime.now(java.time.ZoneId.of("Europe/Kyiv"));int minute=kyiv.getHour()*60+kyiv.getMinute();Place place=Place.current(this);
@@ -196,7 +215,7 @@ public class MainActivity extends Activity {
    else{
     t.setOnClickListener(this::toHome);hd.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_set_group),group),14,FAINT,false));
     Power.Schedule sch=PowerInfo.plan(this);Power.Day d=Power.forDate(sch,kyiv.toLocalDate().toString()),next=Power.forDate(sch,kyiv.toLocalDate().plusDays(1).toString());
-    if(d==null)t.addView(text(L.s(this,sch==null&&!Repo.prefs(this).getBoolean("powerError",false)?R.string.feat_power_loading:R.string.feat_power_failed),14,GOLD,false));
+    if(d==null)t.addView(text(powerMissing(sch,kyiv.toLocalDate()),14,GOLD,false));
     else if(d.emergency()){t.addView(figure(L.s(this,R.string.feat_power_emergency_title),GOLD));t.addView(text(L.s(this,R.string.feat_power_emergency_help),14,MUTED,false));}
     else if(d.waiting())t.addView(text(L.s(this,R.string.feat_power_waiting),14,MUTED,false));
     else if(!d.applies())t.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_power_status),d.status),14,MUTED,false));
@@ -205,18 +224,22 @@ public class MainActivity extends Activity {
      if(n.off&&change==1440&&next!=null&&next.applies()&&!next.off.isEmpty()&&next.off.get(0)[0]==0){change=next.off.get(0)[1];nextDay=true;}
      t.addView(figure(L.s(this,n.off?R.string.feat_power_off_now:R.string.feat_power_on_now),n.off?GOLD:INK));
      t.addView(text(change<0?L.s(this,R.string.feat_power_no_more):String.format(Locale.ROOT,L.s(this,n.off?R.string.feat_power_until_on:R.string.feat_power_until_off),(nextDay?L.s(this,R.string.feat_power_tomorrow).toLowerCase(Locale.ROOT)+" ":"")+Power.hm(change),duration((nextDay?1440-minute+change:change-minute)*60_000L)),14,MUTED,false));
-     gap(t,12);t.setClipChildren(false);t.addView(new Glass.PowerBar(this,d.off,minute,GOLD),new LinearLayout.LayoutParams(-1,dp(12)));hours(t);
+     gap(t,12);t.setClipChildren(false);t.addView(new Glass.PowerBar(this,d.off,minute,Glass.GOLD_FILL),new LinearLayout.LayoutParams(-1,dp(12)));hours(t);
     }
+    if(PowerInfo.emergencyNews(this)&&(d==null||!d.emergency()))t.addView(text(L.s(this,R.string.feat_power_maybe),14,GOLD,false));
+    if(sch!=null&&sch.agreement<0.9)t.addView(text(L.s(this,R.string.feat_power_differs),12,GOLD,false));
     if(sch!=null&&sch.checked>0&&System.currentTimeMillis()-sch.checked>3*3600_000L)t.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_power_stale),L.age(this,sch.checked,System.currentTimeMillis())),12,GOLD,false));
    }
    LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2);p.bottomMargin=dp(12);body.addView(t,p);
   }
+  if(!group.equals("-")&&PowerInfo.feed(this)==null){LinearLayout t=tile();t.setPadding(dp(20),dp(12),dp(20),dp(16));tileHead(t,R.drawable.ic_l_zap,R.string.feat_glance_power);t.addView(text(L.s(this,R.string.feat_power_nofeed_tile),14,MUTED,false));t.setOnClickListener(this::toHome);LinearLayout.LayoutParams q=new LinearLayout.LayoutParams(-1,-2);q.bottomMargin=dp(12);body.addView(t,q);}
   LinearLayout pair=row();pair.setGravity(Gravity.TOP);android.content.SharedPreferences p=Repo.prefs(this);
-  try{String b=p.getString("weatherBody","");if(!b.isEmpty()&&place.key.equals(p.getString("weatherKey",""))){Weather.Data w=Weather.parse(b);int sky=w.code>=0?City.sky(w.code):-1;long now=System.currentTimeMillis();double low=Weather.min(w,now,now+12*3600_000L);boolean night=skyView!=null&&skyView.night;
+  try{String b=p.getString("weatherBody","");if(!b.isEmpty()&&place.key.equals(p.getString("weatherKey",""))&&System.currentTimeMillis()-p.getLong("weatherFetched",0)<3*3600_000L){Weather.Data w=Weather.parse(b);int sky=w.code>=0?City.sky(w.code):-1;long now=System.currentTimeMillis();double low=Weather.min(w,now,now+12*3600_000L);boolean night=skyView!=null&&skyView.night;
    LinearLayout t=tile();tileHead(t,sky<0?R.drawable.ic_l_cloud:night&&sky==0?R.drawable.ic_l_moon:night&&sky==1?R.drawable.ic_l_cloud_moon:SKY_ICONS[sky],R.string.feat_weather_title);t.addView(figure(Weather.deg(w.now)+(sky>=0?", "+L.s(this,SKY[sky]):""),INK));if(!Double.isNaN(low))t.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_glance_low),Weather.deg(low)),14,MUTED,false));t.setOnClickListener(this::toHome);pair.addView(t,new LinearLayout.LayoutParams(0,-1,1));}}catch(Exception ignored){}
   City.Curfew cf=City.curfew(place.stateId,place.ids,place.names);
   if(cf!=null&&cf.rule!=null){int in=City.curfewIn(cf.rule,minute);LinearLayout t=tile();tileHead(t,R.drawable.ic_l_moon,R.string.feat_glance_curfew);t.addView(figure(Power.hm(cf.rule[0])+"–"+Power.hm(cf.rule[1]),in<=60?GOLD:INK));
-   t.addView(text(String.format(Locale.ROOT,L.s(this,in<0?R.string.feat_glance_left:R.string.feat_glance_in),duration(Math.abs(in)*60_000L)),14,MUTED,false));t.setOnClickListener(this::toHome);LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(0,-1,1);if(pair.getChildCount()>0)tp.leftMargin=dp(12);pair.addView(t,tp);}
+   t.addView(text(String.format(Locale.ROOT,L.s(this,in<0?R.string.feat_glance_left:R.string.feat_glance_in),duration(Math.abs(in)*60_000L)),14,MUTED,false));if(cf.varies)t.addView(text(L.s(this,R.string.feat_curfew_check),12,GOLD,false));t.setOnClickListener(this::toHome);LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(0,-1,1);if(pair.getChildCount()>0)tp.leftMargin=dp(12);pair.addView(t,tp);}
+  if(pair.getChildCount()==1)pair.getChildAt(0).setPadding(dp(20),dp(12),dp(20),dp(16));
   if(pair.getChildCount()>0){LinearLayout.LayoutParams q=new LinearLayout.LayoutParams(-1,-2);q.bottomMargin=dp(12);body.addView(pair,q);}
  }
  static String vectorKey(Vectors.Item it){return it.target+"|"+(it.to.isEmpty()?String.valueOf(it.bearing):it.to.toLowerCase(Locale.ROOT));}
@@ -271,9 +294,12 @@ public class MainActivity extends Activity {
  void banner(){
   boolean blocked=!mayNotify();if(!blocked&&monitored())return;String key=blocked?"bannerBlocked":"bannerSlow";if(System.currentTimeMillis()-Repo.prefs(this).getLong(key,0)<7L*24*3600_000L)return;
   int msg=blocked?(Voice.on(this)?R.string.feat_banner_blocked_voice:R.string.feat_banner_blocked):R.string.feat_banner_slow;
-  LinearLayout b=card(Glass.TINT_WARN);b.setPadding(dp(20),dp(12),dp(20),dp(4));b.addView(text(L.s(this,msg),14,INK,false));ViewGroup l=links();
-  l.addView(link(L.s(this,R.string.feat_turn_on),()->{if(blocked)appNotificationSettings();else{MonitorService.enable(this);h.postDelayed(()->{if(visible)render();},300);}}));
-  l.addView(link(L.s(this,R.string.feat_hide),()->{Repo.prefs(this).edit().putLong(key,System.currentTimeMillis()).apply();render();}));b.addView(l);
+  boolean urgent=urgent(Repo.get(this));LinearLayout b=card(Glass.TINT_WARN);LinearLayout top=row();LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(dp(20),dp(20));ip.rightMargin=dp(12);top.addView(icon(R.drawable.ic_l_bell_off,GOLD),ip);
+  top.addView(text(L.s(this,msg),15,INK,true),new LinearLayout.LayoutParams(0,-2,1));b.addView(top);
+  Button on=button(L.s(this,R.string.feat_turn_on),()->{if(blocked)appNotificationSettings();else{MonitorService.enable(this);h.postDelayed(()->{if(visible)render();},300);}});
+  LinearLayout acts=row();acts.setPadding(dp(32),dp(12),0,0);acts.addView(on,new LinearLayout.LayoutParams(-2,-2));
+  if(!urgent){TextView hide=link(L.s(this,R.string.feat_hide),()->{Repo.prefs(this).edit().putLong(key,System.currentTimeMillis()).apply();render();});hide.setTextColor(MUTED);hide.setPadding(dp(16),dp(10),dp(16),dp(10));acts.addView(hide,new LinearLayout.LayoutParams(-2,-2));}
+  b.addView(acts);
  }
  /** Half an hour after an all-clear this phone has seen: how long it was and what to mind outside. */
  void over(Repo.Snapshot s){
@@ -284,14 +310,16 @@ public class MainActivity extends Activity {
   c.addView(text(L.s(this,R.string.feat_over_help),15,INK,false));c.addView(link(L.s(this,R.string.feat_over_memo),()->{openMemos.add("debris");tab=3;render();View head=body.findViewWithTag("memo:debris");if(head!=null&&scroll!=null){ScrollView sv=scroll;sv.post(()->{Rect at=new Rect();try{head.getDrawingRect(at);sv.offsetDescendantRectToMyCoords(head,at);sv.scrollTo(0,Math.max(0,at.top-dp(12)));}catch(IllegalArgumentException ignored){}});}}));
  }
  /** Nearest shelter right in the alert card, only when the position is already allowed and recent. */
- void closest(LinearLayout c){
-  Place place=Place.current(this);if(!Repo.hasSpots(place)||Repo.spotsFetched(this)==0)return;
-  if((fix==null||SystemClock.elapsedRealtime()-fixAt>120_000)&&!take(5))return;
-  List<Spots.Spot> all=Repo.spotsLocal(this),list=place.kyiv()?Spots.nearest(all,Spots.SHELTER,fix[0],fix[1],3):known(all);if(list.isEmpty())return;Spots.Spot open=list.get(0);for(Spots.Spot y:list)if((y.flags&Spots.CLOSED)==0){open=y;break;}final Spots.Spot x=open;double far=Spots.meters(fix[0],fix[1],x.lat,x.lon);
-  if(x.address.isEmpty()||far>5_000)return;
-  gap(c,8);LinearLayout r=row();LinearLayout col=column();col.addView(text(Spots.distance(far,L.s(this,R.string.feat_unit_m),L.s(this,R.string.feat_unit_km)),15,INK,true));col.addView(text(x.address,14,INK,false));
-  if((x.flags&Spots.CLOSED)!=0)col.addView(text(L.s(this,R.string.feat_near_closed),12,GOLD,false));
-  r.addView(col,new LinearLayout.LayoutParams(0,-2,1));LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-2,-2);bp.leftMargin=dp(12);r.addView(button(L.s(this,R.string.feat_arrow),()->pointer(x)),bp);c.addView(r);
+ boolean closest(LinearLayout c){
+  Place place=Place.current(this);if(!Repo.hasSpots(place)||Repo.spotsFetched(this)==0)return false;
+  if((fix==null||SystemClock.elapsedRealtime()-fixAt>120_000)&&!take(5))return false;
+  List<Spots.Spot> all=Repo.spotsLocal(this),list=place.kyiv()?Spots.nearest(all,Spots.SHELTER,fix[0],fix[1],3):known(all);if(list.isEmpty())return false;Spots.Spot open=list.get(0);for(Spots.Spot y:list)if((y.flags&Spots.CLOSED)==0){open=y;break;}final Spots.Spot x=open;double far=Spots.meters(fix[0],fix[1],x.lat,x.lon);
+  if(x.address.isEmpty()||far>5_000)return false;
+  String far1=Spots.distance(far,L.s(this,R.string.feat_unit_m),L.s(this,R.string.feat_unit_km)),head=far1+" · "+L.s(this,R.string.feat_shelter_go);android.text.SpannableString label=new android.text.SpannableString(head+"\n"+x.address);
+  label.setSpan(new android.text.style.RelativeSizeSpan(14/17f),head.length(),label.length(),0);
+  Button go=primary(button("",()->pointer(x)));go.setText(label);go.setTextSize(17);go.setLineSpacing(dp(2),1);go.setMinHeight(dp(72));go.setMinimumHeight(dp(72));go.setPadding(dp(16),dp(12),dp(16),dp(12));c.addView(go,new LinearLayout.LayoutParams(-1,-2));
+  if((x.flags&Spots.CLOSED)!=0)c.addView(text(L.s(this,R.string.feat_near_closed),12,GOLD,false));
+  return true;
  }
  /** Offline list with distances and the arrow; the maps app only where there is no stored list. */
  void toShelter(){
@@ -328,11 +356,13 @@ public class MainActivity extends Activity {
   AlertHistory.Stats st=AlertHistory.stats(spans,seen,from,now);
   LinearLayout c=card(CARD);c.addView(text(L.s(this,R.string.feat_history_title),17,INK,true));
   if(official)c.addView(text(L.s(this,R.string.feat_history_official),12,FAINT,false));
-  c.addView(text(st.count==0?L.s(this,R.string.feat_history_none):String.format(Locale.ROOT,L.s(this,R.string.feat_history_summary),st.count,duration(st.total))+(st.active?" · "+L.s(this,R.string.feat_history_active):""),13,st.count==0?MINT:(st.active?RED:INK),false));
+  List<long[]> blind=AlertHistory.unwatched(json,from,now);long watched=now-from-AlertHistory.total(blind);boolean full=watched>=23*3600_000L;
+  if(st.count==0&&!full)c.addView(text(watched<10*60_000L?L.s(this,R.string.feat_history_new):String.format(Locale.ROOT,L.s(this,R.string.feat_history_part),duration(watched)),14,MUTED,false));
+  else c.addView(text(st.count==0?L.s(this,R.string.feat_history_none):String.format(Locale.ROOT,L.s(this,R.string.feat_history_summary),st.count,duration(st.total))+(st.active?" · "+L.s(this,R.string.feat_history_active):""),13,st.count==0?MINT:(st.active?RED:INK),false));
   List<long[]> bars=new ArrayList<>();for(AlertHistory.Span sp:spans)bars.add(new long[]{sp.start,AlertHistory.end(sp,seen,now)});
-  gap(c,12);c.addView(new Glass.Timeline(this,from,now,bars,seen==0?from:seen).reveal("history"),new LinearLayout.LayoutParams(-1,dp(12)));
+  gap(c,12);c.addView(new Glass.Timeline(this,from,now,bars,blind).reveal("history"),new LinearLayout.LayoutParams(-1,dp(12)));
   LinearLayout scale=row();String[] marks={hhmm(from),hhmm(from+6*3600_000L),hhmm(from+12*3600_000L),hhmm(from+18*3600_000L),L.s(this,R.string.feat_now)};
-  for(int i=0;i<marks.length;i++){TextView t=text(marks[i],10,MUTED,false);t.setGravity(i==0?Gravity.START:i==marks.length-1?Gravity.END:Gravity.CENTER);scale.addView(t,new LinearLayout.LayoutParams(0,-2,1));}c.addView(scale);
+  for(int i=0;i<marks.length;i++){TextView t=text(marks[i],10,MUTED,false);t.setGravity(i==0?Gravity.START:i==marks.length-1?Gravity.END:Gravity.CENTER);scale.addView(t,new LinearLayout.LayoutParams(0,-2,i==0||i==marks.length-1?1:2));}c.addView(scale);
   int shown=0;for(int i=spans.size()-1;i>=0&&shown<4;i--){AlertHistory.Span sp=spans.get(i);long end=AlertHistory.end(sp,seen,now);if(end<from)break;shown++;
    c.addView(text((sp.partial?"≤ ":"")+hhmm(sp.start)+" – "+(sp.open()&&end==now?L.s(this,R.string.feat_now):hhmm(end))+" · "+duration(end-sp.start)+(sp.partial?" · "+L.s(this,R.string.feat_history_partial):"")+(official&&!AlertHistory.cause(json,sp.start).isEmpty()?" · "+L.causes(this,AlertHistory.cause(json,sp.start)):""),12,sp.open()?RED:MUTED,false));}
   c.addView(text(L.s(this,official?R.string.feat_history_official_note:R.string.feat_history_note),11,MUTED,false));
@@ -353,6 +383,11 @@ public class MainActivity extends Activity {
    c.addView(link(L.s(this,R.string.ui_054),()->open(p.url)));}
   ViewGroup chs=links();for(String ch:channels)chs.addView(link("@"+ch,()->open("https://t.me/"+ch)));c.addView(chs);
  }
+ /** Why there is no schedule for today: our download, the supplier, or this queue. */
+ String powerMissing(Power.Schedule sch,java.time.LocalDate day){
+  if(Repo.prefs(this).getBoolean("powerError",false))return L.s(this,R.string.feat_power_failed);if(sch==null)return L.s(this,R.string.feat_power_loading);
+  if(Power.covers(PowerInfo.body(this),day.toString()))return String.format(Locale.ROOT,L.s(this,R.string.feat_power_queue_none),PowerInfo.choice(this));
+  return String.format(Locale.ROOT,L.s(this,R.string.feat_power_unpublished),String.format(Locale.ROOT,"%02d.%02d",day.getDayOfMonth(),day.getMonthValue()));}
  void power(){
   android.content.SharedPreferences p=Repo.prefs(this);Power.Feed feed=PowerInfo.feed(this);String group=PowerInfo.choice(this);
   if(group.equals("-"))return;
@@ -362,10 +397,11 @@ public class MainActivity extends Activity {
    gap(c,12);c.addView(primary(button(L.s(this,R.string.feat_power_choose),this::chooseGroup)),new LinearLayout.LayoutParams(-1,-2));
    ViewGroup l=links();if(Power.feeds(feed.state).size()>1)l.addView(link(L.s(this,R.string.feat_power_operator),this::chooseFeed));l.addView(link(L.s(this,R.string.feat_power_site),()->open(feed.site)));l.addView(link(L.s(this,R.string.feat_power_hide),()->{PowerInfo.choose(this,"-");render();}));c.addView(l);return;}
   c.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_power_source),feed.operator,group),14,MUTED,false));
+  if(PowerInfo.emergencyNews(this))c.addView(text(L.s(this,R.string.feat_power_maybe),14,GOLD,false));
   Power.Schedule sch=PowerInfo.plan(this);
   java.time.ZonedDateTime kyiv=java.time.ZonedDateTime.now(java.time.ZoneId.of("Europe/Kyiv"));String today=kyiv.toLocalDate().toString(),tomorrow=kyiv.toLocalDate().plusDays(1).toString();int minute=kyiv.getHour()*60+kyiv.getMinute();
   Power.Day d=Power.forDate(sch,today),next=Power.forDate(sch,tomorrow);
-  if(d==null){c.addView(text(L.s(this,sch==null?(p.getBoolean("powerError",false)?R.string.feat_power_failed:R.string.feat_power_loading):R.string.feat_power_failed),13,GOLD,false));}
+  if(d==null){c.addView(text(powerMissing(sch,kyiv.toLocalDate()),14,GOLD,false));}
   else{
    if(d.emergency()){gap(c,8);c.addView(text(L.s(this,R.string.feat_power_emergency_title),24,GOLD,true));c.addView(text(L.s(this,R.string.feat_power_emergency_help),14,MUTED,false));}
    else if(d.applies()){Power.Now n=Power.at(d,minute);int change=n.change;boolean nextDay=false;
@@ -379,7 +415,8 @@ public class MainActivity extends Activity {
   }
   if(next!=null)dayBlock(c,L.s(this,R.string.feat_power_tomorrow),next,-1);
   if(d!=null){LinearLayout legend=row();legend.setPadding(0,dp(8),0,0);boolean em=d.emergency()||(next!=null&&next.emergency());
-   legendItem(legend,Glass.ON_FILL,L.s(this,R.string.feat_power_legend_on));legendItem(legend,GOLD,L.s(this,R.string.feat_power_legend_off));if(em)legendItem(legend,Glass.RAISED,L.s(this,R.string.feat_power_legend_unknown));c.addView(legend);}
+   if(d.applies()||(next!=null&&next.applies())){legendItem(legend,Glass.solid(this,Glass.ON_FILL,3,0),L.s(this,R.string.feat_power_legend_on));legendItem(legend,Glass.solid(this,Glass.GOLD_FILL,3,0),L.s(this,R.string.feat_power_legend_off));}
+   if(em)legendItem(legend,new Glass.Hatch(this),L.s(this,R.string.feat_power_legend_unknown));c.addView(legend);}
   if(sch!=null&&sch.checked>0&&System.currentTimeMillis()-sch.checked>3*3600_000L)c.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_power_stale),L.age(this,sch.checked,System.currentTimeMillis())),13,GOLD,false));
   else if(sch!=null&&sch.agreement<0.9)c.addView(text(L.s(this,R.string.feat_power_differs),13,GOLD,false));
   long fetched=p.getLong("powerFetched",0);
@@ -401,7 +438,7 @@ public class MainActivity extends Activity {
   if(d.applies()){gap(c,4);if(d.off.isEmpty())c.addView(text(L.s(this,R.string.feat_power_none_day),14,MINT,false));
    else{List<String> parts=new ArrayList<>();for(int[] o:d.off)parts.add(Power.hm(o[0])+"–"+Power.hm(o[1]));TextView t=text(String.join("  ·  ",parts),14,MUTED,false);c.addView(t);}}
  }
- void legendItem(LinearLayout row,int color,String label){View sw=new View(this);sw.setBackground(Glass.solid(this,color,3,0));LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(10),dp(10));lp.rightMargin=dp(4);row.addView(sw,lp);
+ void legendItem(LinearLayout row,android.graphics.drawable.Drawable mark,String label){View sw=new View(this);sw.setBackground(mark);LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(dp(10),dp(10));lp.rightMargin=dp(4);row.addView(sw,lp);
   TextView t=text(label,12,FAINT,false);t.setPadding(0,0,dp(12),0);row.addView(t);}
  static final int[] DISTRICT_NAMES={R.string.feat_district_holosiiv,R.string.feat_district_darnytsia,R.string.feat_district_desna,R.string.feat_district_dnipro,R.string.feat_district_obolon,R.string.feat_district_pechersk,R.string.feat_district_podil,R.string.feat_district_sviatoshyn,R.string.feat_district_solomianka,R.string.feat_district_shevchenko};
  String districtName(String key){for(int i=0;i<Home.DISTRICTS.length;i++)if(Home.DISTRICTS[i].equals(key))return L.s(this,DISTRICT_NAMES[i]);return L.s(this,R.string.feat_home_district_all);}
@@ -419,7 +456,7 @@ public class MainActivity extends Activity {
   if(w==null&&!place.kyiv()&&channels.isEmpty())return;
   LinearLayout c=card(CARD);c.addView(text(L.s(this,channels.isEmpty()&&!place.kyiv()?R.string.feat_weather_title:R.string.feat_home_title),17,INK,true));
   if(w!=null){
-   LinearLayout r=row();TextView big=text(Weather.deg(w.now),32,INK,true);big.setFontFeatureSettings("tnum");r.addView(big);
+   LinearLayout r=row();TextView big=text(Weather.deg(w.now),32,INK,true);r.addView(big);
    LinearLayout col=column();col.setPadding(dp(12),0,0,0);double low=Weather.min(w,now,now+12*3600_000L);
    if(!Double.isNaN(w.feels))col.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_weather_feels),Weather.deg(w.feels)),14,MUTED,false));
    if(!Double.isNaN(low))col.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_weather_low),Weather.deg(low)),14,MUTED,false));
@@ -578,7 +615,8 @@ public class MainActivity extends Activity {
   LinearLayout c=card(CARD);c.addView(text(L.s(this,kyiv?R.string.feat_near_title:R.string.feat_near_title_ua),17,INK,true));
   if(!Repo.hasSpots(place)){c.addView(text(L.s(this,R.string.feat_near_nodata),14,MUTED,false));gap(c,8);c.addView(primary(button(L.s(this,R.string.feat_search_maps),this::shelter)),new LinearLayout.LayoutParams(-1,-2));return;}
   long got=Repo.spotsFetched(this);
-  if(got==0){c.addView(text(L.s(this,kyiv?R.string.feat_near_loading:R.string.feat_near_loading_ua),14,MUTED,false));gap(c,8);c.addView(primary(button(L.s(this,R.string.feat_search_maps),this::shelter)),new LinearLayout.LayoutParams(-1,-2));return;}
+  if(got==0){long bad=Repo.spotsError(this);c.addView(text(bad>0&&!Repo.extraBusy.get()?String.format(Locale.ROOT,L.s(this,R.string.feat_near_failed),moment(bad)):L.s(this,kyiv?R.string.feat_near_loading:R.string.feat_near_loading_ua),14,bad>0?GOLD:MUTED,false));
+   if(bad>0)c.addView(link(L.s(this,R.string.feat_near_retry),()->{Repo.spotsRetry(this);Repo.refresh(this,()->{if(visible)render();});}));gap(c,8);c.addView(primary(button(L.s(this,R.string.feat_search_maps),this::shelter)),new LinearLayout.LayoutParams(-1,-2));return;}
   if(fix==null){c.addView(text(L.s(this,kyiv?R.string.feat_near_help:R.string.feat_near_help_ua),14,MUTED,false));gap(c,8);
    c.addView(primary(button(L.s(this,locating?R.string.geo_wait:R.string.feat_near_find),this::locate)),new LinearLayout.LayoutParams(-1,-2));c.addView(link(L.s(this,R.string.feat_search_maps),this::shelter));}
   else{
@@ -621,12 +659,13 @@ public class MainActivity extends Activity {
    TextView b=text(shorten(x.text,260),15,INK,false);b.setTextIsSelectable(true);c.addView(b);}
   c.addView(link("@"+City.AIRFORCE,()->open("https://t.me/"+City.AIRFORCE)));
  }
+ /** Ukrenergo writes for the whole country, so its posts are shown everywhere, whichever oblasts they name. */
  void energy(){
   Repo.Source e=Repo.energy;if(e==null)return;long now=System.currentTimeMillis();List<Engine.Post> list=new ArrayList<>();
-  for(Engine.Post x:e.posts)if(Engine.fresh(x.time,now,36*3600_000L)&&City.energy(x.text)&&Place.current(this).scope(this,x.text)!=Local.OTHER)list.add(x);list.sort((a,b)->Long.compare(b.time,a.time));
+  for(Engine.Post x:e.posts)if(Engine.fresh(x.time,now,36*3600_000L)&&City.energy(x.text))list.add(x);list.sort((a,b)->Long.compare(b.time,a.time));
   LinearLayout c=card(CARD);c.addView(text(L.s(this,R.string.feat_energy_title),17,INK,true));
   if(!trouble(c,e,City.ENERGY,25*60_000L)&&list.isEmpty())c.addView(text(L.s(this,R.string.feat_energy_none),14,MUTED,false));
-  int n=0;for(Engine.Post x:list){if(n++==2)break;gap(c,8);c.addView(text("@"+City.ENERGY+" · "+L.age(this,x.time,now),12,FAINT,false));TextView b=text(shorten(x.text,300),14,INK,false);b.setTextIsSelectable(true);c.addView(b);c.addView(link(L.s(this,R.string.ui_054),()->open(x.url)));}
+  int n=0;for(Engine.Post x:list){if(n++==2)break;gap(c,8);c.addView(text("@"+City.ENERGY+" · "+L.age(this,x.time,now)+(Regions.mentions(Place.current(this).stateId,x.text)?" · "+L.s(this,R.string.feat_energy_mine):""),12,FAINT,false));TextView b=text(shorten(x.text,n==1?900:300),14,INK,false);b.setTextIsSelectable(true);c.addView(b);c.addView(link(L.s(this,R.string.ui_054),()->open(x.url)));}
   c.addView(text(L.s(this,R.string.feat_energy_help),12,FAINT,false));
  }
  void editRoute(){
@@ -701,7 +740,7 @@ public class MainActivity extends Activity {
   LinearLayout head=row();head.addView(text(L.s(this,R.string.feat_bag_title),17,INK,true),new LinearLayout.LayoutParams(0,-2,1));TextView cnt=text(done+" / "+BAG.length,14,done==BAG.length?MINT:MUTED,true);cnt.setFontFeatureSettings("tnum");head.addView(cnt);c.addView(head);
   Glass.Progress bar=new Glass.Progress(this,done/(float)BAG.length);LinearLayout.LayoutParams bl=new LinearLayout.LayoutParams(-1,dp(4));bl.setMargins(0,dp(8),0,dp(8));c.addView(bar,bl);
   for(int i=0;i<BAG.length;i++){String k=BAG[i];CheckBox cb=new CheckBox(this);cb.setText(L.s(this,BAG_TEXT[i]));cb.setTextColor(INK);cb.setTextSize(15);cb.setButtonTintList(android.content.res.ColorStateList.valueOf(ACCENT));cb.setChecked(p.getBoolean("bag_"+k,false));cb.setPadding(dp(8),dp(8),0,dp(8));
-   cb.setOnCheckedChangeListener((b,on)->{p.edit().putBoolean("bag_"+k,on).apply();int n=0;for(String x:BAG)if(p.getBoolean("bag_"+x,false))n++;cnt.setText(n+" / "+BAG.length);cnt.setTextColor(n==BAG.length?MINT:MUTED);bar.set(n/(float)BAG.length);});c.addView(cb);}
+   cb.setOnCheckedChangeListener((b,on)->{p.edit().putBoolean("bag_"+k,on).apply();int n=0;for(String x:BAG)if(p.getBoolean("bag_"+x,false))n++;cnt.setText(n+" / "+BAG.length);cnt.setTextColor(n==BAG.length?MINT:MUTED);bar.set(n/(float)BAG.length);});LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,-2);cp.leftMargin=-dp(7);c.addView(cb,cp);}
   long checked=p.getLong("bagChecked",0),now=System.currentTimeMillis();boolean stale=checked==0||now-checked>30L*24*3600_000L;
   gap(c,8);c.addView(text(checked==0?L.s(this,R.string.feat_bag_never):String.format(Locale.ROOT,L.s(this,R.string.feat_bag_checked),Engine.clock(checked).substring(0,5)),14,stale?GOLD:MUTED,false));
   ViewGroup l=links();l.addView(link(L.s(this,R.string.feat_bag_mark),()->{p.edit().putLong("bagChecked",System.currentTimeMillis()).apply();render();}));l.addView(link(L.s(this,R.string.feat_memo_source_dsns),()->open(DSNS_BAG)));c.addView(l);
@@ -778,18 +817,29 @@ public class MainActivity extends Activity {
  /** Previews lose empty lines; the feed keeps the original text. */
  static String tight(String t){return t.replaceAll("\\s*\n\\s*\n\\s*","\n").trim();}
  static String shorten(String t,int max){t=tight(t);return t.length()>max?t.substring(0,max).trim()+"…":t;}
+ /** Lines that only advertise a channel are dropped from the end of a post on screen; the original stays one tap away. */
+ static String clean(String t){
+  String[] l=tight(t).split("\n");int n=l.length;
+  while(n>1){String x=l[n-1].toLowerCase(Locale.ROOT).trim();boolean ad=x.length()<90&&x.matches(Engine.PROMO);if(!ad&&x.matches(".*[\\p{L}\\p{N}].*"))break;n--;}
+  return String.join("\n",Arrays.copyOf(l,n));}
+ final Set<String> openPosts=new HashSet<>();
+ String day(long t){return java.time.Instant.ofEpochMilli(t).atZone(java.time.ZoneId.of("Europe/Kyiv")).format(java.time.format.DateTimeFormatter.ofPattern("d MMMM",Locale.forLanguageTag(L.code(this))));}
  void feedCards(Repo.Snapshot s,List<List<Engine.Post>> groups,int limit){
-  long now=System.currentTimeMillis();int count=0,total=Math.min(limit,groups.size());
+  long now=System.currentTimeMillis();int count=0,total=Math.min(limit,groups.size());String shownDay=day(now);
   for(List<Engine.Post> group:groups){if(count++>=limit)break;int k=0;
    for(Engine.Post p:group){Repo.Source src=findSource(s,p.source);boolean broken=src==null||!src.error.isEmpty()||!Engine.fresh(src.checked,now,Engine.STATUS_TTL),stale=broken||!Engine.fresh(p.time,now,Engine.RECENT);
-    boolean first=count==1&&k==0,last=count==total&&k==group.size()-1;LinearLayout r=row();r.setGravity(Gravity.TOP);
-    TextView when=text(moment(p.time).replace(" ","\n"),14,stale?MUTED:INK,true);when.setFontFeatureSettings("tnum");when.setPadding(0,dp(10),0,0);r.addView(when,new LinearLayout.LayoutParams(dp(48),-2));
+    boolean first=count==1&&k==0,last=count==total&&k==group.size()-1;String day=day(p.time);
+    if(!day.equals(shownDay)){shownDay=day;TextView t=text(day,14,MUTED,true);t.setPadding(dp(4),dp(first?0:8),dp(4),dp(8));body.addView(t);first=true;}
+    LinearLayout r=row();r.setGravity(Gravity.TOP);
+    TextView when=text(hhmm(p.time),14,stale?MUTED:INK,true);when.setFontFeatureSettings("tnum");when.setPadding(0,dp(10),0,0);r.addView(when,new LinearLayout.LayoutParams(dp(48),-2));
     r.addView(new Glass.Rail(this,kind(p.source)!=R.string.ui_039,first,last),new LinearLayout.LayoutParams(dp(24),-1));
     LinearLayout c=column();c.setPadding(dp(8),0,0,dp(12));LinearLayout h=row();TextView who=text("@"+p.source,14,INK,true);who.setSingleLine(true);who.setEllipsize(android.text.TextUtils.TruncateAt.END);h.addView(who,new LinearLayout.LayoutParams(0,-2,1));
-    TextView original=link(L.s(this,R.string.ui_054),()->open(p.url));original.setPadding(dp(12),0,0,0);h.addView(original,new LinearLayout.LayoutParams(-2,dp(40)));original.setMinHeight(dp(40));c.addView(h);
-    TextView meta=text((stale?L.s(this,R.string.ui_013):"")+L.s(this,kind(p.source))+(stale?"":" · "+L.age(this,p.time,now))+(districtChosen()&&Place.local(this,p)?L.s(this,R.string.ui_002):""),12,broken?GOLD:FAINT,false);meta.setPadding(0,0,0,dp(4));c.addView(meta);
+    TextView original=link(L.s(this,R.string.ui_054),()->open(p.url));original.setTextColor(MUTED);original.setPadding(dp(12),0,0,0);h.addView(original,new LinearLayout.LayoutParams(-2,dp(40)));original.setMinHeight(dp(40));c.addView(h);
+    TextView meta=text(L.s(this,kind(p.source))+" · "+L.age(this,p.time,now)+(districtChosen()&&Place.local(this,p)?L.s(this,R.string.ui_002):""),12,broken?GOLD:FAINT,false);meta.setPadding(0,0,0,dp(4));c.addView(meta);
     if(group.size()>1&&k==0)c.addView(text(L.s(this,R.string.ui_073)+group.size()+L.s(this,R.string.ui_003)+" · "+L.s(this,R.string.ui_027),12,GOLD,false));
-    TextView quote=text(p.text,15,INK,false);quote.setTextIsSelectable(true);quote.setLineSpacing(dp(4),1);c.addView(quote);
+    String full=clean(p.text);boolean cut=full.length()>420&&!openPosts.contains(p.url);
+    TextView quote=text(cut?shorten(full,300):full,15,INK,false);quote.setTextIsSelectable(true);quote.setLineSpacing(dp(4),1);c.addView(quote);
+    if(cut)c.addView(link(L.s(this,R.string.feat_show_all),()->{openPosts.add(p.url);render();}));
     r.addView(c,new LinearLayout.LayoutParams(0,-2,1));LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-1,-2);rp.setMargins(dp(4),0,dp(4),0);body.addView(r,rp);k++;}
   }
  }

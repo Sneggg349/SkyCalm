@@ -23,7 +23,7 @@ public class Shots{
   Repo.prefs(c).edit().putString("appTheme",theme).putString("language",System.getProperty("lang","uk")).putString("powerGroup","1.1").putBoolean("autoEnabled",false).putBoolean("autoAskedNotifications",true).putString("place","{\"ids\":[\"31\"],\"names\":[\"м. Київ\"]}").putString("kyivDistrict","sviatoshyn").apply();
   Repo.uiVisible=true;boolean[] ready={false};AlertMap.load(c,()->ready[0]=true);
   Repo.refresh(c,null);long t=System.currentTimeMillis();
-  while(System.currentTimeMillis()-t<45000&&(Repo.busy.get()||System.currentTimeMillis()-t<20000)){Thread.sleep(200);idle(50);}
+  while(System.currentTimeMillis()-t<45000&&(Repo.loading()||System.currentTimeMillis()-t<20000)){Thread.sleep(200);idle(50);}
   Repo.lastAttempt=System.currentTimeMillis();
   System.out.println("state="+Repo.get(c).state+" valid="+Repo.get(c).valid()+" err="+Repo.get(c).error+" map="+ready[0]);
   if(System.getProperty("q")!=null)RuntimeEnvironment.setQualifiers(System.getProperty("q"));

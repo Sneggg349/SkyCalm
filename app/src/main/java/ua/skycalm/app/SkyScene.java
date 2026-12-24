@@ -51,9 +51,12 @@ final class SkyScene extends View {
  /** Open sky: from edge to edge behind the place name, no rounded corners; `sheet` is the part covered by the page. */
  boolean open;int sheet;float cropFrom,cropWidth;
  SkyScene open(int sheet){open=true;this.sheet=sheet;return this;}
+ /** A low band behind the header of the other tabs: the same sky and city, without the moon, which would sit behind the text. */
+ private boolean band;
+ SkyScene strip(){open=true;band=true;return this;}
  /** Keeps the sun and moon inside a cropped widget slice so they are never half-cut on an edge. */
  SkyScene crop(float from,float width){cropFrom=from;cropWidth=width;return this;}
- private float unit(int w,int h){return open?Math.min(h/148f,w/310f):h/148f;}
+ private float unit(int w,int h){return band?h/190f:open?Math.min(h/148f,w/310f):h/148f;}
  /** Colour at the very top, so the status bar continues the sky. */
  int top(){sky();return colors[0];}
  private final int[] colors=new int[3];
@@ -109,7 +112,8 @@ final class SkyScene extends View {
   if(nightK>0)for(int i=0;i<54;i++){float tw=i%6==0?.62f+.38f*(float)Math.sin(t*(.7f+rnd(i+900)*.9f)+i):1;float a=(.25f+.65f*rnd(i+300))*tw*nightK*clear;p.setColor(0xffffffff);p.setAlpha(Math.round(255*a));c.drawCircle(rnd(i+100)*w,rnd(i+200)*h*.62f,(.45f+.75f*rnd(i+400)*rnd(i+500))*d,p);}
   float ox=w*(.1f+.8f*(float)Math.max(0,Math.min(1,sunX))),arc=(float)Math.sin(Math.PI*Math.max(0,Math.min(1,sunX))),oy=open?Math.max(h*(.5f-.3f*arc),92*d):h*(.5f-.3f*arc);
   if(cropWidth>0){ox=cropFrom+cropWidth*.68f;oy=Math.min(oy,h*.36f);}
-  if(night)moon(c,ox,oy,9*u,mid,clear*Math.max(.35f,nightK));
+  if(band){} // no sun or moon behind the text
+  else if(night)moon(c,ox,oy,9*u,mid,clear*Math.max(.35f,nightK));
   else{float a=(overcast?.3f:1)*(1-fog*.8f)*(1-alert);p.setColor(0xfffff3d6);p.setAlpha(Math.round(22*a));c.drawCircle(ox,oy,26*u,p);p.setAlpha(Math.round(48*a));c.drawCircle(ox,oy,16*u,p);p.setAlpha(Math.round(240*a));c.drawCircle(ox,oy,9*u,p);}
 
   if(alert>0)for(int i=0;i<3;i++){ // searchlights: slow, out of step, from fixed posts behind the far bank
@@ -117,14 +121,14 @@ final class SkyScene extends View {
    beam.rewind();beam.moveTo(bx-nx*1.2f*u,by-ny*1.2f*u);beam.lineTo(ex-nx*r,ey-ny*r);beam.lineTo(ex+nx*r,ey+ny*r);beam.lineTo(bx+nx*1.2f*u,by+ny*1.2f*u);beam.close();
    int a=Math.round((cropWidth>0?74:96)*alert);p.setColor(0xffffffff);p.setShader(new LinearGradient(bx,by,ex,ey,(a<<24)|0xfff0e0,0x00fff0e0,Shader.TileMode.CLAMP));c.drawPath(beam,p);p.setShader(null);}
 
-  if(weather>=1&&weather!=2){int cloud=Motion.mix(Motion.mix(Motion.mix(mid,0xff5a678a,.38f),0xfff2f6fa,dayK),0xff4d1a26,alert);for(int i=0;i<4;i++){float sp=(2.2f+i)*u,cw=(64+26*i)*u,x=((rnd(i+40)*(w+cw)+t*sp)%(w+cw))-cw;cloud(c,x,h*(.14f+.11f*i),cw,u,cloud,(dayK>.5f?.55f:.8f)*(1-fog));}}
+  if(weather>=1&&weather!=2){int cloud=Motion.mix(Motion.mix(Motion.mix(mid,0xff5a678a,.38f),0xfff2f6fa,dayK),0xff4d1a26,alert);for(int i=0;i<4;i++){float sp=(2.2f+i)*u,cw=(64+26*i)*u,x=((rnd(i+40)*(w+cw)+t*sp)%(w+cw))-cw;cloud(c,x,h*(.14f+.11f*i),cw,u,cloud,(dayK>.5f?.5f:.55f)*(1-fog),ox,oy);}}
 
   int farC=Motion.mix(Motion.mix(Motion.mix(0xff0e1530,0xff4f7092,dayK),0xff5a4a6b,dusk*.5f),0xff35101b,alert),nearC=Motion.mix(Motion.mix(0xff070b18,0xff2c4460,dayK),0xff17080e,alert);farC=Motion.mix(farC,f2,fog*.35f);nearC=Motion.mix(nearC,f1,fog*.5f);
   p.setColor(farC);line.draw(c,p);p.setColor(nearC);c.drawPath(near,p);if(sheet>0)c.drawRect(0,h-1,w,getHeight(),p);
   // Lit windows need dusk and electricity: during a planned outage only a few battery lights remain, and they are cold.
   float evening=1-span(sun,0,8);java.time.LocalTime lt=java.time.LocalTime.now(Weather.KYIV);float awake=lt.getHour()<6&&lt.getHour()>=1?.35f:1;
   if(evening>0)for(int i=0;i<wins;i++){float r=win[i*3+2];boolean battery=r<.07f;if(dark?!battery:r>awake*(1-alert*.45f))continue;p.setColor(dark?0xffbcd0ff:r<.5f?0xffffd58a:0xffffc163);p.setAlpha(Math.round((dark?150:225)*evening*(1-fog*.7f)));c.drawRect(win[i*3],win[i*3+1],win[i*3]+2*u,win[i*3+1]+2.8f*u,p);}
-  if(line.lightX>=0&&night){double wave=line.lighthouse?Math.pow(Math.max(0,Math.sin(t*.9)),6):Math.max(0,Math.sin(t*2));float a=(Motion.on()?.35f+.65f*(float)wave:1)*(1-fog*.6f);p.setColor(line.lightColor);
+  if(line.lightX>=0&&night&&!band){double wave=line.lighthouse?Math.pow(Math.max(0,Math.sin(t*.9)),6):Math.max(0,Math.sin(t*2));float a=(Motion.on()?.35f+.65f*(float)wave:1)*(1-fog*.6f);p.setColor(line.lightColor);
    if(line.lighthouse){p.setAlpha(Math.round(60*a));c.drawCircle(line.lightX,line.lightY,7*u,p);}p.setAlpha(Math.round(255*a));c.drawCircle(line.lightX,line.lightY,(line.lighthouse?1.8f:1.3f)*u,p);} // obstruction light or a lighthouse
 
   if(weather==3||weather==4||weather==6){p.setColor(0xffcfe0f5);p.setStrokeWidth(.8f*d);p.setAlpha(Math.round((weather==3?60:95)*(1-fog)));for(int i=0;i<(weather==3?26:52);i++){float sp=(150+90*rnd(i+70))*u,y=(rnd(i+80)*h+t*sp)%(h+12*u)-12*u,x=rnd(i+90)*(w+20*u)-y*.12f;c.drawLine(x,y,x-1.1f*u,y+9*u,p);}}
@@ -135,8 +139,12 @@ final class SkyScene extends View {
   if(open){float sh=104*d;if(scrimGrad==null||scrimH!=sh){scrimH=sh;scrimGrad=new LinearGradient(0,0,0,sh,0x2e000000,0,Shader.TileMode.CLAMP);}p.setColor(0xffffffff);p.setAlpha(255);p.setShader(scrimGrad);c.drawRect(0,0,w,sh,p);p.setShader(null);} // keeps the place name readable
   c.restore();next(alert,mist);
  }
- /** Long flat layers with a soft top edge: high cloud over a wide river city, not cartoon puffs. */
- private void cloud(Canvas c,float x,float y,float cw,float u,int color,float a){float h=cw*.085f;for(int i=0;i<3;i++){float lw=cw*(i==0?.5f:i==1?1:.66f),lx=x+cw*(i==0?.22f:i==1?0:.26f),ly=y+(i-1)*h;p.setShader(new LinearGradient(lx,0,lx+lw,0,new int[]{color&0xffffff,(Math.round(255*a)<<24)|color&0xffffff,(Math.round(255*a)<<24)|color&0xffffff,color&0xffffff},new float[]{0,.28f,.7f,1},Shader.TileMode.CLAMP));p.setColor(0xffffffff);c.drawRect(lx,ly,lx+lw,ly+h,p);}p.setShader(null);}
+ /** Long flat banks with soft edges, the same material as the fog; they thin out in front of the sun or moon. */
+ private static final float[][] BANK={{.5f,0,.5f},{.34f,-.09f,.33f},{.66f,.07f,.25f}};
+ private void cloud(Canvas c,float x,float y,float cw,float u,int color,float a,float ox,float oy){
+  for(float[] b:BANK){float cx=x+cw*b[0],cy=y+cw*b[1]*.55f,rr=cw*b[2],dx=Math.max(0,Math.abs(ox-cx)-rr),dy=Math.abs(oy-cy)-rr*.17f,far=(float)Math.hypot(dx,Math.max(0,dy))/(14*u),k=a*(.35f+.65f*Math.min(1,far));int col=color&0xffffff,full=(Math.round(255*k)<<24)|col;
+   c.save();c.translate(cx,cy);c.scale(1,.17f);p.setColor(0xffffffff);p.setShader(new RadialGradient(0,0,rr,new int[]{full,full,col},new float[]{0,.35f,1},Shader.TileMode.CLAMP));c.drawCircle(0,0,rr,p);p.setShader(null);c.restore();}
+ }
  /** Moon disc with today's lit part and a soft atmospheric halo. */
  private void moon(Canvas c,float x,float y,float r,int sky,float a){
   if(a<=0)return;double ph=moonPhase;p.setColor(0xfff4efdf);p.setAlpha(Math.round(22*a));c.drawCircle(x,y,r*1.85f,p);p.setAlpha(Math.round(14*a));c.drawCircle(x,y,r,p);

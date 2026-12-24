@@ -31,6 +31,8 @@ public final class AlertHistory {
   if(state==1&&open!=null&&gap){open.end=seen;Span s=new Span();s.start=when;s.partial=true;list.add(s);}
   JSONArray a=new JSONArray();
   try{
+   if(!j.has("first"))j.put("first",seen==0?when:seen);
+   if(seen>0&&gap){JSONArray g=j.optJSONArray("gaps"),k=new JSONArray();if(g!=null)for(int i=0;i<g.length();i++)if(g.getJSONArray(i).getLong(1)>=when-KEEP)k.put(g.getJSONArray(i));k.put(new JSONArray().put(seen).put(when));j.put("gaps",k);}
    for(Span s:list){if(!s.open()&&s.end<when-KEEP)continue;JSONObject o=new JSONObject().put("s",s.start).put("p",s.partial);if(!s.open())o.put("e",s.end);a.put(o);}
    j.put("spans",a).put("last",state).put("seen",when);
   }catch(JSONException ignored){}
@@ -55,6 +57,17 @@ public final class AlertHistory {
   if(open!=null)spans.put(new JSONObject().put("s",open[0]).put("p",false).put("c",openCause));
   return new JSONObject().put("spans",spans).put("seen",now).put("official",true).toString();
  }
+ /** Parts of [from,now] when nobody was watching: silence there is not calm. The city's official list has no such parts while it is fresh. */
+ public static List<long[]> unwatched(String json,long from,long now){
+  List<long[]> out=new ArrayList<>();JSONObject j;try{j=new JSONObject(json==null||json.isEmpty()?"{}":json);}catch(Exception e){j=new JSONObject();}
+  long seen=j.optLong("seen",0);if(seen==0){out.add(new long[]{from,now});return out;}
+  if(!j.optBoolean("official")){
+   long first=j.optLong("first",seen);if(first>from)out.add(new long[]{from,Math.min(first,now)});
+   JSONArray g=j.optJSONArray("gaps");if(g!=null)for(int i=0;i<g.length();i++){JSONArray x=g.optJSONArray(i);if(x==null)continue;long a=Math.max(from,x.optLong(0)),b=Math.min(now,x.optLong(1));if(b>a)out.add(new long[]{a,b});}}
+  if(now-seen>GAP)out.add(new long[]{Math.max(from,seen),now});
+  return out;
+ }
+ public static long total(List<long[]> parts){long t=0;for(long[] x:parts)t+=Math.max(0,x[1]-x[0]);return t;}
  public static String cause(String json,long start){
   try{JSONArray a=new JSONObject(json).optJSONArray("spans");if(a!=null)for(int i=0;i<a.length();i++){JSONObject o=a.getJSONObject(i);if(o.getLong("s")==start)return o.optString("c","");}}catch(Exception ignored){}
   return "";

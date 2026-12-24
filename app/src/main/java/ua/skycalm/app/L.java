@@ -185,7 +185,7 @@ public final class L {
  public static String causes(Context c,String raw){
   if(raw==null||raw.isEmpty())return L.s(c,R.string.ui_121);
   StringBuilder result=new StringBuilder();for(String code:raw.split(", ")){if(result.length()>0)result.append(", ");
-   switch(code){case "massive-drone":result.append(L.s(c,R.string.ui_122));break;case "missile-drone":result.append(L.s(c,R.string.ui_123));break;case "ballistic":result.append(L.s(c,R.string.ui_124));break;case "missile":result.append(L.s(c,R.string.ui_125));break;case "drone":result.append(L.s(c,R.string.ui_126));break;case "mig":result.append(L.s(c,R.string.ui_127));break;default:result.append(code);}
+   switch(code){case "massive-drone":result.append(L.s(c,R.string.ui_122));break;case "missile-drone":result.append(L.s(c,R.string.ui_123));break;case "ballistic":result.append(L.s(c,R.string.ui_124));break;case "missile":result.append(L.s(c,R.string.ui_125));break;case "drone":result.append(L.s(c,R.string.ui_126));break;case "level-red":result.append(L.s(c,R.string.feat_level_red));break;case "level-yellow":result.append(L.s(c,R.string.feat_level_yellow));break;case "mig":result.append(L.s(c,R.string.ui_127));break;default:result.append(code);}
   }return result.toString();
  }
 }

@@ -12,13 +12,13 @@ public class New36{
   MainActivity a=Robolectric.buildActivity(MainActivity.class).setup().get();Shots.idle(900);shot(a.getWindow().getDecorView(),"n-welcome");SkyWidget.render(a);
   a.findPlace();Shots.idle(500);shot(a.finder.getWindow().getDecorView(),"n-find0");a.finderInput.setText("одесса");wait(()->has(a.finderList,"Одеса"),20000);Shots.idle(300);assertTrue(has(a.finderList,"Одеський район"));shot(a.finder.getWindow().getDecorView(),"n-find");
   View row=Taps.parentOf(a.finderList,"Одеса");row.performClick();Shots.idle(300);Place p=Place.current(c());assertEquals("18",p.stateId);assertEquals("Одеса",p.label());assertFalse(p.initial);
-  long t=System.currentTimeMillis();wait(()->!Repo.busy.get()&&System.currentTimeMillis()-t>15000,60000);System.out.println("odesa valid="+Repo.get(c()).valid()+" channels="+String.join(",",Repo.channels(c())));
+  long t=System.currentTimeMillis();wait(()->!Repo.loading()&&System.currentTimeMillis()-t>15000,60000);System.out.println("odesa valid="+Repo.get(c()).valid()+" channels="+String.join(",",Repo.channels(c())));
   for(Repo.Source s:Repo.get(c()).sources)System.out.println(s.name+" "+s.posts.size()+" "+s.error);
   a.render();Shots.idle(1800);Shots.full(a,"n-od");a.tab=1;a.archive=true;a.render();Shots.idle(1800);Shots.full(a,"n-od-feed");a.settings();Shots.idle(500);Dialog d=org.robolectric.shadows.ShadowDialog.getLatestDialog();shot(d.getWindow().getDecorView(),"n-settings");a.pickLocation();Shots.idle(500);d=org.robolectric.shadows.ShadowDialog.getLatestDialog();shot(d.getWindow().getDecorView(),"n-pick");
  }
  @Test public void old(){ // an install from 3.5 that never chose a place stays in Kyiv, Sviatoshyn
   Repo.prefs(c()).edit().putString("snapshot","{}").putString("channels","AerisRimor,kyiv_nebo,SK_DM_SK").apply();Place p=Place.current(c());assertFalse(p.initial);assertTrue(p.kyiv());assertEquals("31",p.key);assertEquals("Київ",p.label());
-  assertTrue(Place.local(c(),new Engine.Post("a","1","Борщагівка уважно",1)));assertFalse(Place.local(c(),new Engine.Post("a","1","Троєщина",1)));assertEquals(4,Repo.channels(c()).length);
+  assertTrue(Place.local(c(),new Engine.Post("a","1","Борщагівка уважно",1)));assertFalse(Place.local(c(),new Engine.Post("a","1","Троєщина",1)));assertEquals(3,Repo.channels(c()).length);
  }
  @Test public void own(){Repo.prefs(c()).edit().putString("snapshot","{}").putString("channels","abcde,fghij").putString("kyivDistrict","obolon").apply();Place.current(c());assertEquals("obolon",Repo.prefs(c()).getString("kyivDistrict",""));assertEquals(2,Repo.channels(c()).length);}
  @Test public void arrow()throws Exception{

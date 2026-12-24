@@ -95,6 +95,8 @@ public final class Power {
    if(o.optString("id").equals(src)){s.source=o.optString("name","");s.sourceUrl=o.optString("url","");}else if(o.optBoolean("ok"))s.agreement=Math.min(s.agreement,o.optDouble("agreement",1));}
   return s;
  }
+ /** The supplier has published this date for at least one queue. */
+ static boolean covers(String body,String isoDate){try{JSONObject d=new JSONObject(body).getJSONObject("days").optJSONObject(isoDate);if(d==null)return false;for(Iterator<String> it=d.keys();it.hasNext();)if(!d.optString(it.next(),"").isEmpty())return true;}catch(Exception ignored){}return false;}
  /** Picks the day whose own date equals `isoDate` (yyyy-MM-dd); a cached response from yesterday is never shown as today. */
  public static Day forDate(Schedule s,String isoDate){
   if(s==null)return null;for(Day d:new Day[]{s.today,s.tomorrow})if(d!=null&&d.date.startsWith(isoDate))return d;return null;

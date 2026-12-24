@@ -8,14 +8,17 @@ import java.io.*;import java.nio.charset.StandardCharsets;import java.util.*;
  */
 public final class Local {
  public static final int NONE=0,MINE=1,REGION=2,OTHER=3;
- static final class Town {String id,raion,oblast;int rank;String[][] words;}
+ static final class Town {String name,id,raion,oblast;int rank;String[][] words;}
  private final List<Town> towns=new ArrayList<>();private final Map<String,List<Town>> index=new HashMap<>();private final Map<String,Town> byId=new HashMap<>();
 
  public Local(InputStream in)throws IOException {
   try(BufferedReader r=new BufferedReader(new InputStreamReader(in,StandardCharsets.UTF_8))){for(String s;(s=r.readLine())!=null;){String[] f=s.split("\t");if(f.length!=5)continue;
-   Town t=new Town();t.id=f[0];t.rank=Integer.parseInt(f[1]);t.oblast=f[2];t.raion=f[3];t.words=stems(f[4]);towns.add(t);byId.put(t.id,t);
+   Town t=new Town();t.id=f[0];t.rank=Integer.parseInt(f[1]);t.oblast=f[2];t.raion=f[3];t.name=Finder.renamed(f[4]);t.words=stems(t.name);towns.add(t);byId.put(t.id,t);
    for(String x:t.words[0]){String k=x.substring(0,Math.min(3,x.length()));List<Town> l=index.get(k);if(l==null)index.put(k,l=new ArrayList<>());if(!l.contains(t))l.add(t);}}}
  }
+ /** The territory lies within the selected oblast or district, and nothing smaller was selected. */
+ public boolean inside(String id,List<String> selected){if(selected.isEmpty())return false;String last=selected.get(selected.size()-1);Town t=byId.get(id);if(t==null||id.equals(last))return false;return t.oblast.equals(last)||t.raion.equals(last)||("1293".equals(id)&&last.equals("124"))||("564".equals(id)&&last.equals("149"));}
+ public String name(String id){Town t=byId.get(id);return t==null?null:Finder.brief(t.name);}
  private static String bare(String s){int n=s.length();while(n>3&&"аиу".indexOf(s.charAt(n-1))>=0)n--;return s.substring(0,n);}
  /** Possible stems of every word of a name. "Ірпінська територіальна громада" also gives the noun "Ірпін(ь)". */
  static String[][] stems(String name){
@@ -107,11 +110,11 @@ public final class Local {
  private static final Map<String,String> RADAR=new HashMap<>(),PRESS=new HashMap<>();
  static{
   String[] r={"332","dnipromonitor","564","radar_zp","845","lvivradar","22","kharkivlife","18","odessa_infonews","20","sumy_radar","24","cherkasy_radar","23","kherson_monitoring","19","poltava_monitor","14","monitorwarr"};for(int i=0;i<r.length;i+=2)RADAR.put(r[i],r[i+1]);
-  String[] p={"18","suspilneodesa","12","suspilnezaporizhzhya","27","suspilnelviv","19","suspilnepoltava","20","suspilnesumy","25","suspilnechernihiv","10","suspilnezhytomyr","5","suspilnerivne","3","suspilnekhmelnytskyi","21","suspilneternopil","24","suspilnecherkasy","15","suspilnekropyvnytskyi","17","suspilnemykolaiv","23","suspilnekherson","9","dneproperatyv"};for(int i=0;i<p.length;i+=2)PRESS.put(p[i],p[i+1]);
+  String[] p={"18","suspilneodesa","12","suspilnezaporizhzhya","27","suspilnelviv","19","suspilnepoltava","20","suspilnesumy","25","suspilnechernihiv","10","suspilnezhytomyr","5","suspilnerivne","3","suspilnekhmelnytskyi","21","suspilneternopil","24","suspilnecherkasy","15","suspilnekropyvnytskyi","17","suspilnemykolaiv","23","suspilnekherson","9","dneproperatyv","28","suspilnedonbas","11","suspilne_uzhhorod"};for(int i=0;i<p.length;i+=2)PRESS.put(p[i],p[i+1]);
  }
  /** Default channels for a place: local radar if there is one, local news, a nationwide monitor sorted by oblast, the Air Force. Checked live on 16.12.2026. */
  public static String[] channels(List<String> ids,String state){
-  if(state.equals("31")){String[] k=Arrays.copyOf(Engine.DEFAULT_CHANNELS,4);k[3]="monitorwarr";return k;}List<String> l=new ArrayList<>();String radar=ids.isEmpty()?null:RADAR.get(ids.get(ids.size()-1));if(radar==null)radar=RADAR.get(state);if(radar!=null)l.add(radar);
+  if(state.equals("31")){return new String[]{Engine.DEFAULT_CHANNELS[0],Engine.DEFAULT_CHANNELS[1],"monitorwarr"};}List<String> l=new ArrayList<>();String radar=ids.isEmpty()?null:RADAR.get(ids.get(ids.size()-1));if(radar==null)radar=RADAR.get(state);if(radar!=null)l.add(radar);
   String press=PRESS.get(state);if(press==null&&Regions.channels(state).length>0)press=Regions.channels(state)[0];if(press!=null)l.add(press);l.add("povitryanatrivogaaa");l.add(City.AIRFORCE);return l.toArray(new String[0]);
  }
 }

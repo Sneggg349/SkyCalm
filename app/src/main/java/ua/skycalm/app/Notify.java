@@ -15,8 +15,8 @@ public final class Notify {
  }
  private static final int LOW=NotificationManager.IMPORTANCE_LOW,MID=NotificationManager.IMPORTANCE_DEFAULT,HIGH=NotificationManager.IMPORTANCE_HIGH;
  public static final Kind
-  ALERT=new Kind(42,"statusNotices",false,"alarmSound",false,"alert_loud",HIGH,"official_changes",LOW,R.string.feat_n_alert,R.string.feat_n_alert_help),
-  BALLISTIC=new Kind(42,"ballisticOn",false,"ballisticSound",false,"ballistic_loud",HIGH,"ballistic_quiet",LOW,R.string.feat_n_ballistic,R.string.feat_n_ballistic_help),
+  ALERT=new Kind(42,"statusNotices",true,"alarmSound",true,"alert_loud",HIGH,"official_changes",LOW,R.string.feat_n_alert,R.string.feat_n_alert_help),
+  BALLISTIC=new Kind(42,"ballisticOn",true,"ballisticSound",true,"ballistic_loud",HIGH,"ballistic_quiet",LOW,R.string.feat_n_ballistic,R.string.feat_n_ballistic_help),
   EARLY=new Kind(48,"earlyOn",true,"earlySound",true,"early_alarm",HIGH,"early_quiet",HIGH,R.string.feat_n_early,R.string.feat_n_early_help),
   NEAR=new Kind(49,"nearOn",true,"nearSound",true,"near_me",HIGH,"near_quiet",HIGH,R.string.feat_n_near,R.string.feat_near_switch_help),
   CLEAR=new Kind(50,"allClearOn",true,"allClearSound",true,"all_clear",MID,"all_clear_quiet",LOW,R.string.feat_n_clear,R.string.feat_n_clear_help),
@@ -27,12 +27,19 @@ public final class Notify {
 
  /** Once: gives the types split out of the old "status change" switch the behaviour that switch had. */
  private static synchronized SharedPreferences prefs(Context c){
-  SharedPreferences p=Repo.prefs(c);if(p.getBoolean("notifySplit",false))return p;
-  boolean status=p.getBoolean("statusNotices",false);
-  SharedPreferences.Editor e=p.edit().putBoolean("notifySplit",true).putBoolean("ballisticOn",status).putBoolean("ballisticSound",p.getBoolean("alarmSound",false));
+  SharedPreferences p=Repo.prefs(c);
+  // Up to 6.5 the official alert was silent until switched on. New installs start with it on; whoever already uses the app keeps the old choice.
+  if(!p.getBoolean("noticeDefaults",false)){SharedPreferences.Editor d=p.edit().putBoolean("noticeDefaults",true);
+   if(p.contains("place")||p.contains("notifySplit"))for(String k:new String[]{"statusNotices","alarmSound"})if(!p.contains(k))d.putBoolean(k,false);
+   if(p.contains("notifySplit"))for(String k:new String[]{"ballisticOn","ballisticSound"})if(!p.contains(k))d.putBoolean(k,false);d.apply();}
+  if(p.getBoolean("notifySplit",false))return p;
+  boolean status=p.getBoolean("statusNotices",true);
+  SharedPreferences.Editor e=p.edit().putBoolean("notifySplit",true).putBoolean("ballisticOn",status).putBoolean("ballisticSound",p.getBoolean("alarmSound",true));
   if(status&&!p.getBoolean("allClearOn",true))e.putBoolean("allClearOn",true).putBoolean("allClearSound",false); // it did announce the all-clear, silently
   e.apply();return p;
  }
+ /** Called at the first start, before a place is chosen. */
+ public static void init(Context c){prefs(c);}
  public static int lead(Context c){return Repo.prefs(c).getInt("powerRemind",30);}
  public static boolean on(Context c,Kind k){return k==POWER?lead(c)>0:prefs(c).getBoolean(k.onKey,k.onDef);}
  public static boolean sound(Context c,Kind k){return k.hasSound()&&prefs(c).getBoolean(k.soundKey,k.soundDef);}

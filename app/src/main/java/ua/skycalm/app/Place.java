@@ -7,7 +7,7 @@ public final class Place {
   if(raw==null&&existing(c))raw=Repo.prefs(c).getString("place",null);
   if(raw==null){p.ids.add("31");p.names.add("м. Київ");p.stateId="31";p.stateName="м. Київ";p.name=L.s(c,R.string.feat_place_choose);p.key="31";p.initial=true;return p;}
   try{JSONObject j=new JSONObject(raw);JSONArray ids=j.getJSONArray("ids"),names=j.getJSONArray("names");if(ids.length()<1||ids.length()!=names.length())throw new Exception();
-   for(int i=0;i<ids.length();i++){p.ids.add(ids.getString(i));p.names.add(names.getString(i));}
+   for(int i=0;i<ids.length();i++){p.ids.add(ids.getString(i));p.names.add(Finder.renamed(names.getString(i)));}
    p.stateId=Regions.oblast(p.ids.get(0));p.stateName=p.names.get(0);p.name=p.names.get(p.names.size()-1);List<String> sorted=new ArrayList<>(p.ids);Collections.sort(sorted);p.key=String.join(".",sorted);
   }catch(Exception e){p.ids.clear();p.names.clear();p.key="unknown";p.stateId="";p.name=L.s(c,R.string.geo_unknown);p.stateName=p.name;}
   return p;

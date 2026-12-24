@@ -7,9 +7,9 @@ public class StatusTile extends TileService {
  @Override public void onStartListening(){
   Tile t=getQsTile();if(t==null)return;Context c=L.context(this);Repo.Snapshot s=Repo.get(this);boolean valid=s.valid();
   t.setIcon(Icon.createWithResource(this,R.drawable.ic_tile));
-  t.setLabel(valid?(s.state==1?L.s(c,R.string.feat_tile_alert):L.s(c,R.string.feat_tile_clear)):L.s(c,R.string.feat_tile_unknown));
+  t.setLabel(valid?(s.state==1?L.s(c,R.string.feat_tile_alert):s.caution()?s.title(c):L.s(c,R.string.feat_tile_clear)):L.s(c,R.string.feat_tile_unknown));
   if(Build.VERSION.SDK_INT>=29)t.setSubtitle(Place.current(this).label()+(s.checked>0?" · "+Engine.clock(s.checked).substring(6,11):""));
-  t.setState(valid?(s.state==1?Tile.STATE_ACTIVE:Tile.STATE_INACTIVE):Tile.STATE_INACTIVE);
+  t.setState(valid?(s.state==1||s.caution()?Tile.STATE_ACTIVE:Tile.STATE_INACTIVE):Tile.STATE_INACTIVE);
   t.setContentDescription(Place.current(this).label()+". "+s.title(c));
   t.updateTile();
   if(!Repo.busy.get()&&System.currentTimeMillis()-Repo.lastAttempt>15_000)Repo.refresh(this,null);

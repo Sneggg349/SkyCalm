@@ -52,6 +52,15 @@ public class RegionalChecks {
   check(MapAlerts.state(json("698","AIR"),selected,now,0,now)==1,"community applies");
   check(MapAlerts.state(json("14","AIR"),Arrays.asList("31"),now,0,now)==0,"Kyiv oblast not Kyiv city");
   check(MapAlerts.state(json("14","ARTILLERY"),selected,now,0,now)==0,"non-air not air");
+  Local tree=new Local(new java.io.FileInputStream("app/src/main/assets/towns.txt"));
+  check(MapAlerts.look(json("14","ARTILLERY"),selected,tree,now,0,now).threats.equals("ARTILLERY"),"shelling threat kept");
+  check(MapAlerts.look(json("351","AIR"),Arrays.asList("9"),tree,now,0,now).parts.equals(Arrays.asList("351"))&&MapAlerts.look(json("351","AIR"),Arrays.asList("9","47"),tree,now,0,now).parts.size()==1,"alert inside a selected oblast or district is not calm");
+  check(MapAlerts.look(json("351","AIR"),Arrays.asList("9","47","353"),tree,now,0,now).parts.isEmpty()&&MapAlerts.look(json("351","AIR"),Arrays.asList("22"),tree,now,0,now).parts.isEmpty(),"neighbours stay out");
+  check(MapAlerts.state(json("22","AIR"),Arrays.asList("1293"),now,0,now)==1&&MapAlerts.state(json("149","AIR"),Arrays.asList("564"),now,0,now)==1,"separate cities inherit their oblast and district");
+  check(City.emergency("Екстрені відключення у Києві та Київській області","14")==1&&City.emergency("Екстрені відключення на Київщині скасовано","14")==-1&&City.emergency("Екстрені відключення на Львівщині","14")==0,"emergency outages by oblast");
+  check(!City.utility("Реверсивний рух: світлофори тимчасово вимкнено"),"traffic lights are not a power cut");
+  check(City.curfew("17",Arrays.asList("17","96","931"),new ArrayList<>()).rule[0]==22*60,"coastal Mykolaiv curfew");
+  {GeoIndex g2=new GeoIndex(new java.io.FileInputStream("app/src/main/assets/regions.bin"));for(String n:new String[]{"Шептицький","Звягель","Берестин","Сіверськодонецьк","Червоноград"}){List<Finder.Hit> r=Finder.search(g2,n,5);check(!r.isEmpty(),"renamed place found: "+n);}}
   rejects(()->MapAlerts.state("{}",selected,now,0,now),"missing fields unknown");
   rejects(()->MapAlerts.state(json("14","AIR"),selected,now-121000,0,now),"stale response unknown");
   rejects(()->MapAlerts.state(json("14","AIR"),selected,now,121,now),"stale cache unknown");

@@ -1,5 +1,6 @@
 package ua.skycalm.app;
 public final class MonitorPolicy {
- public static boolean canStartAtBoot(int sdk,boolean enabled){return enabled&&sdk<35;}
+ /** A specialUse service may start after a reboot on every Android version (dataSync may not from Android 15). */
+ public static boolean canStartAtBoot(int sdk,boolean enabled){return enabled;}
  public static boolean due(boolean busy,long last,long now,int seconds){return !busy&&(now<last||now-last>=seconds*1000L);}
 }

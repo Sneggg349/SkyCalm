@@ -57,7 +57,7 @@ public class Checks {
   check(Engine.fresh(now-120000,now,Engine.STATUS_TTL),"freshness boundary included");
   check(!Engine.fresh(now-120001,now,Engine.STATUS_TTL),"freshness expiry after two minutes");
   check(MonitorPolicy.canStartAtBoot(34,true),"permitted boot auto-start on Android 14");
-  check(!MonitorPolicy.canStartAtBoot(35,true),"no prohibited dataSync boot start on Android 15");
+  check(MonitorPolicy.canStartAtBoot(35,true),"specialUse service may start at boot on Android 15");
   check(!MonitorPolicy.canStartAtBoot(26,false),"manual pause survives reboot");
   check(!MonitorPolicy.due(true,0,now,5),"do not overlap requests");
   check(!MonitorPolicy.due(false,now-4999,now,5),"respect configured check interval");

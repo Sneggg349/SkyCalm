@@ -1,7 +1,7 @@
 # Тихе небо (SkyCalm): guide for AI agents
 
 Read this file first. It holds the rules and the workflow that the project has followed since version 1.0.
-Current version: **6.4 (versionCode 58)**. The change history is in `docs/changelog/CHANGELOG-*.md` (in Ukrainian).
+Current version: **6.6 (versionCode 61)**. The change history is in `docs/changelog/CHANGELOG-*.md` (in Ukrainian).
 GitHub Releases: `https://github.com/Sneggg349/SkyCalm` (public; never commit `keys/`, `outputs/`, `toolchain/`).
 
 ## What the app is
@@ -98,3 +98,12 @@ A test needs a fresh `build\` (classes + unsigned.apk), so run `scripts\build.ps
 - `MapVectors`: a line between two places needs an explicit origin word in the same sentence. A list of cities is not a route.
 - Gemini output is a hint: heading, destination and `near` must be backed by the quoted post.
 - `tests/ui/src/New64.java` holds these cases; extend it when changing the parser.
+
+## Status rules added in 6.6
+
+- `Snapshot.state` is the siren only. `threats` (shelling, street fighting...) and `parts` (alerted territories inside a selected oblast or district) make `caution()`: amber, never green.
+- `MapAlerts.look` reads the yellow/red level; levels created before 04.09.2026 are ignored.
+- The monitor is a `specialUse` foreground service. `Repo.skew` is non-zero when two servers agree that the phone clock is wrong.
+- Slow downloads run on `Repo.EXTRA`; tests must wait for `!Repo.loading()`, not only `!Repo.busy`.
+- Alert notifications are on for new installs only; `Notify.prefs` keeps the choice of existing ones.
+- Renamed cities live in `Finder.NEW`.

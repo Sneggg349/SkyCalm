@@ -35,6 +35,9 @@ public final class PowerInfo {
   if(n.off&&n.change==1440&&i.tomorrow!=null&&i.tomorrow.applies()&&!i.tomorrow.off.isEmpty()&&i.tomorrow.off.get(0)[0]==0){i.change=i.tomorrow.off.get(0)[1];i.nextDay=true;}
   return i;
  }
+ /** Collected schedules never carry emergency outages, so a fresh Ukrenergo post about them for this oblast is worth a warning. */
+ static boolean emergencyNews(Context c){Repo.Source e=Repo.energy;if(e==null)return false;String state=Place.current(c).stateId;long now=System.currentTimeMillis();Engine.Post best=null;int found=0;
+  for(Engine.Post x:e.posts){if(!Engine.fresh(x.time,now,12*3600_000L))continue;int v=City.emergency(x.text,state);if(v!=0&&(best==null||x.time>best.time)){best=x;found=v;}}return found>0;}
  public static String line(Context c,Info i){
   if(i==null)return null;
   if(i.emergency)return L.s(c,R.string.feat_power_widget_emergency);

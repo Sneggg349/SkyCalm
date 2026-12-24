@@ -25,7 +25,9 @@ public final class City {
  public static Curfew curfew(String stateId,List<String> ids,List<String> names){
   String all=names==null?"":String.join("|",names);if(ids==null)ids=new ArrayList<>();
   switch(stateId==null?"":stateId){
-   case "31":case "14":case "4":case "15":case "17":case "19":return new Curfew(1,5,false);
+   case "31":case "14":case "4":case "15":case "19":return new Curfew(1,5,false);
+   // Ochakiv, Kutsurub and Chornomorka: 22:00-06:00 by order 2 of 30.03.2026; no newer order was found.
+   case "17":return ids.contains("925")||ids.contains("931")||ids.contains("936")?new Curfew(22,6,true):new Curfew(1,5,true);
    case "8":case "10":case "13":case "27":case "18":case "5":case "21":return new Curfew(0,5,false);
    case "3":case "24":case "25":return new Curfew(0,4,false);
    case "26":return new Curfew(1,4,false);
@@ -34,7 +36,7 @@ public final class City {
    case "22":return new Curfew(0,5,!ids.contains("1293"));
    case "23":return new Curfew(21,5,true);
    case "28":return all.contains("Олександрівська")||all.contains("Черкаська")?new Curfew(21,5,true):new Curfew(16,11,true);
-   case "9":if(ids.contains("332"))return new Curfew(0,5,false);if(ids.contains("44")||ids.contains("45"))return new Curfew(23,5,false);if(ids.contains("47"))return new Curfew(22,5,false);if(ids.contains("48"))return new Curfew(21,5,false);return new Curfew(0,5,ids.size()<2);
+   case "9":if(ids.contains("332"))return new Curfew(0,5,false);if(ids.contains("44")||ids.contains("45"))return new Curfew(23,5,true);if(ids.contains("47"))return new Curfew(22,5,true);if(ids.contains("48"))return new Curfew(21,5,true);return new Curfew(0,5,ids.size()<2);
    case "12":if(ids.contains("566")||ids.contains("145")||ids.contains("146"))return new Curfew(21,6,true);if(ids.contains("149")||ids.contains("564"))return new Curfew(0,5,false);return ids.size()<2?new Curfew(0,5,true):null;
    default:return null;
   }
@@ -60,7 +62,7 @@ public final class City {
   * meet in one sentence (tuned on 170 live posts of 18 channels, 11.12.2026); bills, vacancies and school repairs stay out.
   */
  public static boolean utility(String text){String t=text.toLowerCase(Locale.ROOT).replace('’','\'');
-  if(has(t,"ваканс","шахра")||(has(t,"показан","показник","лічильник","оплат","сплат","рахунк","конкурс","вітаємо","тендер","тариф","заборгован","автошлях","сесі")&&!has(t,"знеструм","аварійн")))return false;
+  if(has(t,"ваканс","шахра","світлофор","реверсивн")||(has(t,"показан","показник","лічильник","оплат","сплат","рахунк","конкурс","вітаємо","тендер","тариф","заборгован","автошлях","сесі")&&!has(t,"знеструм","аварійн")))return false;
   for(String s:t.split("[.!?\\n]+")){
    if(has(s,"знеструм","без світла","без води","без опалення","без тепла","без електро","без газу","погодинних відключень","погодинні відключення","графіки погодинн","графік погодинн","гпв","графік заживлення"))return true;
    if(has(s,"електропостач","електроенерг","електромереж","світл","водопостач","водопров","водогон","водоканал","водовідвед","теплопостач","тепломереж","опален","котельн","газопостач","гаряч","холодної води","холодну воду","подачу води","подача води")
@@ -106,6 +108,8 @@ public final class City {
  /** Ukrenergo posts about outages, schedules and the state of the grid (not vacancies or anniversaries). */
  public static boolean energy(String text){String t=text.toLowerCase(Locale.ROOT);
   return has(t,"відключен","графік","енергосистем","споживан","обмежен","дефіцит","аварійн","знеструм","атак")&&!has(t,"ваканс","конкурс","річниц","вітаємо");}
+ /** 1: emergency outages named together with this oblast, -1: cancelled there, 0: nothing about it. */
+ public static int emergency(String text,String stateId){for(String line:text.split("\n+")){String t=line.toLowerCase(Locale.ROOT);if(!has(t,"екстрен","аварійні відключ","аварійних відключ")||!t.contains("відключ")||!Regions.mentions(stateId,line))continue;return has(t,"скасов","відмінен","припинен")?-1:1;}return 0;}
  /** Air Force posts: 2 = mentions the selected oblast/city, 1 = general threat update, 0 = not a threat post. */
  public static int airforce(String text,String stateId){String t=text.toLowerCase(Locale.ROOT);
   if(!has(t,"бпла","шахед","ракет","балістик","курсом","напрямк","загроз","авіабомб","каб","зліт","пуск","крилат"))return 0;

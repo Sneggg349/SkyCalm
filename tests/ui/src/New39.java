@@ -21,7 +21,7 @@ public class New39{
   for(Object[] a:at)g.drawBitmap(pic((String)a[0]),(Integer)a[1]*D,(Integer)a[2]*D,null);save(Bitmap.createScaledBitmap(b,W*6/10,H*6/10,true),name);}
  void ready()throws Exception{
   Repo.prefs(c()).edit().putString("language",System.getProperty("lang","uk")).putString("powerGroup","1.1").putBoolean("autoEnabled",false).putString("place","{\"ids\":[\"31\"],\"names\":[\"м. Київ\"]}").apply();create();
-  Repo.uiVisible=true;AlertMap.load(c(),()->{});Repo.refresh(c(),null);long t=System.currentTimeMillis();while(System.currentTimeMillis()-t<45000&&(Repo.busy.get()||System.currentTimeMillis()-t<20000)){Thread.sleep(200);Shots.idle(50);}Repo.uiVisible=false;Repo.busy.set(true);}
+  Repo.uiVisible=true;AlertMap.load(c(),()->{});Repo.refresh(c(),null);long t=System.currentTimeMillis();while(System.currentTimeMillis()-t<45000&&(Repo.loading()||System.currentTimeMillis()-t<20000)){Thread.sleep(200);Shots.idle(50);}Repo.uiVisible=false;Repo.busy.set(true);}
  static void set(int st,String causes,long age){long now=System.currentTimeMillis();New37.state(st,causes,st==1?now-12*60000:0,age,"");SkyWidget.render(c());Shots.idle(50);}
  static boolean has(String n,String s){for(View x:shown(view(n)))if(x instanceof TextView&&((TextView)x).getText().toString().contains(s))return true;return false;}
  static List<View> shown(View v){List<View> l=new ArrayList<>();if(v.getVisibility()!=View.VISIBLE)return l;l.add(v);if(v instanceof ViewGroup)for(int i=0;i<((ViewGroup)v).getChildCount();i++)l.addAll(shown(((ViewGroup)v).getChildAt(i)));return l;}

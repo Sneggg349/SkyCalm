@@ -37,8 +37,8 @@ public class MonitorService extends Service {
   if(!enabled(this)){stopSelf();return START_NOT_STICKY;}
   NotificationManager nm=getSystemService(NotificationManager.class);
   NotificationChannel ch=new NotificationChannel("monitor",L.s(this,R.string.auto_note),NotificationManager.IMPORTANCE_LOW);ch.setSound(null,null);ch.enableVibration(false);nm.createNotificationChannel(ch);
-  try{startForeground(7,note());}
-  catch(RuntimeException ex){Repo.prefs(this).edit().putString("autoReason","blocked").apply();RefreshJob.schedule(this);stopSelf();return START_NOT_STICKY;}
+  try{if(Build.VERSION.SDK_INT>=34)startForeground(7,note(),android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);else startForeground(7,note());getSystemService(NotificationManager.class).cancel(PAUSED);}
+  catch(RuntimeException ex){Repo.prefs(this).edit().putString("autoReason","blocked").apply();RefreshJob.schedule(this);paused(this);stopSelf();return START_NOT_STICKY;}
   running=true;Repo.prefs(this).edit().putString("autoReason","").apply();
   if(wake==null){wake=getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"SkyCalm:monitor");wake.setReferenceCounted(false);}
   h.removeCallbacks(tick);h.post(tick);SkyWidget.render(this);
@@ -46,8 +46,16 @@ public class MonitorService extends Service {
  }
  @Override public void onDestroy(){
   running=false;h.removeCallbacksAndMessages(null);if(wake!=null&&wake.isHeld())wake.release();
-  stopForeground(STOP_FOREGROUND_REMOVE);RefreshJob.schedule(this);SkyWidget.render(this);super.onDestroy();
+  stopForeground(STOP_FOREGROUND_REMOVE);RefreshJob.schedule(this);try{StatusNotifications.ongoing(this,Repo.get(this),true);}catch(Exception ignored){}SkyWidget.render(this);super.onDestroy();
  }
- @Override public void onTimeout(int startId,int fgsType){Repo.prefs(this).edit().putString("autoReason","limit").apply();RefreshJob.schedule(this);stopSelf();}
+ /** If Android itself stops the service, the user must hear about it: silence would look like calm. */
+ static final int PAUSED=8;
+ @Override public void onTimeout(int startId,int fgsType){Repo.prefs(this).edit().putString("autoReason","limit").apply();RefreshJob.schedule(this);paused(this);stopSelf();}
+ static void paused(Context c){
+  NotificationManager nm=c.getSystemService(NotificationManager.class);if(!nm.areNotificationsEnabled())return;Context lc=L.context(c);
+  nm.createNotificationChannel(new NotificationChannel("monitor_paused",lc.getString(R.string.feat_paused_title),NotificationManager.IMPORTANCE_DEFAULT));
+  PendingIntent open=PendingIntent.getActivity(c,8,new Intent(c,MainActivity.class).putExtra("refresh",true),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);String text=lc.getString(R.string.feat_paused_text);
+  try{nm.notify(PAUSED,new Notification.Builder(c,"monitor_paused").setSmallIcon(R.drawable.ic_tile).setContentTitle(lc.getString(R.string.feat_paused_title)).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(open).setAutoCancel(true).build());}catch(SecurityException ignored){}
+ }
  @Override public IBinder onBind(Intent i){return null;}
 }

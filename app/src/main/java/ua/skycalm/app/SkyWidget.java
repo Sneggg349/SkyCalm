@@ -5,7 +5,7 @@ public class SkyWidget extends AppWidgetProvider {
  @Override public void onEnabled(Context c){RefreshJob.schedule(c);RefreshJob.once(c);MonitorService.ensure(c);}
  @Override public void onUpdate(Context c,AppWidgetManager m,int[] ids){RefreshJob.schedule(c);render(c);RefreshJob.once(c);}
  @Override public void onAppWidgetOptionsChanged(Context c,AppWidgetManager m,int id,Bundle options){render(c);}
- @Override public void onReceive(Context c,Intent i){super.onReceive(c,i);if(EXPIRE.equals(i.getAction())){Repo.prefs(c).edit().remove("widgetExpiry").apply();render(c);}}
+ @Override public void onReceive(Context c,Intent i){super.onReceive(c,i);if(EXPIRE.equals(i.getAction())){Repo.prefs(c).edit().remove("widgetExpiry").apply();render(c);try{StatusNotifications.ongoing(c,Repo.get(c));}catch(Exception ignored){}}}
  @Override public void onDisabled(Context c){c.getSystemService(AlarmManager.class).cancel(expiryIntent(c));Repo.prefs(c).edit().remove("widgetExpiry").apply();}
  private static PendingIntent expiryIntent(Context c){return PendingIntent.getBroadcast(c,75,new Intent(c,SkyWidget.class).setAction(EXPIRE),PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);}
  private static void scheduleExpiry(Context c,Repo.Snapshot s){
@@ -43,9 +43,9 @@ public class SkyWidget extends AppWidgetProvider {
     float text=28+32+(13+font)*1.35f*fs*(mode?2:1)+(12+font)*1.35f*fs+8+(urgent?58:0)+(power1==null?0:12+(13+font)*1.35f*fs)+(bar==null?0:18)+(expanded?92+font*12:0);
     v.setImageViewBitmap(R.id.widget_sky,Widgets.sky(c,Widgets.skyState(s),w,Math.round(Math.max(44,Math.min(h*.55f,h-text))),1,false));
     v.setTextViewText(R.id.widget_header,Place.current(c).label());v.setTextViewTextSize(R.id.widget_header,TypedValue.COMPLEX_UNIT_SP,14+font);
-    v.setInt(R.id.widget_dot,"setColorFilter",accent);v.setTextColor(R.id.widget_status,ink);
+    v.setInt(R.id.widget_dot,"setColorFilter",Widgets.dot(s,light));v.setTextColor(R.id.widget_status,ink);
     v.setTextViewText(R.id.widget_status,valid?(StatusNotifications.ballistic(s)?L.s(lc,R.string.feat_ballistic_title):s.title(lc)):MainActivity.lost(s)?L.s(lc,R.string.feat_lost_title):word(lc,s,now));
-    String under=Widgets.under(lc,c,s,false);if(mode)under+=" · "+MonitorService.mode(c);
+    String under=Widgets.under(lc,c,s,false);if(mode&&!urgent)under+=" · "+MonitorService.mode(c);
     v.setTextViewText(R.id.widget_cause,under);v.setTextColor(R.id.widget_cause,urgent?accent:muted);v.setTextViewTextSize(R.id.widget_cause,TypedValue.COMPLEX_UNIT_SP,13+font);
     Widgets.age(lc,v,R.id.widget_age,s,now,muted);v.setTextViewTextSize(R.id.widget_age,TypedValue.COMPLEX_UNIT_SP,12+font);
     v.setViewVisibility(R.id.widget_shelter,urgent?View.VISIBLE:View.GONE);shelter(lc,c,v,R.id.widget_shelter,light);
@@ -66,7 +66,7 @@ public class SkyWidget extends AppWidgetProvider {
   scheduleExpiry(c,s);
  }
  /** The status in one or two words, for small widgets. */
- static String word(Context lc,Repo.Snapshot s,long now){return s.valid()?(s.state==1?L.s(lc,StatusNotifications.ballistic(s)?R.string.feat_ballistic_short:R.string.ui_107):L.s(lc,R.string.ui_058)):s.checked>0&&now-s.checked>Engine.STATUS_TTL?L.s(lc,R.string.ui_112):L.s(lc,R.string.ui_040);}
+ static String word(Context lc,Repo.Snapshot s,long now){return s.valid()?(s.state==1?L.s(lc,StatusNotifications.ballistic(s)?R.string.feat_ballistic_short:R.string.ui_107):s.caution()?L.s(lc,s.threats.isEmpty()?R.string.feat_caut_part_w:s.cautionTitle()):L.s(lc,R.string.feat_w_calm)):s.checked>0&&now-s.checked>Engine.STATUS_TTL?L.s(lc,R.string.ui_112):L.s(lc,R.string.ui_040);}
  /** Opens the offline shelter list. */
  static void shelter(Context lc,Context c,RemoteViews v,int id,boolean light){v.setTextViewText(id,L.s(lc,R.string.feat_shelter));v.setInt(id,"setBackgroundResource",light?R.drawable.widget_primary_light:R.drawable.widget_primary);v.setTextColor(id,light?0xffffffff:0xff0b0d14);v.setOnClickPendingIntent(id,Widgets.shelter(c));}
  /** widgetGlass: 0 glass (wallpaper shows through), 1 denser, 2 opaque. */
@@ -84,7 +84,7 @@ public class SkyWidget extends AppWidgetProvider {
   for(int id:ids){
    RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget_mini);
    v.setInt(R.id.mini_root,"setBackgroundResource",background(c,alert,light));
-   v.setInt(R.id.mini_dot,"setColorFilter",accent);v.setTextColor(R.id.mini_status,light?0xff111827:0xffeef0f5);v.setTextColor(R.id.mini_place,muted);
+   v.setInt(R.id.mini_dot,"setColorFilter",Widgets.dot(s,light));v.setTextColor(R.id.mini_status,light?0xff111827:0xffeef0f5);v.setTextColor(R.id.mini_place,muted);
    v.setTextViewText(R.id.mini_status,word(lc,s,now));v.setTextViewText(R.id.mini_place,MainActivity.lost(s)?Widgets.under(lc,c,s,true):Place.current(c).label());v.setViewVisibility(R.id.mini_place,Widgets.heightDp(m,id,74)>=60||MainActivity.lost(s)?View.VISIBLE:View.GONE);Widgets.age(lc,v,R.id.mini_age,s,now,muted);
    v.setOnClickPendingIntent(R.id.mini_root,open);m.updateAppWidget(id,v);
   }

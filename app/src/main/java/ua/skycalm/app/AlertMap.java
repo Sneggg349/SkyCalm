@@ -91,9 +91,9 @@ final class AlertMap extends View {
  @Override public boolean performClick(){return super.performClick();}
  @Override protected void onSizeChanged(int w,int h,int ow,int oh){cache.clear();float mapW=(40.4f-LON0)*K,mapH=LAT1-44.1f;scale=Math.min(w/mapW,h/mapH);ox=(w-mapW*scale)/2;oy=(h-mapH*scale)/2;}
  private boolean animated;
- /** Alerted territories fade in from west to east when first seen; a new alert fades in when it appears. Widgets stay static. */
+ /** Alerted territories brighten from west to east when first seen, but are red from the first frame; a new alert fades in when it appears. Widgets stay static. */
  AlertMap animated(){animated=true;Motion.keep("map:",alerts);Motion.wake(this);return this;}
- private float shown(Shape s){if(!animated||!Motion.on())return 1;if(!Motion.seen(this))return 0;float k=Motion.raw("map:"+s.id,1000);if(k<1)postInvalidateOnAnimation();return Motion.ease((k*1000-Math.max(0,Math.min(1,s.minX/12f))*400)/600);}
+ private float shown(Shape s){if(!animated||!Motion.on())return 1;if(!Motion.seen(this))return .6f;float k=Motion.raw("map:"+s.id,1000);if(k<1)postInvalidateOnAnimation();return .6f+.4f*Motion.ease((k*1000-Math.max(0,Math.min(1,s.minX/12f))*400)/600);}
  Path path(Shape s){Path p=cache.get(s.id);if(p!=null)return p;p=new Path();p.setFillType(Path.FillType.EVEN_ODD);for(float[] r:s.rings){p.moveTo(ox+r[0]*scale,oy+r[1]*scale);for(int i=2;i<r.length;i+=2)p.lineTo(ox+r[i]*scale,oy+r[i+1]*scale);p.close();}cache.put(s.id,p);return p;}
  @Override protected void onDraw(Canvas c){
   Map<String,Shape> m=shapes;if(m==null)return;float d=getResources().getDisplayMetrics().density;

@@ -26,9 +26,13 @@ public final class Repo {
   Source(String name){this.name=name;}
  }
  public static class Snapshot {
-  String placeKey="31";int state=-1;String causes="",error="Ещё нет данных";long checked,serverTime,since;String via="";List<Source> sources=new ArrayList<>();
+  String placeKey="31";int state=-1;String causes="",error="Ещё нет данных";long checked,serverTime,since;String via="";
+  /** Beyond the siren: other official threats for this very place (ARTILLERY,…) and alerted territories inside a selected oblast or district. */
+  String threats="",parts="";
+  public boolean caution(){return valid()&&state==0&&!(threats.isEmpty()&&parts.isEmpty());}
+  int cautionTitle(){return threats.contains("CHEMICAL")?R.string.feat_caut_chem:threats.contains("NUCLEAR")?R.string.feat_caut_nuclear:threats.contains("URBAN_FIGHTS")?R.string.feat_caut_urban:threats.contains("ARTILLERY")?R.string.feat_caut_artillery:!threats.isEmpty()?R.string.feat_caut_other:R.string.feat_caut_part;}List<Source> sources=new ArrayList<>();
   public boolean valid(){return error.isEmpty()&&Engine.fresh(checked,System.currentTimeMillis(),Engine.STATUS_TTL)&&Engine.fresh(serverTime,System.currentTimeMillis(),Engine.STATUS_TTL);}
-  public String title(Context c){return !valid()?L.s(c,R.string.ui_118):state==1?L.s(c,R.string.geo_alert):L.s(c,R.string.geo_clear);}
+  public String title(Context c){return !valid()?L.s(c,R.string.ui_118):state==1?L.s(c,R.string.geo_alert):caution()?L.s(c,cautionTitle()):L.s(c,R.string.geo_clear);}
   public String provider(Context c){return placeKey.equals("31")&&!via.equals("map")?L.s(c,R.string.ui_032):L.s(c,R.string.geo_map_source);} public String shortCause(Context c){return causes.isEmpty()?provider(c):L.causes(c,causes);}
  }
  public static android.content.SharedPreferences prefs(Context c){return c.getSharedPreferences("sky",Context.MODE_PRIVATE);}
@@ -82,12 +86,12 @@ public final class Repo {
  public static synchronized Snapshot get(Context c){
   if(memory!=null&&memory.placeKey.equals(Place.current(c).key))return memory;
   Snapshot s=new Snapshot();
-  try{JSONObject j=new JSONObject(prefs(c).getString("snapshot","{}"));s.placeKey=j.optString("placeKey","31");s.state=j.optInt("state",-1);s.causes=j.optString("causes");s.error=j.optString("error","Нет данных");s.checked=j.optLong("checked");s.serverTime=j.optLong("serverTime");s.since=j.optLong("since");s.via=j.optString("via","");
+  try{JSONObject j=new JSONObject(prefs(c).getString("snapshot","{}"));s.placeKey=j.optString("placeKey","31");s.state=j.optInt("state",-1);s.causes=j.optString("causes");s.error=j.optString("error","Нет данных");s.checked=j.optLong("checked");s.serverTime=j.optLong("serverTime");s.since=j.optLong("since");s.via=j.optString("via","");s.threats=j.optString("threats","");s.parts=j.optString("parts","");
    JSONArray ss=j.optJSONArray("sources");if(ss!=null)for(int i=0;i<ss.length();i++){JSONObject x=ss.getJSONObject(i);Source a=new Source(x.getString("name"));a.error=x.optString("error");a.checked=x.optLong("checked");a.lastPost=x.optLong("lastPost");a.retryAt=x.optLong("retryAt");JSONArray pp=x.getJSONArray("posts");for(int k=0;k<pp.length();k++){JSONObject p=pp.getJSONObject(k);a.posts.add(new Engine.Post(a.name,p.getString("id"),p.getString("text"),p.getLong("time")));}s.sources.add(a);}
   }catch(Exception ignored){} if(!s.placeKey.equals(Place.current(c).key)){s=new Snapshot();s.placeKey=Place.current(c).key;} memory=s;return s;
  }
  public static synchronized void reset(Context c){Snapshot s=new Snapshot();s.placeKey=Place.current(c).key;memory=s;revision++;lastAttempt=0;prefs(c).edit().remove("snapshot").apply();} private static void save(Context c,Snapshot s){
-  try{JSONObject j=new JSONObject();j.put("placeKey",s.placeKey).put("state",s.state).put("causes",s.causes).put("error",s.error).put("checked",s.checked).put("serverTime",s.serverTime).put("since",s.since).put("via",s.via);JSONArray ss=new JSONArray();
+  try{JSONObject j=new JSONObject();j.put("placeKey",s.placeKey).put("state",s.state).put("causes",s.causes).put("error",s.error).put("checked",s.checked).put("serverTime",s.serverTime).put("since",s.since).put("via",s.via).put("threats",s.threats).put("parts",s.parts);JSONArray ss=new JSONArray();
    for(Source a:s.sources){JSONObject x=new JSONObject();x.put("name",a.name).put("error",a.error).put("checked",a.checked).put("lastPost",a.lastPost).put("retryAt",a.retryAt);JSONArray pp=new JSONArray();for(Engine.Post p:a.posts)pp.put(new JSONObject().put("id",p.id).put("text",p.text).put("time",p.time));x.put("posts",pp);ss.put(x);}j.put("sources",ss);prefs(c).edit().putString("snapshot",j.toString()).apply();
   }catch(Exception ignored){}
  }
@@ -126,7 +130,7 @@ public final class Repo {
   final long generation=prefs(c).getLong("placeGeneration",0);
   WORK.execute(()->{
    Snapshot prev=get(c),s=new Snapshot();s.placeKey=place.key;
-   s.state=prev.state;s.causes=prev.causes;s.checked=prev.checked;s.serverTime=prev.serverTime;s.since=prev.since;s.via=prev.via;
+   s.state=prev.state;s.causes=prev.causes;s.checked=prev.checked;s.serverTime=prev.serverTime;s.since=prev.since;s.via=prev.via;s.threats=prev.threats;s.parts=prev.parts;
    try{
     List<Future<Source>> jobs=new ArrayList<>();
     for(String name:channels(c)){Source old=null;for(Source src:prev.sources)if(src.name.equals(name))old=src;final Source prior=old;jobs.add(FETCH.submit(()->fetchSource(name,prior)));}
@@ -139,31 +143,49 @@ public final class Repo {
     boolean got=false;String fail=null;
     if(place.kyiv()){long retry=prefs(c).getLong("apiRetry",0);
      if(System.currentTimeMillis()<retry)fail="Ожидание после ошибки API до "+Engine.clock(retry);
-     else try{Response r=httpFast(API);long now=System.currentTimeMillis();AlertData data=AlertData.parse(r.body,r.date,r.age,now);
-      s.state=data.state;s.causes=data.causes;s.since=data.since;s.via="kyiv";s.checked=now;s.serverTime=r.date;got=true;prefs(c).edit().remove("apiRetry").apply();
+     else try{Response r=httpFast(API);long now=System.currentTimeMillis();long real=trusted(r,API,now);AlertData data=AlertData.parse(r.body,r.date,r.age,real);
+      s.state=data.state;s.causes=data.causes;s.since=data.since==0?0:data.since-(real-now);s.via="kyiv";s.threats="";s.parts="";s.checked=now;s.serverTime=r.date-(real-now);got=true;prefs(c).edit().remove("apiRetry").remove("mapZeroAt").apply();
      }catch(Exception ex){fail=ex instanceof IOException?ex.getMessage():"Не удалось проверить статус";prefs(c).edit().putLong("apiRetry",System.currentTimeMillis()+(ex instanceof RateException?((RateException)ex).seconds*1000:15_000)).apply();}}
     if(!got){long retry=prefs(c).getLong("mapRetry",0);
      if(System.currentTimeMillis()<retry){if(fail==null)fail="Ожидание после ошибки API до "+Engine.clock(retry);}
-     else try{Response r=httpFast(MAP);long now=System.currentTimeMillis();s.state=MapAlerts.state(r.body,place.ids,r.date,r.age,now);s.causes="";
-      s.since=s.state==1?MapAlerts.since(r.body,place.ids,r.date,r.age,now):0;s.via="map";s.checked=now;s.serverTime=r.date;got=true;overview(r,now);prefs(c).edit().remove("mapRetry").apply();
+     else try{Response r=httpFast(MAP);long now=System.currentTimeMillis(),real=trusted(r,MAP,now);MapAlerts.Look look=MapAlerts.look(r.body,place.ids,Place.towns(c),r.date,r.age,real);int state=look.state;long zero=prefs(c).getLong("mapZeroAt",0);
+      // The city said "alert" and then went silent. The map can lag behind it, so its "no alert" must hold for a while before it counts as an all-clear.
+      boolean hold=false;if(place.kyiv()&&prev.via.equals("kyiv")&&prev.state==1&&now-prev.checked<15*60_000L&&state==0){if(zero==0||now<zero||now-zero>15*60_000L){zero=now;prefs(c).edit().putLong("mapZeroAt",now).apply();}hold=now-zero<150_000L;}
+      if(!hold){prefs(c).edit().remove("mapZeroAt").apply();s.state=state;s.causes=state==1?look.level:"";s.threats=look.threats;s.parts=String.join(",",look.parts);long since=state==1?MapAlerts.since(r.body,place.ids,r.date,r.age,real):0;s.since=since==0?0:since-(real-now);s.via="map";s.checked=now;s.serverTime=r.date-(real-now);}
+      got=true;overview(r,now);prefs(c).edit().remove("mapRetry").apply();
      }catch(Exception ex){if(fail==null)fail=ex instanceof IOException?ex.getMessage():"Не удалось проверить статус";prefs(c).edit().putLong("mapRetry",System.currentTimeMillis()+(ex instanceof RateException?((RateException)ex).seconds*1000:15_000)).apply();}}
     if(got)s.error="";else s.error=fail==null?"Не удалось проверить статус":fail;
-    // Kyiv uses the city API for its own status; the national picture comes from the map, only while the app is on screen.
-    if(place.kyiv()&&(uiVisible||Widgets.mapShown(c))&&System.currentTimeMillis()-overview.checked>=60_000&&System.currentTimeMillis()-overview.attempted>=60_000){overview.attempted=System.currentTimeMillis();try{overview(http(MAP),System.currentTimeMillis());}catch(Exception ignored){}}
     // Publish the official status right away; slow Telegram pages must not delay it.
-    Snapshot early=new Snapshot();early.placeKey=s.placeKey;early.state=s.state;early.causes=s.causes;early.error=s.error;early.checked=s.checked;early.serverTime=s.serverTime;early.since=s.since;early.via=s.via;early.sources=prev.sources;
+    Snapshot early=new Snapshot();early.placeKey=s.placeKey;early.state=s.state;early.causes=s.causes;early.error=s.error;early.checked=s.checked;early.serverTime=s.serverTime;early.since=s.since;early.via=s.via;early.threats=s.threats;early.parts=s.parts;early.sources=prev.sources;
     boolean published=false;
     synchronized(Repo.class){if(generation==prefs(c).getLong("placeGeneration",0)&&place.key.equals(Place.current(c).key)){memory=early;revision++;save(c,early);observe(c,early);published=true;}}
     if(published)new Handler(Looper.getMainLooper()).post(()->{SkyWidget.render(c);StatusTile.update(c);});
-    try{extras(c,place);}catch(Exception ignored){}
-    power(c);
     List<Source> raw=new ArrayList<>();for(Future<Source> job:jobs){Source x=job.get();raw.add(x);Source y=new Source(x.name);y.error=x.error;y.checked=x.checked;y.lastPost=x.lastPost;y.retryAt=x.retryAt;y.posts=place.feed(c,x.name,x.posts);s.sources.add(y);}
     try{List<Source> watch=new ArrayList<>(raw);if(af!=null){airforce=af.get();watch.add(airforce);}Alarms.scan(c,watch,s);
      if(GeminiVectors.enabled(c)){List<Engine.Post> allPosts=new ArrayList<>();for(Source x:watch)if(x!=null&&x.posts!=null)allPosts.addAll(x.posts);GeminiVectors.analyzeIfNeeded(c,allPosts);GeminiVectors.analyzeUtilityIfNeeded(c,allPosts);}}catch(Exception ignored){}
     ImpactReports.Batch batch=reports.get();synchronized(Repo.class){if(generation==prefs(c).getLong("placeGeneration",0)&&place.key.equals(Place.current(c).key)){ImpactReports.latest=batch;memory=s;revision++;save(c,s);observe(c,s);}else lastAttempt=0;}
    }catch(Exception ex){s.error="Обновление не завершено";synchronized(Repo.class){if(generation==prefs(c).getLong("placeGeneration",0)){memory=s;revision++;}}}
-   finally{busy.set(false);new Handler(Looper.getMainLooper()).post(()->{SkyWidget.render(c);StatusTile.update(c);if(done!=null)done.run();});}
+   finally{busy.set(false);
+    // Weather, schedules and other slow extras never hold back the next status check.
+    new Handler(Looper.getMainLooper()).post(()->{SkyWidget.render(c);StatusTile.update(c);});
+    if(extraBusy.compareAndSet(false,true))EXTRA.execute(()->{try{national(c,place);extras(c,place);}catch(Exception ignored){}finally{try{power(c);}catch(Exception ignored){}extraBusy.set(false);revision++;new Handler(Looper.getMainLooper()).post(()->{SkyWidget.render(c);if(done!=null)done.run();});}});
+    else if(done!=null)new Handler(Looper.getMainLooper()).post(done);}
   });
+ }
+ private static final ExecutorService EXTRA=Executors.newSingleThreadExecutor();static final java.util.concurrent.atomic.AtomicBoolean extraBusy=new java.util.concurrent.atomic.AtomicBoolean();
+ static boolean loading(){return busy.get()||extraBusy.get();}
+ /** Kyiv uses the city API for its own status; the national picture comes from the map, only while it can be seen. */
+ private static void national(Context c,Place place){
+  if(place.kyiv()&&(uiVisible||Widgets.mapShown(c))&&System.currentTimeMillis()-overview.checked>=60_000&&System.currentTimeMillis()-overview.attempted>=60_000){overview.attempted=System.currentTimeMillis();try{overview(http(MAP),System.currentTimeMillis());}catch(Exception ignored){}}
+ }
+ /** How far the phone's clock is from the real time; 0 while it is right. */
+ static volatile long skew;
+ /** The time to judge a response by. A wrong phone clock must not silence alerts, but one odd server date proves nothing: a second host has to agree. */
+ static long trusted(Response r,String host,long now){
+  if(r.date==0||Engine.fresh(r.date,now,Engine.STATUS_TTL)){skew=0;return now;}
+  if(skew!=0&&Engine.fresh(r.date,now+skew,Engine.STATUS_TTL))return now+skew;
+  try{Response other=httpFast(host.equals(MAP)?API:MAP);if(other.date!=0&&Math.abs(other.date-r.date)<60_000L){skew=r.date-now;return r.date;}}catch(Exception ignored){}
+  return now;
  }
  /** Side effects of a published snapshot: notification on a real 0↔1 change and the local alert history. */
  static void observe(Context c,Snapshot s){
@@ -208,6 +230,9 @@ public final class Repo {
  }
  /** Kyiv uses the city's GIS, other oblasts the DSNS register; each oblast is stored separately. */
  public static boolean hasSpots(Place p){return p.kyiv()||Spots.dsns(p.stateId)>0;}
+ /** When the last failed download started; 0 while none has failed. */
+ static long spotsError(Context c){return prefs(c).getLong(spotsKey("spotsError",Place.current(c)),0);}
+ static void spotsRetry(Context c){prefs(c).edit().remove(spotsKey("spotsAt",Place.current(c))).apply();}
  static String spotsKey(String name,Place p){return p.kyiv()?name:name+":"+p.stateId;}
  static java.io.File spotsFile(Context c,Place p){return new java.io.File(c.getFilesDir(),p.kyiv()?"kyiv_spots.tsv":"spots_"+p.stateId+".tsv");}
  public static long spotsFetched(Context c){return prefs(c).getLong(spotsKey("spotsFetched",Place.current(c)),0);}
@@ -215,12 +240,12 @@ public final class Repo {
  /** Downloads the shelters (for Kyiv also invincibility points and water pumps) and keeps them on the phone for offline search. */
  static boolean spots(Context c){
   Place place=Place.current(c);if(!hasSpots(place))return false;
-  try{List<Spots.Spot> all=new ArrayList<>();
+  try{List<Spots.Spot> all=new ArrayList<>();prefs(c).edit().putLong(spotsKey("spotsError",place),System.currentTimeMillis()).apply();
    if(place.kyiv()){for(int k:new int[]{Spots.SHELTER,Spots.POINT,Spots.PUMP})all.addAll(Spots.parse(http(Spots.url(k)).body,k));if(all.size()<100)return false;}
    else{int r=Spots.dsns(place.stateId);all=Spots.without(Spots.parseDsns(http(Spots.DSNS_LIST,Spots.dsnsQuery(r,false)).body),Spots.parseDsns(http(Spots.DSNS_LIST,Spots.dsnsQuery(r,true)).body));if(all.isEmpty())return false;}
    java.io.File f=spotsFile(c,place);java.io.File tmp=new java.io.File(c.getFilesDir(),f.getName()+".tmp");
    try(java.io.Writer w=new java.io.OutputStreamWriter(new java.io.FileOutputStream(tmp),StandardCharsets.UTF_8)){w.write(Spots.pack(all));}
-   if(!tmp.renameTo(f)){f.delete();tmp.renameTo(f);}prefs(c).edit().putLong(spotsKey("spotsFetched",place),System.currentTimeMillis()).putInt(spotsKey("spotsCount",place),all.size()).apply();return true;
+   if(!tmp.renameTo(f)){f.delete();tmp.renameTo(f);}prefs(c).edit().putLong(spotsKey("spotsFetched",place),System.currentTimeMillis()).putInt(spotsKey("spotsCount",place),all.size()).remove(spotsKey("spotsError",place)).apply();return true;
   }catch(Exception e){return false;}
  }
  private static volatile Object[] spotsMemory;

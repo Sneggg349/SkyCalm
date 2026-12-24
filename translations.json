@@ -4572,12 +4572,6 @@
     "en": "On since %s"
   },
   {
-    "id": "feat_w_ago",
-    "uk": "%s тому",
-    "ru": "%s назад",
-    "en": "%s ago"
-  },
-  {
     "id": "feat_w_range",
     "uk": "Від %1$s до %2$s",
     "ru": "От %1$s до %2$s",
@@ -4606,5 +4600,209 @@
     "uk": "Відключення о %s",
     "ru": "Отключение в %s",
     "en": "Off at %s"
+  },
+  {
+    "id": "feat_history_new",
+    "uk": "Телефон щойно почав стежити за тривогами тут. Історія з'явиться згодом.",
+    "ru": "Телефон только начал следить за тревогами здесь. История появится позже.",
+    "en": "The phone has just started watching alerts here. History will appear later."
+  },
+  {
+    "id": "feat_history_part",
+    "uk": "За перевірений час (%s) тривог не було. Решту доби телефон не стежив.",
+    "ru": "За проверенное время (%s) тревог не было. Остальную часть суток телефон не следил.",
+    "en": "No alerts in the time checked (%s). The phone was not watching for the rest of the day."
+  },
+  {
+    "id": "feat_energy_mine",
+    "uk": "згадано вашу область",
+    "ru": "упомянута ваша область",
+    "en": "mentions your oblast"
+  },
+  {
+    "id": "feat_digest_night_unknown",
+    "uk": "Уночі телефон не весь час перевіряв тривоги, тому історія неповна.",
+    "ru": "Ночью телефон не всё время проверял тревоги, поэтому история неполная.",
+    "en": "The phone did not check alerts all night, so the history is incomplete."
+  },
+  {
+    "id": "feat_refresh",
+    "uk": "Оновити",
+    "ru": "Обновить",
+    "en": "Refresh"
+  },
+  {
+    "id": "feat_shelter_go",
+    "uk": "стрілка до укриття",
+    "ru": "стрелка к укрытию",
+    "en": "arrow to the shelter"
+  },
+  {
+    "id": "feat_shelter_all",
+    "uk": "Усі укриття поруч",
+    "ru": "Все укрытия рядом",
+    "en": "All shelters nearby"
+  },
+  {
+    "id": "feat_show_all",
+    "uk": "Показати все",
+    "ru": "Показать всё",
+    "en": "Show all"
+  },
+  {
+    "id": "feat_w_calm",
+    "uk": "Тривоги немає",
+    "ru": "Тревоги нет",
+    "en": "No alert"
+  },
+  {
+    "id": "feat_w_at",
+    "uk": "станом на %s",
+    "ru": "по состоянию на %s",
+    "en": "as of %s"
+  },
+  {
+    "id": "feat_clock_wrong",
+    "uk": "Час на телефоні неточний. Увімкніть автоматичний час у налаштуваннях, щоб давність даних була правильною.",
+    "ru": "Время на телефоне неточное. Включите автоматическое время в настройках, чтобы давность данных была верной.",
+    "en": "The phone clock is wrong. Turn on automatic time in settings so data ages are correct."
+  },
+  {
+    "id": "feat_paused_title",
+    "uk": "Часті перевірки тривоги зупинено",
+    "ru": "Частые проверки тревоги остановлены",
+    "en": "Frequent alert checks have stopped"
+  },
+  {
+    "id": "feat_paused_text",
+    "uk": "Android зупинив фонову роботу. Натисніть, щоб відновити, інакше сповіщення можуть запізнюватися.",
+    "ru": "Android остановил фоновую работу. Нажмите, чтобы возобновить, иначе уведомления могут опаздывать.",
+    "en": "Android stopped background work. Tap to resume, otherwise notifications may be late."
+  },
+  {
+    "id": "feat_caut_part",
+    "uk": "Тривога в частині області",
+    "ru": "Тревога в части области",
+    "en": "Alert in part of the area"
+  },
+  {
+    "id": "feat_caut_part_w",
+    "uk": "Тривога в частині",
+    "ru": "Тревога в части",
+    "en": "Partial alert"
+  },
+  {
+    "id": "feat_caut_artillery",
+    "uk": "Загроза артобстрілу",
+    "ru": "Угроза артобстрела",
+    "en": "Shelling threat"
+  },
+  {
+    "id": "feat_caut_urban",
+    "uk": "Вуличні бої",
+    "ru": "Уличные бои",
+    "en": "Street fighting"
+  },
+  {
+    "id": "feat_caut_chem",
+    "uk": "Хімічна загроза",
+    "ru": "Химическая угроза",
+    "en": "Chemical threat"
+  },
+  {
+    "id": "feat_caut_nuclear",
+    "uk": "Радіаційна загроза",
+    "ru": "Радиационная угроза",
+    "en": "Radiation threat"
+  },
+  {
+    "id": "feat_caut_other",
+    "uk": "Оголошено загрозу",
+    "ru": "Объявлена угроза",
+    "en": "Threat declared"
+  },
+  {
+    "id": "feat_caut_also",
+    "uk": "Також діє: %s",
+    "ru": "Также действует: %s",
+    "en": "Also in effect: %s"
+  },
+  {
+    "id": "feat_caut_help",
+    "uk": "Сирену повітряної тривоги не оголошено, але небезпека є. Залишайтеся в укритті та дійте за вказівками військової адміністрації.",
+    "ru": "Воздушную тревогу не объявили, но опасность есть. Оставайтесь в укрытии и следуйте указаниям военной администрации.",
+    "en": "No air-raid siren, but there is danger. Stay in shelter and follow the military administration."
+  },
+  {
+    "id": "feat_caut_choose",
+    "uk": "Ви обрали велику територію. Про тривогу лише в одній громаді сповіщення не надійде. Виберіть свою громаду.",
+    "ru": "Вы выбрали большую территорию. О тревоге только в одной громаде уведомление не придёт. Выберите свою громаду.",
+    "en": "You selected a large area. You will not be notified about an alert in a single community. Choose yours."
+  },
+  {
+    "id": "feat_caut_pick",
+    "uk": "Вибрати громаду",
+    "ru": "Выбрать громаду",
+    "en": "Choose a community"
+  },
+  {
+    "id": "feat_caut_more",
+    "uk": "і ще %d",
+    "ru": "и ещё %d",
+    "en": "and %d more"
+  },
+  {
+    "id": "feat_level_red",
+    "uk": "Червоний рівень: ракети або масована атака",
+    "ru": "Красный уровень: ракеты или массированная атака",
+    "en": "Red level: missiles or a massed attack"
+  },
+  {
+    "id": "feat_level_yellow",
+    "uk": "Жовтий рівень: дрони",
+    "ru": "Жёлтый уровень: дроны",
+    "en": "Yellow level: drones"
+  },
+  {
+    "id": "feat_curfew_check",
+    "uk": "у громаді може бути довше",
+    "ru": "в громаде может быть дольше",
+    "en": "may be longer locally"
+  },
+  {
+    "id": "feat_power_maybe",
+    "uk": "Укренерго пише про екстрені відключення у вашій області. Графік може не діяти.",
+    "ru": "Укрэнерго пишет об экстренных отключениях в вашей области. График может не действовать.",
+    "en": "Ukrenergo reports emergency outages in your oblast. The schedule may not apply."
+  },
+  {
+    "id": "feat_power_unpublished",
+    "uk": "Оператор ще не опублікував графік на %s",
+    "ru": "Оператор ещё не опубликовал график на %s",
+    "en": "The supplier has not published the %s schedule yet"
+  },
+  {
+    "id": "feat_power_queue_none",
+    "uk": "Для черги %s на сьогодні немає даних. Перевірте на сайті постачальника.",
+    "ru": "Для очереди %s на сегодня нет данных. Проверьте на сайте поставщика.",
+    "en": "No data for queue %s today. Check the supplier's site."
+  },
+  {
+    "id": "feat_near_failed",
+    "uk": "Реєстр укриттів зараз не відповідає. Остання спроба: %s. Поки що скористайтеся картами.",
+    "ru": "Реестр укрытий сейчас не отвечает. Последняя попытка: %s. Пока воспользуйтесь картами.",
+    "en": "The shelter register is not responding. Last attempt: %s. Use maps for now."
+  },
+  {
+    "id": "feat_near_retry",
+    "uk": "Спробувати ще раз",
+    "ru": "Попробовать ещё раз",
+    "en": "Try again"
+  },
+  {
+    "id": "feat_power_nofeed_tile",
+    "uk": "Погодинного графіка для цієї області немає. Стежте за своїм обленерго",
+    "ru": "Почасового графика для этой области нет. Следите за своим облэнерго",
+    "en": "No hourly schedule for this oblast. Follow your power supplier"
   }
 ]

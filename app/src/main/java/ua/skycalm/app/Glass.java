@@ -18,6 +18,8 @@ final class Glass {
  static int POS=0xff4cc38a,GOLD=0xfff5b94b,RED=0xfff06a6e,RED_FILL=0xffe5484d,ACCENT=0xff8fb4ff;
  static int MINT=POS,ALERT_SURFACE=0xff2a1418,ON_FILL=0x3d4cc38a,OFF_TEXT=0xff1f1400,MAP_FILL=0x14eef0f5,MAP_LINE=0x33eef0f5;
  static boolean light;
+ /** Outage blocks: a clear amber in both themes; GOLD stays the text colour. */
+ static int GOLD_FILL=0xfff5b94b;
  static final int TINT_BUTTON=0;
  // TINT marks a "plain card" for callers and must stay constant.
  static final int TINT=0x0fffffff;
@@ -33,10 +35,10 @@ final class Glass {
  static void applyKey(String t){
   light=t.equals("light");
   if(light){BG=0xfff5f7fa;DEEP=0xffeceff4;SURFACE=0xffffffff;RAISED=0xffeceff4;HAIR=0x14111827;HAIR_STRONG=0x24111827;INK=0xff111827;MUTED=0xff4b5565;FAINT=0xff5b6476;
-   POS=0xff15803d;GOLD=0xff946200;RED=0xffc0262d;RED_FILL=0xffe5484d;ACCENT=0xff2563eb;ALERT_SURFACE=0xfffdecec;ON_FILL=0x2915803d;OFF_TEXT=0xffffffff;MAP_FILL=0x0f111827;MAP_LINE=0x33111827;
+   POS=0xff15803d;GOLD=0xff946200;RED=0xffc0262d;RED_FILL=0xffe5484d;ACCENT=0xff2563eb;ALERT_SURFACE=0xfffdecec;ON_FILL=0x2915803d;GOLD_FILL=0xffd98a14;OFF_TEXT=0xff1f1400;MAP_FILL=0x0f111827;MAP_LINE=0x33111827;
    TINT_ALERT=0x29e5484d;TINT_CALM=0x1f15803d;TINT_WARN=0x29f5b94b;}
   else{boolean amoled=t.equals("amoled");BG=amoled?0xff000000:0xff0b0d14;DEEP=amoled?0xff000000:0xff07080d;SURFACE=amoled?0xff111216:0xff141823;RAISED=amoled?0xff1d1f25:0xff1f2431;HAIR=0x14eef0f5;HAIR_STRONG=0x24eef0f5;INK=0xffeef0f5;MUTED=0xffa3a9b8;FAINT=0xff8790a4;
-   POS=0xff4cc38a;GOLD=0xfff5b94b;RED=0xfff06a6e;RED_FILL=0xffe5484d;ACCENT=0xff8fb4ff;ALERT_SURFACE=amoled?0xff1f0d10:0xff2a1418;ON_FILL=0x3d4cc38a;OFF_TEXT=0xff1f1400;MAP_FILL=0x14eef0f5;MAP_LINE=0x33eef0f5;
+   POS=0xff4cc38a;GOLD=0xfff5b94b;RED=0xfff06a6e;RED_FILL=0xffe5484d;ACCENT=0xff8fb4ff;ALERT_SURFACE=amoled?0xff1f0d10:0xff2a1418;GOLD_FILL=0xfff5b94b;ON_FILL=0x3d4cc38a;OFF_TEXT=0xff1f1400;MAP_FILL=0x14eef0f5;MAP_LINE=0x33eef0f5;
    TINT_ALERT=0x33e5484d;TINT_CALM=0x1f4cc38a;TINT_WARN=0x24f5b94b;}
   MINT=POS;TINT_SELECTED=RAISED;TOP=BG;BOTTOM=DEEP;
  }
@@ -127,13 +129,14 @@ final class Glass {
 
  /** 24-hour strip: observed alert spans in red; the part with no recent observations is hatched. */
  static final class Timeline extends Motion.Reveal {
-  final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);final long from,now;final List<long[]> spans;final long seen;
-  Timeline(Context c,long from,long now,List<long[]> spans,long seen){super(c);this.from=from;this.now=now;this.spans=spans;this.seen=seen;}
+  final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);final long from,now;final List<long[]> spans,unknown;
+  Timeline(Context c,long from,long now,List<long[]> spans,List<long[]> unknown){super(c);this.from=from;this.now=now;this.spans=spans;this.unknown=unknown;}
   @Override protected void onDraw(Canvas c){
    float w=getWidth(),h=getHeight(),r=dp(getContext(),4);RectF all=new RectF(0,0,w,h);
    p.setColor(RAISED);c.drawRoundRect(all,r,r,p);
    c.save();Path clip=new Path();clip.addRoundRect(all,r,r,Path.Direction.CW);c.clipPath(clip);
-   if(seen<now){float x=x(Math.max(seen,from));p.setColor(HAIR);for(float s=x;s<w;s+=h*0.8f)c.drawRect(s,0,s+h*0.35f,h,p);}
+   // Hatched like "schedule not in force": nobody was watching then.
+   p.setColor(HAIR_STRONG);p.setStrokeWidth(dp(getContext(),1.5f));for(long[] u:unknown){float a=x(Math.max(u[0],from)),b=x(Math.min(u[1],now));c.save();c.clipRect(a,0,b,h);for(float s=a-h;s<b;s+=h*0.6f)c.drawLine(s,h,s+h,0,p);c.restore();}
    p.setColor(RED_FILL);float k=progress();if(k<1)c.clipRect(0,0,w*Motion.ease(k),h);
    for(long[] s:spans){float a=x(Math.max(s[0],from)),b=Math.max(a+dp(getContext(),3),x(Math.min(s[1],now)));c.drawRect(a,0,b,h,p);}
    c.restore();
@@ -200,17 +203,29 @@ final class Glass {
     if(unknown){p.setColor(RAISED);c.drawRect(r,p);p.setColor(GOLD);p.setAlpha(past?40:90);p.setStrokeWidth(1.5f*d);
      for(float s=x-cellH;s<x+cw;s+=7*d)c.drawLine(s,y+cellH,s+cellH,y,p);}
     else for(int half=0;half<2;half++){boolean o=offAt(h*60+half*30+15);
+     if(half==0&&o==offAt(h*60+45)){half=1;} // a whole hour is one block, without a seam
+     int from=half==1&&o==offAt(h*60+15)?0:half;
      // Outage hours light up in order of time: the eye follows the day from 00 to 23.
      float lit=key==null?1:Motion.ease((k-h*18)/(duration-23*18f));
-     if(o){p.setColor(RAISED);c.drawRect(x+half*cw/2,y,x+(half+1)*cw/2,y+cellH,p);p.setColor(GOLD);p.setAlpha(Math.round((past?110:255)*lit));}else{p.setColor(ON_FILL);if(past)p.setAlpha((ON_FILL>>>24)/2);}
-     c.drawRect(x+half*cw/2,y,x+(half+1)*cw/2,y+cellH,p);}
+     if(o){p.setColor(RAISED);c.drawRect(x+from*cw/2,y,x+(half+1)*cw/2,y+cellH,p);p.setColor(GOLD_FILL);p.setAlpha(Math.round((past?110:255)*lit));}else{p.setColor(ON_FILL);if(past)p.setAlpha((ON_FILL>>>24)/2);}
+     c.drawRect(x+from*cw/2,y,x+(half+1)*cw/2,y+cellH,p);}
     c.restore();
     String hh=String.format(java.util.Locale.ROOT,"%02d",h);float ty=y+cellH/2-(t.descent()+t.ascent())/2;boolean dawned=key==null||k>h*18+90;
-    for(int half=0;half<2;half++){c.save();c.clipRect(x+half*cw/2,y,x+(half+1)*cw/2,y+cellH);t.setColor(!unknown&&dawned&&offAt(h*60+half*30+15)?OFF_TEXT:unknown?MUTED:INK);t.setAlpha(past?120:255);c.drawText(hh,x+cw/2,ty,t);c.restore();}
-    if(now>=h*60&&now<(h+1)*60){p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2*d);p.setColor(ACCENT);RectF o=new RectF(r);o.inset(d,d);c.drawRoundRect(o,radius,radius,p);
-     p.setStyle(Paint.Style.FILL);float tx=x+cw*((now-h*60)/60f);c.drawRect(tx-d,y+cellH-6*d,tx+d,y+cellH-2*d,p);}
+    for(int half=0;half<2;half++){c.save();c.clipRect(x+half*cw/2,y,x+(half+1)*cw/2,y+cellH);t.setColor(!unknown&&dawned&&offAt(h*60+half*30+15)?OFF_TEXT:unknown?MUTED:INK);t.setAlpha(past?200:255);c.drawText(hh,x+cw/2,ty,t);c.restore();}
+    if(now>=h*60&&now<(h+1)*60){p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2*d);p.setColor(ACCENT);RectF o=new RectF(r);o.inset(d,d);c.drawRoundRect(o,radius,radius,p);}
    }
   }
+ }
+ /** Legend mark for hours the schedule does not predict, drawn like the cells themselves. */
+ static final class Hatch extends Drawable {
+  final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);final Context c;Hatch(Context c){this.c=c;}
+  @Override public void draw(Canvas k){RectF b=new RectF(getBounds());float d=dp(c,1);k.save();Path r=new Path();r.addRoundRect(b,3*d,3*d,Path.Direction.CW);k.clipPath(r);p.setColor(RAISED);k.drawRect(b,p);p.setColor(GOLD);p.setAlpha(150);p.setStrokeWidth(1.2f*d);for(float s=b.left-b.height();s<b.right;s+=4*d)k.drawLine(s,b.bottom,s+b.height(),b.top,p);p.setAlpha(255);k.restore();}
+  @Override public void setAlpha(int a){} @Override public void setColorFilter(ColorFilter f){} @Override public int getOpacity(){return PixelFormat.TRANSLUCENT;}
+ }
+ /** First child is a picture as tall as the second one. */
+ static final class Strip extends android.widget.FrameLayout {
+  Strip(Context c){super(c);}
+  @Override protected void onMeasure(int w,int h){View v=getChildAt(1);int W=MeasureSpec.getSize(w);v.measure(MeasureSpec.makeMeasureSpec(W,MeasureSpec.EXACTLY),h);int H=v.getMeasuredHeight();getChildAt(0).measure(MeasureSpec.makeMeasureSpec(W,MeasureSpec.EXACTLY),MeasureSpec.makeMeasureSpec(H,MeasureSpec.EXACTLY));setMeasuredDimension(W,H);}
  }
  /** Small legend swatch. */
  static Drawable swatch(Context c,int color){GradientDrawable g=solid(c,color,3,0);g.setSize(Math.round(dp(c,10)),Math.round(dp(c,10)));return g;}
@@ -247,7 +262,7 @@ final class Glass {
   @Override protected void onDraw(Canvas c){
    float w=getWidth(),h=getHeight(),r=h/2,k=Motion.ease(progress());p.setColor(RAISED);c.drawRoundRect(0,0,w,h,r,r,p);
    float a=x(min),b=Math.max(a+h,a+(x(max)-a)*k);if(b>w){a-=b-w;b=w;}Path clip=new Path();clip.addRoundRect(a,0,b,h,r,r,Path.Direction.CW);c.save();c.clipPath(clip);
-   float z=x(0);p.setColor(ACCENT);c.drawRect(0,0,Math.max(0,Math.min(w,z)),h,p);p.setColor(GOLD);c.drawRect(Math.max(0,Math.min(w,z)),0,w,h,p);c.restore();}
+   float z=x(0);p.setColor(ACCENT);c.drawRect(0,0,Math.max(0,Math.min(w,z)),h,p);p.setColor(GOLD_FILL);c.drawRect(Math.max(0,Math.min(w,z)),0,w,h,p);c.restore();}
  }
  /** Thin bar that moves to its new value. */
  static final class Progress extends View {
