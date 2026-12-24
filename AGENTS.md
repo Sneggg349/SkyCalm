@@ -1,7 +1,7 @@
 # Тихе небо (SkyCalm): guide for AI agents
 
 Read this file first. It holds the rules and the workflow that the project has followed since version 1.0.
-Current version: **6.6 (versionCode 61)**. The change history is in `docs/changelog/CHANGELOG-*.md` (in Ukrainian).
+Current version: **6.6.1 (versionCode 62)**. The change history is in `docs/changelog/CHANGELOG-*.md` (in Ukrainian).
 GitHub Releases: `https://github.com/Sneggg349/SkyCalm` (public; never commit `keys/`, `outputs/`, `toolchain/`).
 
 ## What the app is

@@ -182,9 +182,10 @@ public class MainActivity extends Activity {
   gap(c,12);
   if(urgent){boolean near=closest(c);if(!near){Button go=primary(button(L.s(this,R.string.feat_shelter),this::toShelter));go.setTextSize(17);go.setMinHeight(dp(56));go.setMinimumHeight(dp(56));c.addView(go,new LinearLayout.LayoutParams(-1,-2));}
    ViewGroup l=links();if(near)l.addView(link(L.s(this,R.string.feat_shelter_all),this::toShelter));l.addView(link(L.s(this,R.string.ui_049),refresh));l.addView(link(L.s(this,R.string.feat_share),()->share(s)));c.addView(l);}
-  else{LinearLayout quick=row();Button a=button(L.s(this,R.string.feat_shelter),this::toShelter),b=s.valid()?button(L.s(this,R.string.feat_share),()->share(s)):primary(button(L.s(this,R.string.ui_049),refresh));
-   addWeighted(quick,s.valid()?a:b);addWeighted(quick,s.valid()?b:a);for(int i=0;i<2;i++)quick.getChildAt(i).setPadding(dp(8),0,dp(8),0);
-   a.setText(iconLabel(R.drawable.ic_l_warehouse,L.s(this,R.string.feat_shelter)));a.setContentDescription(L.s(this,R.string.feat_shelter));((LinearLayout.LayoutParams)quick.getChildAt(0).getLayoutParams()).weight=1.4f;c.addView(quick,bleed(0));
+  else{Button a=button(L.s(this,R.string.feat_shelter),this::toShelter);a.setText(iconLabel(R.drawable.ic_l_warehouse,L.s(this,R.string.feat_shelter)));a.setContentDescription(L.s(this,R.string.feat_shelter));
+   // Sharing "no alert" helps nobody and ages badly, so the link is offered only during an alert.
+   if(s.valid())c.addView(a,new LinearLayout.LayoutParams(-1,-2));
+   else{LinearLayout quick=row();addWeighted(quick,primary(button(L.s(this,R.string.ui_049),refresh)));addWeighted(quick,a);for(int i=0;i<2;i++)quick.getChildAt(i).setPadding(dp(8),0,dp(8),0);((LinearLayout.LayoutParams)quick.getChildAt(0).getLayoutParams()).weight=1.4f;c.addView(quick,bleed(0));}
    if(!s.valid())gap(c,8);}
   stamp=text(stampText(s),12,MUTED,false);
   if(!urgent&&s.valid()){gap(c,4);LinearLayout foot=row();foot.addView(stamp,new LinearLayout.LayoutParams(0,-2,1));TextView again=link(L.s(this,R.string.feat_refresh),refresh);again.setPadding(dp(12),dp(10),0,dp(10));foot.addView(again);c.addView(foot);}else c.addView(stamp);
