@@ -42,15 +42,31 @@ final class Glass {
  }
  /** Status and navigation bars follow the theme (needed for "system", which a static style cannot express). */
  static void bars(android.app.Activity a){
-  android.view.Window w=a.getWindow();w.setStatusBarColor(BG);w.setNavigationBarColor(DEEP);
+  android.view.Window w=a.getWindow();w.setStatusBarColor(BG);w.setNavigationBarColor(DEEP);tint(w,BG);
   int f=w.getDecorView().getSystemUiVisibility();
   if(light)f|=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;else f&=~(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
   w.getDecorView().setSystemUiVisibility(f);
  }
  /** Over the open sky the status bar takes the sky's colour, then returns to the page as it scrolls. */
  static void bars(android.app.Activity a,int sky,float page){
-  bars(a);android.view.Window w=a.getWindow();w.setStatusBarColor(Motion.mix(Motion.mix(sky,0xff000000,.18f),BG,page));
+  bars(a);android.view.Window w=a.getWindow();int top=Motion.mix(Motion.mix(sky,0xff000000,.18f),BG,page);w.setStatusBarColor(top);tint(w,top);
   if(page<.5f)w.getDecorView().setSystemUiVisibility(w.getDecorView().getSystemUiVisibility()&~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+ }
+ /** Colours behind the transparent system bars when the app draws edge to edge (Android 16 ignores the opt-out for target 36). */
+ static final class Bars extends android.graphics.drawable.Drawable {
+  int top,bottom;final android.graphics.Paint p=new android.graphics.Paint();
+  @Override public void draw(android.graphics.Canvas c){android.graphics.Rect b=getBounds();float m=b.exactCenterY();p.setColor(top);c.drawRect(b.left,b.top,b.right,m,p);p.setColor(bottom);c.drawRect(b.left,m,b.right,b.bottom,p);}
+  @Override public void setAlpha(int a){} @Override public void setColorFilter(android.graphics.ColorFilter f){} @Override public int getOpacity(){return android.graphics.PixelFormat.OPAQUE;}
+ }
+ private static final java.util.WeakHashMap<android.view.Window,Bars> EDGE=new java.util.WeakHashMap<>();
+ private static void tint(android.view.Window w,int top){Bars b=EDGE.get(w);if(b!=null&&(b.top!=top||b.bottom!=DEEP)){b.top=top;b.bottom=DEEP;b.invalidateSelf();}}
+ /** Keeps the page clear of the system bars, the camera cutout and the keyboard. Does nothing while the system still reserves that space. */
+ static void edge(android.app.Activity a,View page){
+  if(android.os.Build.VERSION.SDK_INT<30)return;final int l=page.getPaddingLeft(),t=page.getPaddingTop(),r=page.getPaddingRight(),b=page.getPaddingBottom();
+  page.setOnApplyWindowInsetsListener((v,x)->{
+   android.graphics.Insets n=x.getInsets(android.view.WindowInsets.Type.systemBars()|android.view.WindowInsets.Type.displayCutout()|android.view.WindowInsets.Type.ime());
+   if((n.top>0||n.bottom>0)&&!EDGE.containsKey(a.getWindow())){Bars k=new Bars();k.top=a.getWindow().getStatusBarColor();if(k.top==0)k.top=BG;k.bottom=DEEP;EDGE.put(a.getWindow(),k);a.getWindow().setBackgroundDrawable(k);}
+   v.setPadding(l+n.left,t+n.top,r+n.right,b+n.bottom);return x;});
  }
  private Glass(){}
  private static Typeface medium;

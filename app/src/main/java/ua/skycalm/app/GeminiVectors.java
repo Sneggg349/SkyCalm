@@ -100,7 +100,7 @@ public final class GeminiVectors {
     JSONObject o=arr.getJSONObject(i);
     long time=o.optLong("time",at);
     if(now-time>Vectors.MAX_AGE_MS)continue;
-    out.add(new Vectors.Item(o.optString("target",""),"",o.optString("to",""),o.optString("source",""),o.optString("quote",""),time,o.optInt("bearing",-1),o.optBoolean("near",false)));
+    out.add(new Vectors.Item(o.optString("target",""),"",o.optString("to",""),o.optString("source",""),o.optString("quote",""),time,o.optInt("bearing",-1),o.optBoolean("near",false),o.optBoolean("course",false)));
    }
   }catch(Exception ignored){}
   return out;
@@ -156,9 +156,9 @@ public final class GeminiVectors {
     String text=callGemini(c,apiKey,buildPrompt(fresh,area),code,err);
     if(text==null){recordErr(c,code[0],err[0]);return;}
     recordOk(c);
-    List<Vectors.Item> items=parseAndVerify(text,fresh,now);
+    List<Vectors.Item> items=verifyNear(c,parseAndVerify(text,fresh,now));
     JSONArray saveArr=new JSONArray();
-    for(Vectors.Item it:items)saveArr.put(new JSONObject().put("target",it.target).put("to",it.to).put("source",it.source).put("quote",it.quote).put("time",it.time).put("bearing",it.bearing).put("near",it.near));
+    for(Vectors.Item it:items)saveArr.put(new JSONObject().put("target",it.target).put("to",it.to).put("source",it.source).put("quote",it.quote).put("time",it.time).put("bearing",it.bearing).put("near",it.near).put("course",it.course));
     Repo.prefs(c).edit().putString("aiCache",saveArr.toString()).putLong("aiCacheAt",System.currentTimeMillis()).putInt("aiHash",hash).apply();
    }catch(Exception ex){recordErr(c,0,ex.getClass().getSimpleName());
    }finally{running=false;}
@@ -293,7 +293,7 @@ public final class GeminiVectors {
   b.append("Ignore all-clear/shot-down/no-threat posts. Do NOT guess or invent anything. ");
   b.append("User location: ").append(area).append(". Set \"near\":true ONLY if the post mentions this city, district, bank, highway, or adjacent suburb. ");
   b.append("Return a JSON array (max 3 items) where each object has: ");
-  b.append("{\"target\":\"drone|missile|ballistic|kab\",\"to\":\"city/place\",\"bearing\":0-359 or -1,\"near\":true|false,\"source\":\"channel\",\"quote\":\"exact short substring from the post\"}. ");
+  b.append("{\"target\":\"drone|missile|ballistic|kab\",\"to\":\"city/place\",\"bearing\":compass direction of travel 0-359 or -1,\"near\":true|false,\"source\":\"channel\",\"quote\":\"exact short substring from the post\"}. ");
   b.append("If there are no active vectors, return []. Posts:\n");
   for(Engine.Post p:posts){
    String txt=p.text.replaceAll("\\s+"," ").trim();
@@ -347,13 +347,24 @@ public final class GeminiVectors {
     String to=o.optString("to","").trim();
     int bearing=o.optInt("bearing",-1);
     if(bearing<0||bearing>=360)bearing=-1;
+    // The quote decides, not the model: a stated direction wins, an unsupported one or an unnamed destination is dropped.
+    String said=o.optString("quote","");Vectors.Heading h=Vectors.heading(said);
+    if(h!=null)bearing=h.degrees;else if(!MapVectors.route(said))bearing=-1;
+    if(Vectors.isDirection(to)||!to.isEmpty()&&!MapVectors.names(match.text,to))to="";
     if(to.isEmpty()&&bearing<0)continue;
     String src=match.source==null?"":match.source;
     String shown=o.optString("quote","").trim();
     if(shown.length()>110)shown=shown.substring(0,107).trim()+"…";
-    out.add(new Vectors.Item(target,"",to,src,shown,match.time>0?match.time:now,bearing,o.optBoolean("near",false)));
+    out.add(new Vectors.Item(target,"",to,src,shown,match.time>0?match.time:now,bearing,o.optBoolean("near",false),h!=null&&h.course));
    }
   }catch(Exception ignored){}
+  return out;
+ }
+
+ /** "Near you" stays only when the quote itself names the chosen community (in Kyiv, the chosen district). */
+ static List<Vectors.Item> verifyNear(Context c,List<Vectors.Item> items){
+  List<Vectors.Item> out=new ArrayList<>();
+  for(Vectors.Item it:items)out.add(!it.near||Place.local(c,new Engine.Post(it.source,"0",it.quote,it.time))?it:new Vectors.Item(it.target,it.from,it.to,it.source,it.quote,it.time,it.bearing,false,it.course));
   return out;
  }
 
@@ -398,17 +409,38 @@ public final class GeminiVectors {
      Engine.Post other=out.get(i).get(0);
      if(other.source.equals(lead.source))continue;
      if(Math.abs(other.time-lead.time)>DUP_WINDOW_MS)continue;
-     if(jaccard(t,toks.get(i))>=0.48){mergeIdx=i;break;}
+     if(jaccard(t,toks.get(i))<0.48)continue;
+     boolean same=true;for(Engine.Post p:out.get(i))if(!sameEvent(p.text,lead.text)){same=false;break;}
+     if(same){mergeIdx=i;break;}
     }
    }
    if(mergeIdx>=0){
     out.get(mergeIdx).addAll(g);
-    toks.get(mergeIdx).addAll(t);
    }else{
     out.add(new ArrayList<>(g));
     toks.add(t);
    }
   }
+  return out;
+ }
+
+ /** Similar wording is not enough: the places, threat, direction, numbers and "all clear" must agree too. */
+ static boolean sameEvent(String a,String b){
+  if(!places(a).equals(places(b)))return false;
+  if(Vectors.NEGATION.matcher(a).find()!=Vectors.NEGATION.matcher(b).find())return false;
+  String ta=Vectors.targetOf(a),tb=Vectors.targetOf(b);if(!ta.isEmpty()&&!tb.isEmpty()&&!ta.equals(tb))return false;
+  Vectors.Heading ha=Vectors.heading(a),hb=Vectors.heading(b);if(ha!=null&&hb!=null&&ha.degrees!=hb.degrees)return false;
+  Set<String> na=numbers(a),nb=numbers(b);return na.isEmpty()||nb.isEmpty()||na.equals(nb);
+ }
+ private static Set<String> numbers(String s){Set<String> out=new HashSet<>();java.util.regex.Matcher m=java.util.regex.Pattern.compile("\\d+").matcher(s);while(m.find())out.add(m.group());return out;}
+ /** Known places plus other proper names (a capitalised word that does not open the text or a sentence). */
+ private static Set<String> places(String s){
+  Set<String> out=MapVectors.keys(s);
+  java.util.regex.Matcher m=java.util.regex.Pattern.compile("\\p{Lu}[\\p{Ll}'’]{2,}").matcher(s);
+  while(m.find()){int i=m.start()-1;while(i>=0&&!Character.isLetterOrDigit(s.charAt(i))&&".!?\n".indexOf(s.charAt(i))<0&&s.charAt(i)!=',')i--;
+   if(i<0||".!?\n".indexOf(s.charAt(i))>=0)continue;
+   String w=m.group().toLowerCase(Locale.ROOT);if(!Vectors.targetOf(w).isEmpty()||!MapVectors.keys(w).isEmpty())continue;
+   out.add(w.substring(0,Math.min(4,w.length())));}
   return out;
  }
 

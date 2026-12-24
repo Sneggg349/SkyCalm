@@ -42,7 +42,7 @@ public class MapActivity extends Activity {
  }
  @Override public void onCreate(Bundle b){Glass.apply(this);setTheme(Glass.style(this));super.onCreate(b);Glass.bars(this);
   map=Maps.get(getIntent().getStringExtra(EXTRA_MAP));URL=map.url(this);
-  LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Glass.BG);root.setPadding(dp(4),dp(8),dp(4),0);setContentView(root);
+  LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Glass.BG);root.setPadding(dp(4),dp(8),dp(4),0);setContentView(root);Glass.edge(this,root);
   TextView title=text(L.s(MapActivity.this,map.title),24);title.setTypeface(Glass.medium(this));root.addView(title);
   LinearLayout toolbar=new LinearLayout(this);toolbar.setPadding(dp(8),dp(4),dp(8),dp(4));
   toolbar.addView(button(L.s(MapActivity.this,R.string.ui_159),()->finish()),slot());

@@ -84,7 +84,7 @@ public class MainActivity extends Activity {
  void open(String url){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception e){Toast.makeText(this,L.s(MainActivity.this,R.string.ui_041),Toast.LENGTH_SHORT).show();}}
  void render(){
   palette();int oldY=scroll==null?0:scroll.getScrollY();rendered=Repo.revision;lastPaint=System.currentTimeMillis();Repo.Snapshot s=Repo.get(this);
-  if(frame==null){frame=new FrameLayout(this);backdrop=new Glass.Backdrop(this);frame.addView(backdrop,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);}
+  if(frame==null){frame=new FrameLayout(this);backdrop=new Glass.Backdrop(this);frame.addView(backdrop,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);Glass.edge(this,frame);}
   if(root!=null)frame.removeView(root);
   Motion.check(this);SkyScene.state(sky(s));backdrop.invalidate();boolean switched=lastTab!=tab;if(switched)Motion.reset();
   if(Place.current(this).initial){welcome();return;}
@@ -219,6 +219,10 @@ public class MainActivity extends Activity {
    t.addView(text(String.format(Locale.ROOT,L.s(this,in<0?R.string.feat_glance_left:R.string.feat_glance_in),duration(Math.abs(in)*60_000L)),14,MUTED,false));t.setOnClickListener(this::toHome);LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(0,-1,1);if(pair.getChildCount()>0)tp.leftMargin=dp(12);pair.addView(t,tp);}
   if(pair.getChildCount()>0){LinearLayout.LayoutParams q=new LinearLayout.LayoutParams(-1,-2);q.bottomMargin=dp(12);body.addView(pair,q);}
  }
+ static String vectorKey(Vectors.Item it){return it.target+"|"+(it.to.isEmpty()?String.valueOf(it.bearing):it.to.toLowerCase(Locale.ROOT));}
+ static final int[] COMPASS={R.string.feat_dir_0,R.string.feat_dir_1,R.string.feat_dir_2,R.string.feat_dir_3,R.string.feat_dir_4,R.string.feat_dir_5,R.string.feat_dir_6,R.string.feat_dir_7};
+ /** Kind with its destination, or with its course, or just the kind when the post names neither. */
+ String vectorTitle(String kind,String to,int course){return !to.isEmpty()?kind+" \u2192 "+to:course>=0?kind+" \u00b7 "+L.s(this,COMPASS[Bearing.compass(course)]):kind;}
  List<Vectors.Item> vectorItems(Repo.Snapshot s,boolean[] hasAiOut){
   long now=System.currentTimeMillis();
   List<Engine.Post> pool=new ArrayList<>(recent(s,false));
@@ -227,8 +231,8 @@ public class MainActivity extends Activity {
   List<Vectors.Item> ai=GeminiVectors.cached(this,now);
   if(hasAiOut!=null&&hasAiOut.length>0)hasAiOut[0]=!ai.isEmpty();
   Map<String,Vectors.Item> merged=new LinkedHashMap<>();
-  for(Vectors.Item it:ai)merged.put(it.target+"|"+it.to.toLowerCase(Locale.ROOT),it);
-  for(Vectors.Item it:base){String k=it.target+"|"+it.to.toLowerCase(Locale.ROOT);if(!merged.containsKey(k))merged.put(k,it);}
+  for(Vectors.Item it:ai)merged.put(vectorKey(it),it);
+  for(Vectors.Item it:base){String k=vectorKey(it);if(!merged.containsKey(k))merged.put(k,it);}
   List<Vectors.Item> items=new ArrayList<>(merged.values());
   items.sort((a,b)->a.near==b.near?Long.compare(b.time,a.time):a.near?-1:1);
   return items.size()>4?new ArrayList<>(items.subList(0,4)):items;
@@ -245,12 +249,12 @@ public class MainActivity extends Activity {
   for(int i=0;i<items.size();i++){
    Vectors.Item it=items.get(i);
    LinearLayout r=row();r.setGravity(Gravity.TOP);r.setPadding(0,dp(i==0?0:8),0,dp(i==items.size()-1?0:8));
-   ImageView arrow=icon(R.drawable.ic_l_navigation,it.near||it.target.equals("ballistic")?Glass.RED:GOLD);
-   arrow.setRotation(it.bearing>=0?it.bearing:45f);
+   ImageView arrow=icon(it.bearing>=0?R.drawable.ic_l_navigation:R.drawable.ic_l_locate_fixed,it.near||it.target.equals("ballistic")?Glass.RED:GOLD);
+   if(it.bearing>=0)arrow.setRotation(it.bearing);
    LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(dp(18),dp(18));ap.topMargin=dp(2);ap.rightMargin=dp(12);r.addView(arrow,ap);
    LinearLayout col=column();
    String kind=L.s(this,it.target.equals("ballistic")?R.string.feat_vec_ballistic:it.target.equals("kab")?R.string.feat_vec_kab:it.target.equals("drone")?R.string.feat_vec_drone:it.target.equals("missile")?R.string.feat_vec_missile:R.string.feat_vec_target);
-   String head=it.to.isEmpty()?kind:kind+" \u2192 "+it.to;
+   String head=vectorTitle(kind,it.to,it.course?it.bearing:-1);
    col.addView(text(head,15,INK,true));
    if(it.near)col.addView(text(L.s(this,R.string.feat_vec_near),12,Glass.RED,true));
    col.addView(text(it.quote,13,MUTED,false));
@@ -1024,7 +1028,7 @@ public class MainActivity extends Activity {
  void showMark(MapVectors.Mark mk){
   LinearLayout box=column();box.setPadding(dp(22),dp(10),dp(22),dp(8));
   String kind=L.s(this,mk.target.equals("ballistic")?R.string.feat_vec_ballistic:mk.target.equals("kab")?R.string.feat_vec_kab:mk.target.equals("drone")?R.string.feat_vec_drone:mk.target.equals("missile")?R.string.feat_vec_missile:R.string.feat_vec_target);
-  String title=mk.to.isEmpty()?kind:kind+" \u2192 "+mk.to;
+  String title=vectorTitle(kind,mk.to,mk.course);
   if(mk.near){TextView nr=text(L.s(this,R.string.feat_vec_near),13,Glass.RED,true);nr.setPadding(0,0,0,dp(6));box.addView(nr);}
   if(!mk.quote.isEmpty()){TextView q=text(mk.quote,15,INK,false);q.setLineSpacing(dp(3),1);box.addView(q);gap(box,8);}
   box.addView(text("@"+mk.source+" \u00b7 "+L.age(this,mk.time,System.currentTimeMillis()),13,MUTED,false));

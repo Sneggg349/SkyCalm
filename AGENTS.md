@@ -1,7 +1,7 @@
 # Тихе небо (SkyCalm): guide for AI agents
 
 Read this file first. It holds the rules and the workflow that the project has followed since version 1.0.
-Current version: **5.3 (versionCode 47)**. The change history is in `docs/changelog/CHANGELOG-*.md` (in Ukrainian).
+Current version: **6.4 (versionCode 58)**. The change history is in `docs/changelog/CHANGELOG-*.md` (in Ukrainian).
 GitHub Releases: `https://github.com/Sneggg349/SkyCalm` (public; never commit `keys/`, `outputs/`, `toolchain/`).
 
 ## What the app is
@@ -92,3 +92,9 @@ A test needs a fresh `build\` (classes + unsigned.apk), so run `scripts\build.ps
 ## Known limits and ideas
 - Nothing is tested on a real phone automatically; the owner checks by hand.
 - Ideas offered but not chosen: an alert-readiness check screen, own shelters, several places, monthly statistics, own push server, GPS auto-switch prompt when travelling.
+
+## Direction rules (6.4)
+- `Vectors.heading`: "з півночі" is an origin (heading reversed), "на північ" / "курсом на" / "у бік" is a course (heading as is), "на півночі" and "на північ від X" are places (no heading). Never mix them up.
+- `MapVectors`: a line between two places needs an explicit origin word in the same sentence. A list of cities is not a route.
+- Gemini output is a hint: heading, destination and `near` must be backed by the quoted post.
+- `tests/ui/src/New64.java` holds these cases; extend it when changing the parser.
