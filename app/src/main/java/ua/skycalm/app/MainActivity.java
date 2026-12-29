@@ -87,7 +87,12 @@ public class MainActivity extends Activity {
  LinearLayout row(){LinearLayout r=new LinearLayout(this);r.setGravity(Gravity.CENTER_VERTICAL);return r;}
  void addWeighted(LinearLayout row,View v){LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(0,-2,1);p.setMargins(dp(4),0,dp(4),0);row.addView(v,p);}
  void open(String url){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception e){Toast.makeText(this,L.s(MainActivity.this,R.string.ui_041),Toast.LENGTH_SHORT).show();}}
+ /** Zoom and the picked territory are shared by the map on Overview, on Maps and the full-screen one. */
+ final AlertMap.Cam cam=new AlertMap.Cam();Runnable mapFill;boolean renderLater;
  void render(){
+  if(mapFill!=null)mapFill.run();
+  // A periodic rebuild would break a gesture on the map. A changed official state is never delayed.
+  if(AlertMap.held()&&lastTab==tab&&shownState==stateKey(Repo.get(this))){if(!renderLater){renderLater=true;h.postDelayed(()->{renderLater=false;if(visible)render();},300);}return;}
   palette();int oldY=scroll==null?0:scroll.getScrollY();rendered=Repo.revision;lastPaint=System.currentTimeMillis();Repo.Snapshot s=Repo.get(this);
   if(frame==null){frame=new FrameLayout(this);backdrop=new Glass.Backdrop(this);frame.addView(backdrop,new FrameLayout.LayoutParams(-1,-1));setContentView(frame);Glass.edge(this,frame);}
   if(root!=null)frame.removeView(root);
@@ -692,8 +697,7 @@ public class MainActivity extends Activity {
  void openMap(View v,Maps.Entry m){v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);Intent i=new Intent(this,MapActivity.class).putExtra(MapActivity.EXTRA_MAP,m.key);double[] at=Maps.local(m)?(fix!=null?fix:lastFix()):null;if(at!=null)i.putExtra("lat",at[0]).putExtra("lon",at[1]);startActivity(i);}
  void maps(){
   boolean kyiv=Place.current(this).kyiv();Repo.Overview o=Repo.overview;LinearLayout hero=card(CARD);hero.setPadding(0,dp(12),0,dp(4));
-  List<MapVectors.Mark> marks=MapVectors.resolve(vectorItems(Repo.get(this),null));
-  hero.addView(new AlertMap(this,o.ids,Place.current(this).ids,o.valid()).marks(marks).onMark(this::showMark).animated(),new LinearLayout.LayoutParams(-1,dp(224)));
+  List<MapVectors.Mark> marks=mapMarks();LinearLayout live=column();live.setPadding(dp(12),0,dp(12),0);liveMap(live,marks,256);hero.addView(live);
   if(!marks.isEmpty()){TextView mn=text(L.s(this,R.string.feat_vec_map_note),12,FAINT,false);mn.setPadding(dp(20),dp(4),dp(20),0);hero.addView(mn);}
   if(!o.valid()){TextView old=text(L.s(this,R.string.feat_ukraine_stale),12,GOLD,false);old.setPadding(dp(20),dp(4),dp(20),0);hero.addView(old);}mapRow(hero,Maps.ALERTS);
   LinearLayout c=card(CARD);c.setPadding(0,dp(8),0,dp(8));
@@ -763,13 +767,46 @@ public class MainActivity extends Activity {
    Repo.prefs(this).edit().putString("powerFeed:"+Place.current(this).stateId,feeds.get(w).id).apply();dlg.dismiss();powerChanged();}).setNegativeButton(L.s(this,R.string.ui_062),null).show());
  }
  void powerChanged(){PowerInfo.schedule(this);Repo.powerNow(this);render();Repo.refresh(this,()->{if(visible)render();});}
+ List<MapVectors.Mark> mapMarks(){return MapVectors.resolve(vectorItems(Repo.get(this),null));}
+ /** The app's own map: pinch, drag, tap a territory. It never leaves the app. */
+ AlertMap liveMap(LinearLayout c,List<MapVectors.Mark> marks,int height){
+  Repo.Overview o=Repo.overview;AlertMap[] ref={null};LinearLayout bar=row();TextView say=text("",13,MUTED,false);say.setPadding(0,0,dp(8),0);
+  AlertMap map=new AlertMap(this,o.ids,Place.current(this).ids,o.valid()).marks(marks).onMark(this::showMark).animated().interactive(cam,()->{sayPick(say,ref[0]);say.announceForAccessibility(say.getText());});ref[0]=map;map.setTag("map");
+  map.setContentDescription(L.s(this,R.string.feat_ukraine_title));if(height>0)map.setOnClickListener(v->bigMap());
+  c.addView(map,new LinearLayout.LayoutParams(-1,height>0?dp(height):0,height>0?0:1));
+  ImageView minus=iconButton(R.drawable.ic_l_minus,R.string.feat_map_out,()->map.zoom(.4f)),plus=iconButton(R.drawable.ic_l_plus,R.string.feat_map_in,()->map.zoom(2.5f));
+  map.onMove(()->{minus.setAlpha(cam.z>1.01f?1:.38f);plus.setAlpha(cam.z<AlertMap.Cam.MAX-.01f?1:.38f);sayPick(say,map);});
+  bar.setMinimumHeight(dp(48));bar.addView(say,new LinearLayout.LayoutParams(0,-2,1));bar.addView(minus,new LinearLayout.LayoutParams(dp(48),dp(48)));bar.addView(plus,new LinearLayout.LayoutParams(dp(48),dp(48)));
+  if(height>0)bar.addView(iconButton(R.drawable.ic_l_maximize,R.string.feat_map_full,this::bigMap),new LinearLayout.LayoutParams(dp(48),dp(48)));
+  LinearLayout.LayoutParams bl=new LinearLayout.LayoutParams(-1,-2);if(height>0)bl.rightMargin=-dp(12);c.addView(bar,bl);sayPick(say,map);return map;
+ }
+ /** State of the picked territory in words. Old data never reads as "no alert". */
+ void sayPick(TextView t,AlertMap map){
+  AlertMap.Shape s=map.picked();String v;int col=MUTED;
+  if(s==null)v=L.s(this,R.string.feat_map_hint);
+  else{List<AlertMap.Shape> l=AlertMap.at(cam.px,cam.py);String n=s.rank==1?s.name:s.name+", "+l.get(0).name;int st;
+   if(!map.live){st=R.string.feat_map_pick_old;col=GOLD;}else if(map.alerts.contains(s.id)){st=R.string.feat_map_pick_alert;col=RED;}
+   else{boolean part=false;for(String id:map.alerts){AlertMap.Shape x=AlertMap.shapes().get(id);if(x!=null&&x.rank>s.rank&&s.contains(x.insideX(),x.insideY())){part=true;break;}}st=part?R.string.feat_map_pick_part:R.string.feat_map_pick_none;col=part?GOLD:MINT;}
+   v=String.format(Locale.ROOT,L.s(this,st),n);}
+  if(!v.contentEquals(t.getText()))t.setText(v);t.setTextColor(col);
+ }
+ /** The same map on the whole screen, refreshed in place. */
+ void bigMap(){
+  if(mapFill!=null)return;LinearLayout page=column();page.setBackgroundColor(Glass.BG);LinearLayout bar=row();bar.setPadding(dp(20),dp(12),dp(8),dp(4));
+  LinearLayout names=column();names.addView(text(L.s(this,R.string.feat_ukraine_title),20,INK,true));TextView age=text("",12,MUTED,false);names.addView(age);bar.addView(names,new LinearLayout.LayoutParams(0,-2,1));page.addView(bar);
+  LinearLayout box=column();box.setPadding(dp(12),0,dp(12),dp(8));page.addView(box,new LinearLayout.LayoutParams(-1,0,1));AlertMap map=liveMap(box,mapMarks(),0);
+  Dialog d=new Dialog(this,Glass.style(this));d.requestWindowFeature(Window.FEATURE_NO_TITLE);bar.addView(link(L.s(this,R.string.feat_arrow_close),d::dismiss));d.setContentView(page);Window w=d.getWindow();
+  if(w!=null){w.setLayout(-1,-1);w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Glass.BG));if(Build.VERSION.SDK_INT>=35)page.setOnApplyWindowInsetsListener((v,x)->{android.graphics.Insets in=x.getInsets(WindowInsets.Type.systemBars());v.setPadding(in.left,in.top,in.right,in.bottom);return x;});}
+  TextView note=text(L.s(this,R.string.feat_vec_map_note),12,FAINT,false);box.addView(note);
+  Runnable fill=()->{Repo.Overview o=Repo.overview;boolean live=o.valid();List<MapVectors.Mark> marks=mapMarks();map.update(o.ids,live,marks);note.setVisibility(marks.isEmpty()?View.GONE:View.VISIBLE);
+   age.setText(!live?L.s(this,R.string.feat_ukraine_stale):L.age(this,o.checked,System.currentTimeMillis()));age.setTextColor(live?MUTED:GOLD);sayPick((TextView)((LinearLayout)box.getChildAt(1)).getChildAt(0),map);};
+  fill.run();mapFill=fill;dialogs.add(d);d.setOnDismissListener(x->{if(mapFill==fill)mapFill=null;if(visible)render();});d.show();
+ }
  void ukraine(){
-  Repo.Overview o=Repo.overview;boolean live=o.valid();Place place=Place.current(this);
+  Repo.Overview o=Repo.overview;boolean live=o.valid();
   LinearLayout c=card(CARD);LinearLayout head=row();head.addView(text(L.s(this,R.string.feat_ukraine_title),17,INK,true),new LinearLayout.LayoutParams(0,-2,1));
   if(o.checked>0){TextView age=text(L.age(this,o.checked,System.currentTimeMillis()),11,live?MUTED:GOLD,false);head.addView(age);}c.addView(head);
-  List<MapVectors.Mark> marks=MapVectors.resolve(vectorItems(Repo.get(this),null));
-  AlertMap map=new AlertMap(this,o.ids,place.ids,live).marks(marks).onMark(this::showMark).animated();map.setOnClickListener(v->startActivity(new Intent(this,MapActivity.class)));
-  LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(-1,dp(192));mp.topMargin=dp(8);mp.bottomMargin=dp(8);c.addView(map,mp);
+  List<MapVectors.Mark> marks=mapMarks();gap(c,8);liveMap(c,marks,236);
   if(!marks.isEmpty())c.addView(text(L.s(this,R.string.feat_vec_map_note),12,FAINT,false));
   if(!live){c.addView(text(L.s(this,R.string.feat_ukraine_stale),13,GOLD,false));}
   else{
@@ -779,7 +816,7 @@ public class MainActivity extends Activity {
    else{c.addView(text(String.format(Locale.ROOT,L.s(this,R.string.feat_ukraine_summary),states.size(),partial),13,RED,true));if(!states.isEmpty())c.addView(text(String.join(" · ",states),12,INK,false));}
   }
   c.addView(text(L.s(this,R.string.feat_ukraine_note),11,MUTED,false));
-  c.addView(link(L.s(this,R.string.ui_168),()->startActivity(new Intent(this,MapActivity.class))));
+  c.addView(link(L.s(this,R.string.feat_map_site),()->startActivity(new Intent(this,MapActivity.class))));
  }
  void shelter(){
   try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("geo:0,0?q="+Uri.encode(L.s(this,R.string.feat_shelter_query)))));}

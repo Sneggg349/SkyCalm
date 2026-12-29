@@ -171,7 +171,7 @@
   <string name="auto_stop">"Stop frequent checks"</string>
   <string name="auto_active">"Auto-refresh runs without taps. Frequent checks use more battery. Android may limit background work; always check the snapshot time."</string>
   <string name="auto_fallback">"Frequent background checks are not running. System checks continue about every 15 minutes or less often. Opening the app resumes auto mode unless you disabled it."</string>
-  <string name="auto_limits">"Android 15+: this foreground service type has a 6-hour limit per 24 hours; opening the app resets the system timer. Open the app after a reboot. Low-latency 24/7 operation needs a separate push server."</string>
+  <string name="auto_limits">"Open the app after a reboot. Low-latency 24/7 operation needs a separate push server."</string>
   <string name="auto_battery">"Android background/battery settings"</string>
   <string name="auto_note">"Automatic widget updates"</string>
   <string name="auto_limited">"Android limited background work"</string>
@@ -225,7 +225,7 @@
   <string name="feat_ukraine_summary">"Air alert: %1$d regions, plus %2$d separate districts and communities"</string>
   <string name="feat_ukraine_none">"No air alerts on the map right now."</string>
   <string name="feat_ukraine_stale">"Map data is stale or still loading. Do not treat this as all-clear."</string>
-  <string name="feat_ukraine_note">"Source: the public “Povitriana tryvoha” map. Your place is outlined. Tap the map to open the full one."</string>
+  <string name="feat_ukraine_note">"Source: the public “Povitriana tryvoha” map. Your place is outlined."</string>
   <string name="feat_alarm_switch">"Loud signal when an alert starts"</string>
   <string name="feat_alarm_help">"A separate notification channel with sound and vibration, only for the start of an alert. All-clear stays silent. Also turns on status-change notifications. Does not replace official sirens or push alerts."</string>
   <string name="feat_alarm_channel">"Alert start (loud)"</string>
@@ -802,4 +802,13 @@
   <string name="feat_power_nofeed_tile">"No hourly schedule for this oblast. Follow your power supplier"</string>
   <string name="feat_ai_steps">"Where to get a key\n1. Tap “Get a key” and sign in to your Google account.\n2. Tap “Create API key” and copy the key.\n3. Paste it below and tap “Test key”. A new key can take a minute to start working.\n4. Turn the switch on and tap “Save”.\nDo not show your key to anyone."</string>
   <string name="feat_ai_get">"Get a key"</string>
+  <string name="feat_map_site">"Official map website"</string>
+  <string name="feat_map_hint">"Tap a region to see its status"</string>
+  <string name="feat_map_in">"Zoom in"</string>
+  <string name="feat_map_out">"Zoom out"</string>
+  <string name="feat_map_full">"Full-screen map"</string>
+  <string name="feat_map_pick_alert">"%1$s: air-raid alert"</string>
+  <string name="feat_map_pick_none">"%1$s: no air-raid alert declared"</string>
+  <string name="feat_map_pick_part">"%1$s: alert in part of the area"</string>
+  <string name="feat_map_pick_old">"%1$s: no fresh data"</string>
 </resources>

@@ -171,7 +171,7 @@
   <string name="auto_stop">"Зупинити часті перевірки"</string>
   <string name="auto_active">"Автооновлення працює без натискань. Часті перевірки збільшують витрату батареї. Android може обмежити фон; орієнтуйтеся на час знімка."</string>
   <string name="auto_fallback">"Частий фон не працює. Системні перевірки тривають приблизно раз на 15 хвилин або рідше. Після відкриття застосунку авторежим відновиться, якщо ви його не вимкнули."</string>
-  <string name="auto_limits">"Android 15+: частий фон цього типу обмежено 6 годинами за 24 години; відкриття застосунку скидає системний лічильник. Після перезавантаження потрібно відкрити застосунок. Режим 24/7 з мінімальною затримкою потребує окремого push-сервера."</string>
+  <string name="auto_limits">"Після перезавантаження потрібно відкрити застосунок. Режим 24/7 з мінімальною затримкою потребує окремого push-сервера."</string>
   <string name="auto_battery">"Фонова робота в налаштуваннях Android"</string>
   <string name="auto_note">"Автоматичне оновлення віджета"</string>
   <string name="auto_limited">"Android обмежив фон"</string>
@@ -225,7 +225,7 @@
   <string name="feat_ukraine_summary">"Повітряна тривога: областей — %1$d, ще окремих районів і громад — %2$d"</string>
   <string name="feat_ukraine_none">"Зараз на мапі немає повітряних тривог."</string>
   <string name="feat_ukraine_stale">"Дані мапи застаріли або ще завантажуються. Не вважайте це відбоєм."</string>
-  <string name="feat_ukraine_note">"Джерело — публічна мапа «Повітряна тривога». Ваше місце обведено. Натисніть на мапу, щоб відкрити повну."</string>
+  <string name="feat_ukraine_note">"Джерело — публічна мапа «Повітряна тривога». Ваше місце обведено."</string>
   <string name="feat_alarm_switch">"Гучний сигнал на початку тривоги"</string>
   <string name="feat_alarm_help">"Окремий канал сповіщень зі звуком і вібрацією лише для початку тривоги. Відбій — тихо. Вмикає й сповіщення про зміну статусу. Не замінює офіційні сирени та Push-сповіщення."</string>
   <string name="feat_alarm_channel">"Початок тривоги (гучно)"</string>
@@ -802,4 +802,13 @@
   <string name="feat_power_nofeed_tile">"Погодинного графіка для цієї області немає. Стежте за своїм обленерго"</string>
   <string name="feat_ai_steps">"Де взяти ключ\n1. Натисніть «Отримати ключ» і увійдіть в акаунт Google.\n2. Натисніть «Create API key» і скопіюйте ключ.\n3. Вставте його нижче й натисніть «Перевірити ключ». Новий ключ може запрацювати за хвилину.\n4. Увімкніть перемикач і натисніть «Зберегти».\nНікому не показуйте свій ключ."</string>
   <string name="feat_ai_get">"Отримати ключ"</string>
+  <string name="feat_map_site">"Офіційна мапа на сайті"</string>
+  <string name="feat_map_hint">"Торкніться області, щоб побачити статус"</string>
+  <string name="feat_map_in">"Збільшити мапу"</string>
+  <string name="feat_map_out">"Зменшити мапу"</string>
+  <string name="feat_map_full">"Мапа на весь екран"</string>
+  <string name="feat_map_pick_alert">"%1$s: повітряна тривога"</string>
+  <string name="feat_map_pick_none">"%1$s: повітряну тривогу не оголошено"</string>
+  <string name="feat_map_pick_part">"%1$s: тривога в частині території"</string>
+  <string name="feat_map_pick_old">"%1$s: немає свіжих даних"</string>
 </resources>

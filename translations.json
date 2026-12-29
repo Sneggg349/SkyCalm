@@ -1033,9 +1033,9 @@
   },
   {
     "id": "auto_limits",
-    "uk": "Android 15+: частий фон цього типу обмежено 6 годинами за 24 години; відкриття застосунку скидає системний лічильник. Після перезавантаження потрібно відкрити застосунок. Режим 24/7 з мінімальною затримкою потребує окремого push-сервера.",
-    "ru": "Android 15+: частый фон этого типа ограничен 6 часами за 24 часа; открытие приложения сбрасывает системный счётчик. После перезагрузки нужен запуск приложения. Режим 24/7 с минимальной задержкой требует отдельного push-сервера.",
-    "en": "Android 15+: this foreground service type has a 6-hour limit per 24 hours; opening the app resets the system timer. Open the app after a reboot. Low-latency 24/7 operation needs a separate push server."
+    "uk": "Після перезавантаження потрібно відкрити застосунок. Режим 24/7 з мінімальною затримкою потребує окремого push-сервера.",
+    "ru": "После перезагрузки нужен запуск приложения. Режим 24/7 с минимальной задержкой требует отдельного push-сервера.",
+    "en": "Open the app after a reboot. Low-latency 24/7 operation needs a separate push server."
   },
   {
     "id": "auto_battery",
@@ -1357,9 +1357,9 @@
   },
   {
     "id": "feat_ukraine_note",
-    "uk": "Джерело — публічна мапа «Повітряна тривога». Ваше місце обведено. Натисніть на мапу, щоб відкрити повну.",
-    "ru": "Источник — публичная карта «Повітряна тривога». Ваше место обведено. Нажмите на карту, чтобы открыть полную.",
-    "en": "Source: the public “Povitriana tryvoha” map. Your place is outlined. Tap the map to open the full one."
+    "uk": "Джерело — публічна мапа «Повітряна тривога». Ваше місце обведено.",
+    "ru": "Источник — публичная карта «Повітряна тривога». Ваше место обведено.",
+    "en": "Source: the public “Povitriana tryvoha” map. Your place is outlined."
   },
   {
     "id": "feat_alarm_switch",
@@ -4816,5 +4816,59 @@
     "uk": "Отримати ключ",
     "ru": "Получить ключ",
     "en": "Get a key"
+  },
+  {
+    "id": "feat_map_site",
+    "uk": "Офіційна мапа на сайті",
+    "ru": "Официальная карта на сайте",
+    "en": "Official map website"
+  },
+  {
+    "id": "feat_map_hint",
+    "uk": "Торкніться області, щоб побачити статус",
+    "ru": "Коснитесь области, чтобы увидеть статус",
+    "en": "Tap a region to see its status"
+  },
+  {
+    "id": "feat_map_in",
+    "uk": "Збільшити мапу",
+    "ru": "Увеличить карту",
+    "en": "Zoom in"
+  },
+  {
+    "id": "feat_map_out",
+    "uk": "Зменшити мапу",
+    "ru": "Уменьшить карту",
+    "en": "Zoom out"
+  },
+  {
+    "id": "feat_map_full",
+    "uk": "Мапа на весь екран",
+    "ru": "Карта на весь экран",
+    "en": "Full-screen map"
+  },
+  {
+    "id": "feat_map_pick_alert",
+    "uk": "%1$s: повітряна тривога",
+    "ru": "%1$s: воздушная тревога",
+    "en": "%1$s: air-raid alert"
+  },
+  {
+    "id": "feat_map_pick_none",
+    "uk": "%1$s: повітряну тривогу не оголошено",
+    "ru": "%1$s: воздушная тревога не объявлена",
+    "en": "%1$s: no air-raid alert declared"
+  },
+  {
+    "id": "feat_map_pick_part",
+    "uk": "%1$s: тривога в частині території",
+    "ru": "%1$s: тревога на части территории",
+    "en": "%1$s: alert in part of the area"
+  },
+  {
+    "id": "feat_map_pick_old",
+    "uk": "%1$s: немає свіжих даних",
+    "ru": "%1$s: нет свежих данных",
+    "en": "%1$s: no fresh data"
   }
 ]
